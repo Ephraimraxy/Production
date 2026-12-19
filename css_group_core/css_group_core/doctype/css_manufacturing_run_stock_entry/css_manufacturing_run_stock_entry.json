@@ -1,0 +1,43 @@
+{
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": ["stock_entry", "purpose", "posting_date", "posting_time", "is_return"],
+  "fields": [
+    {
+      "fieldname": "stock_entry",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Submitted Stock Entry",
+      "options": "Stock Entry",
+      "reqd": 1
+    },
+    {
+      "fieldname": "purpose",
+      "fieldtype": "Data",
+      "label": "Purpose",
+      "read_only": 1
+    },
+    {
+      "fieldname": "posting_date",
+      "fieldtype": "Date",
+      "label": "Posting Date",
+      "read_only": 1
+    },
+    {
+      "fieldname": "posting_time",
+      "fieldtype": "Time",
+      "label": "Posting Time",
+      "read_only": 1
+    },
+    {
+      "fieldname": "is_return",
+      "fieldtype": "Check",
+      "label": "Is Return",
+      "read_only": 1
+    }
+  ],
+  "istable": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Manufacturing Run Stock Entry",
+  "permissions": []
+}

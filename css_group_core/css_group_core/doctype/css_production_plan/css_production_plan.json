@@ -1,0 +1,366 @@
+{
+  "actions": [],
+  "allow_import": 1,
+  "allow_rename": 0,
+  "autoname": "field:plan_code",
+  "doctype": "DocType",
+  "document_type": "Document",
+  "engine": "InnoDB",
+  "field_order": [
+    "plan_code",
+    "plan_name",
+    "company",
+    "revision",
+    "amended_from",
+    "basis_section",
+    "production_calendar",
+    "planning_from_date",
+    "planning_to_date",
+    "item_code",
+    "bom",
+    "css_routing_approval",
+    "annual_target_qty",
+    "target_uom",
+    "warehouse_section",
+    "material_warehouse",
+    "finished_goods_warehouse",
+    "availability_section",
+    "workforce_availability_source",
+    "schedule_actions_section",
+    "shift_allocations",
+    "period_targets_section",
+    "period_targets",
+    "constraints_section",
+    "equipment_capacity_qty",
+    "material_feasible_qty",
+    "scheduled_qty",
+    "target_shortfall_qty",
+    "material_requirements",
+    "exceptions",
+    "approval_section",
+    "exception_approval_note",
+    "approved_by",
+    "approved_on",
+    "erpnext_production_plan",
+    "erpnext_work_order",
+    "status"
+  ],
+  "fields": [
+    {
+      "fieldname": "plan_code",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Plan Code",
+      "read_only_depends_on": "eval:!doc.__islocal",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "plan_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Plan Name",
+      "reqd": 1
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Company",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "default": "1",
+      "fieldname": "revision",
+      "fieldtype": "Int",
+      "label": "Revision",
+      "read_only": 1
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "no_copy": 1,
+      "options": "CSS Production Plan",
+      "read_only": 1
+    },
+    {
+      "fieldname": "basis_section",
+      "fieldtype": "Section Break",
+      "label": "Planning Basis"
+    },
+    {
+      "fieldname": "production_calendar",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Submitted Production Calendar",
+      "options": "CSS Production Calendar",
+      "reqd": 1
+    },
+    {
+      "fieldname": "planning_from_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Planning From Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "planning_to_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Planning To Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "item_code",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Finished Product",
+      "options": "Item",
+      "reqd": 1
+    },
+    {
+      "fieldname": "bom",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Submitted BOM",
+      "options": "BOM",
+      "reqd": 1
+    },
+    {
+      "fieldname": "css_routing_approval",
+      "fieldtype": "Link",
+      "label": "Approved Routing",
+      "options": "CSS Production Routing Approval",
+      "read_only": 1
+    },
+    {
+      "fieldname": "annual_target_qty",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Requested Target Quantity",
+      "non_negative": 1,
+      "precision": "6",
+      "reqd": 1
+    },
+    {
+      "fieldname": "target_uom",
+      "fieldtype": "Link",
+      "label": "Target Stock UOM",
+      "options": "UOM",
+      "read_only": 1
+    },
+    {
+      "fieldname": "warehouse_section",
+      "fieldtype": "Section Break",
+      "label": "Stock Constraints"
+    },
+    {
+      "fieldname": "material_warehouse",
+      "fieldtype": "Link",
+      "label": "Material Source Warehouse",
+      "options": "Warehouse",
+      "reqd": 1
+    },
+    {
+      "fieldname": "finished_goods_warehouse",
+      "fieldtype": "Link",
+      "label": "Finished Goods Warehouse",
+      "options": "Warehouse",
+      "reqd": 1
+    },
+    {
+      "fieldname": "availability_section",
+      "fieldtype": "Section Break",
+      "label": "Workforce Data Source"
+    },
+    {
+      "default": "Manual planner entry (HRMS not installed)",
+      "fieldname": "workforce_availability_source",
+      "fieldtype": "Data",
+      "label": "Availability Source",
+      "read_only": 1
+    },
+    {
+      "fieldname": "schedule_actions_section",
+      "fieldtype": "Section Break",
+      "label": "Shift Schedule"
+    },
+    {
+      "fieldname": "shift_allocations",
+      "fieldtype": "Table",
+      "label": "Shift Allocations",
+      "options": "CSS Production Plan Allocation"
+    },
+    {
+      "fieldname": "period_targets_section",
+      "fieldtype": "Section Break",
+      "label": "Annual-to-Shift Target Rollup"
+    },
+    {
+      "fieldname": "period_targets",
+      "fieldtype": "Table",
+      "label": "Period Targets",
+      "options": "CSS Production Plan Period",
+      "read_only": 1
+    },
+    {
+      "fieldname": "constraints_section",
+      "fieldtype": "Section Break",
+      "label": "Calculated Constraints and Exceptions"
+    },
+    {
+      "fieldname": "equipment_capacity_qty",
+      "fieldtype": "Float",
+      "label": "Total Effective Machine and Workforce Capacity",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "material_feasible_qty",
+      "fieldtype": "Float",
+      "label": "Material-Feasible Quantity",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "scheduled_qty",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Executable Scheduled Quantity",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "target_shortfall_qty",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Target Shortfall",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "material_requirements",
+      "fieldtype": "Table",
+      "label": "BOM Material Availability",
+      "options": "CSS Production Plan Material",
+      "read_only": 1
+    },
+    {
+      "fieldname": "exceptions",
+      "fieldtype": "Table",
+      "label": "Planning Exceptions",
+      "options": "CSS Production Plan Exception",
+      "read_only": 1
+    },
+    {
+      "fieldname": "approval_section",
+      "fieldtype": "Section Break",
+      "label": "Approval and ERPNext Integration"
+    },
+    {
+      "fieldname": "exception_approval_note",
+      "fieldtype": "Small Text",
+      "label": "Approver Decision on Exceptions"
+    },
+    {
+      "fieldname": "approved_by",
+      "fieldtype": "Link",
+      "label": "Approved By",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "approved_on",
+      "fieldtype": "Datetime",
+      "label": "Approved On",
+      "read_only": 1
+    },
+    {
+      "allow_on_submit": 1,
+      "fieldname": "erpnext_production_plan",
+      "fieldtype": "Link",
+      "label": "Linked ERPNext Production Plan",
+      "no_copy": 1,
+      "options": "Production Plan",
+      "read_only": 1
+    },
+    {
+      "allow_on_submit": 1,
+      "fieldname": "erpnext_work_order",
+      "fieldtype": "Link",
+      "label": "Linked ERPNext Draft Work Order",
+      "no_copy": 1,
+      "options": "Work Order",
+      "read_only": 1
+    },
+    {
+      "default": "Draft",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Draft\nApproved\nCancelled",
+      "read_only": 1
+    }
+  ],
+  "icon": "calendar-check",
+  "is_submittable": 1,
+  "links": [],
+  "module": "CSS Group Core",
+  "name": "CSS Production Plan",
+  "naming_rule": "By fieldname",
+  "permissions": [
+    {
+      "amend": 1,
+      "cancel": 1,
+      "create": 1,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "submit": 1,
+      "write": 1
+    },
+    {
+      "amend": 1,
+      "cancel": 1,
+      "create": 1,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Core Manager",
+      "submit": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Production Planner",
+      "write": 1
+    },
+    {
+      "amend": 1,
+      "cancel": 1,
+      "create": 0,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Production Approver",
+      "submit": 1,
+      "write": 1
+    }
+  ],
+  "quick_entry": 0,
+  "row_format": "Dynamic",
+  "search_fields": "plan_code,plan_name,item_code,production_calendar,company",
+  "show_name_in_global_search": 1,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "title_field": "plan_name",
+  "track_changes": 1
+}

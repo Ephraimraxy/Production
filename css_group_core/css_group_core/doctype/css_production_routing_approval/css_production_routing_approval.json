@@ -1,0 +1,165 @@
+{
+  "doctype": "DocType",
+  "name": "CSS Production Routing Approval",
+  "module": "CSS Group Core",
+  "autoname": "field:approval_code",
+  "engine": "InnoDB",
+  "is_submittable": 1,
+  "allow_rename": 0,
+  "track_changes": 1,
+  "field_order": [
+    "approval_code",
+    "routing",
+    "company",
+    "css_organizational_unit",
+    "validity_section",
+    "valid_from",
+    "valid_to",
+    "source_evidence",
+    "approval_notes",
+    "approval_section",
+    "approved_by",
+    "approved_on",
+    "status",
+    "amended_from"
+  ],
+  "fields": [
+    {
+      "fieldname": "approval_code",
+      "label": "Routing Approval Code",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1,
+      "read_only_depends_on": "eval:!doc.__islocal"
+    },
+    {
+      "fieldname": "routing",
+      "label": "ERPNext Routing",
+      "fieldtype": "Link",
+      "options": "Routing",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "css_organizational_unit",
+      "label": "CSS Organizational Unit",
+      "fieldtype": "Link",
+      "options": "CSS Organizational Unit",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "validity_section",
+      "label": "Effective Period",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "valid_from",
+      "label": "Valid From",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "valid_to",
+      "label": "Valid To",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "source_evidence",
+      "label": "Approved Process Evidence",
+      "fieldtype": "Attach",
+      "reqd": 1
+    },
+    {
+      "fieldname": "approval_notes",
+      "label": "Approval Decision",
+      "fieldtype": "Small Text",
+      "reqd": 1
+    },
+    {
+      "fieldname": "approval_section",
+      "label": "Approval Audit",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "approved_by",
+      "label": "Approved By",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "approved_on",
+      "label": "Approved On",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Draft\nApproved\nCancelled",
+      "default": "Draft",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "amended_from",
+      "label": "Amended From",
+      "fieldtype": "Link",
+      "options": "CSS Production Routing Approval",
+      "read_only": 1,
+      "no_copy": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1,
+      "amend": 1
+    },
+    {
+      "role": "CSS Core Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "submit": 1,
+      "cancel": 1,
+      "amend": 1
+    },
+    {
+      "role": "CSS Production Planner",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "CSS Production Approver",
+      "read": 1,
+      "write": 1,
+      "submit": 1,
+      "cancel": 1,
+      "amend": 1
+    }
+  ],
+  "search_fields": "approval_code,routing,company,css_organizational_unit",
+  "sort_field": "valid_from",
+  "sort_order": "DESC",
+  "title_field": "approval_code"
+}

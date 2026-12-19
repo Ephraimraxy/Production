@@ -1,0 +1,112 @@
+{
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "item_code",
+    "stock_uom",
+    "expected_qty",
+    "transferred_qty",
+    "transfer_return_qty",
+    "net_transferred_qty",
+    "consumed_qty",
+    "consumption_return_qty",
+    "net_consumed_qty",
+    "transfer_variance_qty",
+    "wip_balance_qty",
+    "usage_variance_qty"
+  ],
+  "fields": [
+    {
+      "fieldname": "item_code",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Material",
+      "options": "Item",
+      "read_only": 1
+    },
+    {
+      "fieldname": "stock_uom",
+      "fieldtype": "Link",
+      "label": "Stock UOM",
+      "options": "UOM",
+      "read_only": 1
+    },
+    {
+      "fieldname": "expected_qty",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Expected for Run",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "transferred_qty",
+      "fieldtype": "Float",
+      "label": "Transferred to WIP",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "transfer_return_qty",
+      "fieldtype": "Float",
+      "label": "Transfer Returns",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "net_transferred_qty",
+      "fieldtype": "Float",
+      "label": "Net Transferred to WIP",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "consumed_qty",
+      "fieldtype": "Float",
+      "label": "Gross Consumed",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "consumption_return_qty",
+      "fieldtype": "Float",
+      "label": "Consumption Returns",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "net_consumed_qty",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Net Consumed",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "transfer_variance_qty",
+      "fieldtype": "Float",
+      "label": "Transfer Variance",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "wip_balance_qty",
+      "fieldtype": "Float",
+      "label": "Remaining in WIP",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "usage_variance_qty",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Usage Variance",
+      "precision": "6",
+      "read_only": 1
+    }
+  ],
+  "istable": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Production Reconciliation Material",
+  "permissions": []
+}

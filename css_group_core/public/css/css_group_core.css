@@ -1,0 +1,55 @@
+:root,
+[data-theme="light"] {
+	--css-brand-primary: #206e33;
+	--css-brand-accent: #f97316;
+	--css-brand-background: #fcfcfc;
+	--css-brand-foreground: #1a1d23;
+	--primary: var(--css-brand-primary);
+	--primary-color: var(--css-brand-primary);
+	--brand-color: var(--css-brand-primary);
+	--primary-light: #e9f4eb;
+	--bg-color: var(--css-brand-background);
+	--heading-color: var(--css-brand-foreground);
+	--text-color: #20232a;
+}
+
+[data-theme="dark"] {
+	--css-brand-primary: #72b783;
+	--primary: var(--css-brand-primary);
+	--primary-color: var(--css-brand-primary);
+	--brand-color: var(--css-brand-primary);
+	--primary-light: #203b28;
+}
+
+body {
+	font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.navbar-home img[src*="css-group-badge.svg"] {
+	padding: 3px;
+	background-color: #206e33;
+	border-radius: 8px;
+}
+
+.btn-primary {
+	background-color: #206e33;
+	border-color: #206e33;
+	color: #fff;
+}
+
+.btn-primary:hover,
+.btn-primary:active {
+	background-color: #185a2a;
+	border-color: #185a2a;
+	color: #fff;
+}
+
+.btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+	outline: 2px solid var(--css-brand-primary);
+	outline-offset: 2px;
+}

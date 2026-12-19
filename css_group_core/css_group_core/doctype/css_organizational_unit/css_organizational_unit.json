@@ -1,0 +1,114 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 0,
+ "autoname": "field:unit_code",
+ "doctype": "DocType",
+ "document_type": "Master",
+ "engine": "InnoDB",
+ "field_order": [
+  "unit_code",
+  "unit_name",
+  "unit_type",
+  "parent_unit",
+  "company",
+  "is_active",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "unit_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Unit Code",
+   "read_only_depends_on": "eval:!doc.__islocal",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "unit_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Unit Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "unit_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Unit Type",
+   "options": "Group\nCompany\nFactory\nDepartment\nProduction Unit\nProduction Line",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.unit_type != 'Group'",
+   "fieldname": "parent_unit",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Parent Organizational Unit",
+   "mandatory_depends_on": "eval:doc.unit_type != 'Group'",
+   "options": "CSS Organizational Unit"
+  },
+  {
+   "depends_on": "eval:doc.unit_type != 'Group'",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Legal Company",
+   "mandatory_depends_on": "eval:doc.unit_type != 'Group'",
+   "options": "Company"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "icon": "organization",
+ "links": [],
+ "module": "CSS Group Core",
+ "name": "CSS Organizational Unit",
+ "naming_rule": "By fieldname",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Core Manager",
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Core User",
+   "write": 0
+  }
+ ],
+ "quick_entry": 1,
+ "row_format": "Dynamic",
+ "search_fields": "unit_name,unit_code,company",
+ "show_name_in_global_search": 1,
+ "sort_field": "unit_code",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "unit_name",
+ "track_changes": 1
+}

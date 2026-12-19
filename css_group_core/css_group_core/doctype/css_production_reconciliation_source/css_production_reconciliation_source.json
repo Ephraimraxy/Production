@@ -1,0 +1,104 @@
+{
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "stock_entry",
+    "stock_entry_detail",
+    "movement_type",
+    "item_code",
+    "stock_uom",
+    "qty",
+    "source_warehouse",
+    "target_warehouse",
+    "batch_no",
+    "serial_and_batch_bundle",
+    "secondary_item_type"
+  ],
+  "fields": [
+    {
+      "fieldname": "stock_entry",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Stock Entry",
+      "options": "Stock Entry",
+      "read_only": 1
+    },
+    {
+      "fieldname": "stock_entry_detail",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Source Detail Row",
+      "options": "Stock Entry Detail",
+      "read_only": 1
+    },
+    {
+      "fieldname": "movement_type",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Movement Classification",
+      "read_only": 1
+    },
+    {
+      "fieldname": "item_code",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Item",
+      "options": "Item",
+      "read_only": 1
+    },
+    {
+      "fieldname": "stock_uom",
+      "fieldtype": "Link",
+      "label": "Stock UOM",
+      "options": "UOM",
+      "read_only": 1
+    },
+    {
+      "fieldname": "qty",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Stock Quantity",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "source_warehouse",
+      "fieldtype": "Link",
+      "label": "Source Warehouse",
+      "options": "Warehouse",
+      "read_only": 1
+    },
+    {
+      "fieldname": "target_warehouse",
+      "fieldtype": "Link",
+      "label": "Target Warehouse",
+      "options": "Warehouse",
+      "read_only": 1
+    },
+    {
+      "fieldname": "batch_no",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Batch",
+      "options": "Batch",
+      "read_only": 1
+    },
+    {
+      "fieldname": "serial_and_batch_bundle",
+      "fieldtype": "Link",
+      "label": "Serial and Batch Bundle",
+      "options": "Serial and Batch Bundle",
+      "read_only": 1
+    },
+    {
+      "fieldname": "secondary_item_type",
+      "fieldtype": "Data",
+      "label": "ERPNext Secondary Item Type",
+      "read_only": 1
+    }
+  ],
+  "istable": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Production Reconciliation Source",
+  "permissions": []
+}

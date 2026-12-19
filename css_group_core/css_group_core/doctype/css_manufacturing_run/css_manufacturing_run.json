@@ -1,0 +1,345 @@
+{
+  "actions": [],
+  "autoname": "field:run_code",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "run_code",
+    "production_plan",
+    "plan_allocation",
+    "work_order",
+    "job_card",
+    "company",
+    "css_organizational_unit",
+    "shift_section",
+    "shift_date",
+    "shift_pattern",
+    "workstation",
+    "planned_qty",
+    "operator_section",
+    "actual_operator_count",
+    "operator_evidence",
+    "operators",
+    "actual_completed_qty",
+    "actual_time_in_minutes",
+    "actual_start",
+    "actual_end",
+    "stock_entries_section",
+    "stock_entries",
+    "outputs_section",
+    "output_rows",
+    "output_totals_section",
+    "good_output_qty",
+    "damaged_output_qty",
+    "waste_output_qty",
+    "wip_output_qty",
+    "good_output_variance_qty",
+    "unclassified_finished_qty",
+    "overclassified_finished_qty",
+    "downtime_section",
+    "downtime_events",
+    "total_downtime_minutes",
+    "reconciliation",
+    "status"
+  ],
+  "fields": [
+    {
+      "fieldname": "run_code",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Run Code",
+      "read_only_depends_on": "eval:!doc.__islocal",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "production_plan",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "CSS Production Plan",
+      "options": "CSS Production Plan",
+      "reqd": 1
+    },
+    {
+      "fieldname": "plan_allocation",
+      "fieldtype": "Link",
+      "label": "Planned Shift Allocation",
+      "options": "CSS Production Plan Allocation",
+      "reqd": 1
+    },
+    {
+      "fieldname": "work_order",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Submitted Work Order",
+      "options": "Work Order",
+      "reqd": 1
+    },
+    {
+      "fieldname": "job_card",
+      "fieldtype": "Link",
+      "label": "Submitted Job Card",
+      "options": "Job Card",
+      "reqd": 1
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "Company",
+      "options": "Company",
+      "read_only": 1
+    },
+    {
+      "fieldname": "css_organizational_unit",
+      "fieldtype": "Link",
+      "label": "CSS Organizational Unit",
+      "options": "CSS Organizational Unit",
+      "read_only": 1
+    },
+    {
+      "fieldname": "shift_section",
+      "fieldtype": "Section Break",
+      "label": "Scheduled Shift"
+    },
+    {
+      "fieldname": "shift_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Shift Date",
+      "read_only": 1
+    },
+    {
+      "fieldname": "shift_pattern",
+      "fieldtype": "Link",
+      "label": "Shift Pattern",
+      "options": "CSS Production Shift Pattern",
+      "read_only": 1
+    },
+    {
+      "fieldname": "workstation",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Workstation",
+      "options": "Workstation",
+      "read_only": 1
+    },
+    {
+      "fieldname": "planned_qty",
+      "fieldtype": "Float",
+      "label": "Planned Quantity",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "operator_section",
+      "fieldtype": "Section Break",
+      "label": "Actual Workforce"
+    },
+    {
+      "default": "0",
+      "fieldname": "actual_operator_count",
+      "fieldtype": "Int",
+      "label": "Actual Operator Count",
+      "non_negative": 1
+    },
+    {
+      "fieldname": "operator_evidence",
+      "fieldtype": "Small Text",
+      "label": "Operator Evidence / Notes"
+    },
+    {
+      "fieldname": "operators",
+      "fieldtype": "Table",
+      "label": "Job Card Operator Attribution",
+      "options": "CSS Manufacturing Run Operator",
+      "read_only": 1
+    },
+    {
+      "fieldname": "actual_completed_qty",
+      "fieldtype": "Float",
+      "label": "Job Card Completed Quantity",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "actual_time_in_minutes",
+      "fieldtype": "Float",
+      "label": "Job Card Actual Time (Minutes)",
+      "precision": "2",
+      "read_only": 1
+    },
+    {
+      "fieldname": "actual_start",
+      "fieldtype": "Datetime",
+      "label": "Actual Start",
+      "read_only": 1
+    },
+    {
+      "fieldname": "actual_end",
+      "fieldtype": "Datetime",
+      "label": "Actual End",
+      "read_only": 1
+    },
+    {
+      "fieldname": "stock_entries_section",
+      "fieldtype": "Section Break",
+      "label": "Submitted ERPNext Stock Entries"
+    },
+    {
+      "fieldname": "stock_entries",
+      "fieldtype": "Table",
+      "label": "Stock Entries",
+      "options": "CSS Manufacturing Run Stock Entry"
+    },
+    {
+      "fieldname": "outputs_section",
+      "fieldtype": "Section Break",
+      "label": "Output Classification"
+    },
+    {
+      "fieldname": "output_rows",
+      "fieldtype": "Table",
+      "label": "Produced, Damaged, WIP, By-product and Waste Rows",
+      "options": "CSS Manufacturing Run Output"
+    },
+    {
+      "fieldname": "output_totals_section",
+      "fieldtype": "Section Break",
+      "label": "Finished Product Totals"
+    },
+    {
+      "fieldname": "good_output_qty",
+      "fieldtype": "Float",
+      "label": "Good Output",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "damaged_output_qty",
+      "fieldtype": "Float",
+      "label": "Main Product Damaged Output",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "waste_output_qty",
+      "fieldtype": "Float",
+      "label": "Main Product Waste Output",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "wip_output_qty",
+      "fieldtype": "Float",
+      "label": "Main Product WIP Output",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "good_output_variance_qty",
+      "fieldtype": "Float",
+      "label": "Good Output Variance to Planned Quantity",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "unclassified_finished_qty",
+      "fieldtype": "Float",
+      "label": "Unclassified Finished Quantity",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "overclassified_finished_qty",
+      "fieldtype": "Float",
+      "label": "Overclassified Finished Quantity",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "downtime_section",
+      "fieldtype": "Section Break",
+      "label": "Downtime"
+    },
+    {
+      "fieldname": "downtime_events",
+      "fieldtype": "Table",
+      "label": "Downtime Events",
+      "options": "CSS Manufacturing Run Downtime"
+    },
+    {
+      "fieldname": "total_downtime_minutes",
+      "fieldtype": "Float",
+      "label": "Total Downtime (Minutes)",
+      "precision": "2",
+      "read_only": 1
+    },
+    {
+      "allow_on_submit": 1,
+      "fieldname": "reconciliation",
+      "fieldtype": "Link",
+      "label": "Production Reconciliation",
+      "no_copy": 1,
+      "options": "CSS Production Reconciliation",
+      "read_only": 1
+    },
+    {
+      "default": "Draft",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Draft\nSubmitted\nCancelled",
+      "read_only": 1
+    }
+  ],
+  "icon": "factory",
+  "is_submittable": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Manufacturing Run",
+  "permissions": [
+    {
+      "amend": 1,
+      "cancel": 1,
+      "create": 1,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "submit": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Core Manager",
+      "submit": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Production Executor",
+      "submit": 1,
+      "write": 1
+    },
+    {
+      "create": 0,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Reconciliation Approver"
+    }
+  ],
+  "quick_entry": 0,
+  "row_format": "Dynamic",
+  "search_fields": "run_code,production_plan,work_order,job_card,workstation",
+  "show_name_in_global_search": 1,
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "track_changes": 1
+}

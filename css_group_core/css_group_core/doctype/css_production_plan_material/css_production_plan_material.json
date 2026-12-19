@@ -1,0 +1,83 @@
+{
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "item_code",
+    "stock_uom",
+    "required_per_unit",
+    "required_qty",
+    "scheduled_required_qty",
+    "available_qty",
+    "shortage_qty"
+  ],
+  "fields": [
+    {
+      "fieldname": "item_code",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Material Item",
+      "options": "Item",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "stock_uom",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Stock UOM",
+      "options": "UOM",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "required_per_unit",
+      "fieldtype": "Float",
+      "label": "Required per Finished Unit",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "required_qty",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Required for Requested Target",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "scheduled_required_qty",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Required for Scheduled Quantity",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "available_qty",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Available Unreserved Stock",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "shortage_qty",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Shortage against Requested Target",
+      "precision": "6",
+      "read_only": 1
+    }
+  ],
+  "istable": 1,
+  "links": [],
+  "module": "CSS Group Core",
+  "name": "CSS Production Plan Material",
+  "permissions": [],
+  "quick_entry": 1,
+  "row_format": "Dynamic",
+  "sort_field": "item_code",
+  "sort_order": "ASC",
+  "states": []
+}

@@ -1,0 +1,197 @@
+{
+  "actions": [],
+  "allow_import": 1,
+  "allow_rename": 0,
+  "autoname": "field:capacity_code",
+  "doctype": "DocType",
+  "document_type": "Setup",
+  "engine": "InnoDB",
+  "field_order": [
+    "capacity_code",
+    "workstation",
+    "item_code",
+    "company",
+    "validity_section",
+    "valid_from",
+    "valid_to",
+    "capacity_section",
+    "validated_rate_per_hour",
+    "machine_availability_percent",
+    "output_per_operator_hour",
+    "required_operators_per_shift",
+    "source_evidence",
+    "is_active",
+    "amended_from"
+  ],
+  "fields": [
+    {
+      "fieldname": "capacity_code",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Capacity Profile Code",
+      "read_only_depends_on": "eval:!doc.__islocal",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "workstation",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Workstation",
+      "options": "Workstation",
+      "reqd": 1
+    },
+    {
+      "fieldname": "item_code",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Production Item",
+      "options": "Item",
+      "reqd": 1
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Company",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "validity_section",
+      "fieldtype": "Section Break",
+      "label": "Effective Dates"
+    },
+    {
+      "fieldname": "valid_from",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Valid From",
+      "reqd": 1
+    },
+    {
+      "fieldname": "valid_to",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Valid To",
+      "reqd": 1
+    },
+    {
+      "fieldname": "capacity_section",
+      "fieldtype": "Section Break",
+      "label": "Evidence-Based Capacity"
+    },
+    {
+      "description": "Validated finished-product stock-UOM output rate; this is not ERPNext Workstation Job Capacity.",
+      "fieldname": "validated_rate_per_hour",
+      "fieldtype": "Float",
+      "label": "Validated Machine Output per Hour",
+      "non_negative": 1,
+      "precision": "6",
+      "reqd": 1
+    },
+    {
+      "default": "100",
+      "fieldname": "machine_availability_percent",
+      "fieldtype": "Percent",
+      "label": "Expected Machine Availability (%)",
+      "reqd": 1
+    },
+    {
+      "description": "Evidence-based finished-product stock-UOM output per available operator-hour.",
+      "fieldname": "output_per_operator_hour",
+      "fieldtype": "Float",
+      "label": "Validated Labour Output per Operator-Hour",
+      "non_negative": 1,
+      "precision": "6",
+      "reqd": 1
+    },
+    {
+      "default": "1",
+      "fieldname": "required_operators_per_shift",
+      "fieldtype": "Int",
+      "label": "Required Operators per Shift",
+      "non_negative": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "source_evidence",
+      "fieldtype": "Attach",
+      "label": "Capacity Validation Evidence",
+      "reqd": 1
+    },
+    {
+      "default": "1",
+      "fieldname": "is_active",
+      "fieldtype": "Check",
+      "in_list_view": 1,
+      "label": "Active"
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "no_copy": 1,
+      "options": "CSS Machine Capacity Profile",
+      "read_only": 1
+    }
+  ],
+  "icon": "gauge",
+  "is_submittable": 1,
+  "links": [],
+  "module": "CSS Group Core",
+  "name": "CSS Machine Capacity Profile",
+  "naming_rule": "By fieldname",
+  "permissions": [
+    {
+      "amend": 1,
+      "cancel": 1,
+      "create": 1,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "submit": 1,
+      "write": 1
+    },
+    {
+      "amend": 1,
+      "cancel": 1,
+      "create": 1,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Core Manager",
+      "submit": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Production Planner",
+      "write": 1
+    },
+    {
+      "amend": 1,
+      "cancel": 1,
+      "create": 0,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Capacity Approver",
+      "submit": 1,
+      "write": 1
+    }
+  ],
+  "quick_entry": 0,
+  "row_format": "Dynamic",
+  "search_fields": "capacity_code,workstation,item_code,company,css_organizational_unit",
+  "show_name_in_global_search": 1,
+  "sort_field": "valid_from",
+  "sort_order": "DESC",
+  "states": [],
+  "title_field": "capacity_code",
+  "track_changes": 1
+}

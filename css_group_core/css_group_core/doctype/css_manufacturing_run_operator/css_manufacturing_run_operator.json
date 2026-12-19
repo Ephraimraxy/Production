@@ -1,0 +1,28 @@
+{
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": ["employee", "time_in_minutes"],
+  "fields": [
+    {
+      "fieldname": "employee",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Employee",
+      "options": "Employee",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "time_in_minutes",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Recorded Time (Minutes)",
+      "precision": "2",
+      "read_only": 1
+    }
+  ],
+  "istable": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Manufacturing Run Operator",
+  "permissions": []
+}

@@ -1,0 +1,91 @@
+{
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "source_type",
+    "stock_entry",
+    "stock_entry_detail",
+    "item_code",
+    "stock_uom",
+    "batch_no",
+    "serial_and_batch_bundle",
+    "output_category",
+    "qty",
+    "measurement_evidence"
+  ],
+  "fields": [
+    {
+      "fieldname": "source_type",
+      "fieldtype": "Data",
+      "label": "Measurement Source",
+      "read_only": 1
+    },
+    {
+      "fieldname": "stock_entry",
+      "fieldtype": "Link",
+      "label": "Submitted Stock Entry",
+      "options": "Stock Entry",
+      "read_only": 1
+    },
+    {
+      "fieldname": "stock_entry_detail",
+      "fieldtype": "Data",
+      "label": "Stock Entry Detail Row ID",
+      "read_only": 1
+    },
+    {
+      "fieldname": "item_code",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Item",
+      "options": "Item",
+      "read_only": 1
+    },
+    {
+      "fieldname": "stock_uom",
+      "fieldtype": "Link",
+      "label": "Stock UOM",
+      "options": "UOM",
+      "read_only": 1
+    },
+    {
+      "fieldname": "batch_no",
+      "fieldtype": "Link",
+      "label": "Batch",
+      "options": "Batch",
+      "read_only": 1
+    },
+    {
+      "fieldname": "serial_and_batch_bundle",
+      "fieldtype": "Link",
+      "label": "Serial and Batch Bundle",
+      "options": "Serial and Batch Bundle",
+      "read_only": 1
+    },
+    {
+      "fieldname": "output_category",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Output Category",
+      "read_only": 1
+    },
+    {
+      "fieldname": "qty",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Actual Quantity",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "measurement_evidence",
+      "fieldtype": "Small Text",
+      "label": "Manual Measurement Evidence",
+      "read_only": 1
+    }
+  ],
+  "istable": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Production Reconciliation Output",
+  "permissions": []
+}

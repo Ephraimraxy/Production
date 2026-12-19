@@ -1,0 +1,329 @@
+from css_group_core.permissions import SCOPED_DOCTYPES, SCOPED_QUERY_HOOKS
+
+app_name = "css_group_core"
+app_title = "CSS Group Operations"
+app_publisher = "CSS Group"
+app_description = "CSS Group production and operations management"
+app_email = "css-core@example.invalid"
+app_license = "mit"
+app_logo_url = "/assets/css_group_core/images/css-group-badge.svg"
+app_include_css = "/assets/css_group_core/css/css_group_core.css"
+app_home = "/app/css-operations"
+
+before_install = "css_group_core.install.before_install"
+after_migrate = "css_group_core.install.after_migrate"
+
+permission_query_conditions = {
+	"CSS Organizational Unit": "css_group_core.permissions.organization_unit_query",
+	**{
+		doctype: f"css_group_core.permissions.{hook}"
+		for doctype, hook in SCOPED_QUERY_HOOKS.items()
+	},
+}
+
+has_permission = {
+	"CSS Organizational Unit": "css_group_core.permissions.organization_unit_has_permission",
+	**{
+		doctype: "css_group_core.permissions.scoped_document_has_permission"
+		for doctype in SCOPED_DOCTYPES
+	},
+}
+
+doc_events = {
+	doctype: {
+		"before_validate": "css_group_core.permissions.inherit_operational_unit",
+		"validate": "css_group_core.permissions.validate_operational_document",
+	}
+	for doctype in SCOPED_DOCTYPES
+}
+doc_events["Work Order"]["validate"] = [
+	"css_group_core.permissions.validate_operational_document",
+	"css_group_core.routing.validate_work_order_routing",
+]
+doc_events["Job Card"]["validate"] = [
+	"css_group_core.permissions.validate_operational_document",
+	"css_group_core.routing.validate_job_card_routing",
+]
+doc_events["Routing"]["before_save"] = "css_group_core.routing.validate_routing_not_approved"
+for doctype in ("Work Order", "Job Card", "Stock Entry"):
+	doc_events[doctype]["before_cancel"] = (
+		"css_group_core.permissions.validate_manufacturing_source_cancellation"
+	)
+
+doctype_js = {
+	"CSS Production Plan": "public/js/css_production_plan.js",
+	"CSS Manufacturing Run": "public/js/css_manufacturing_run.js",
+}
+
+# Apps
+# ------------------
+
+# required_apps = []
+
+add_to_apps_screen = [
+	{
+		"name": "css_group_core",
+		"logo": app_logo_url,
+		"title": app_title,
+		"route": app_home,
+		"has_permission": "css_group_core.permissions.has_app_permission",
+	}
+]
+
+# The dock, the rail down the left of the desk, is a document rather than a hook. Author it in
+# Manage Dock on a developer-mode site and press Export to App, and it is written to
+# `css_group_core/dock/css_group_core/css_group_core.json` for git to carry. An app that ships none has no
+# rail: its sidebar gets a switcher in the header instead.
+#
+# A companion app, one that extends a host app rather than standing on its own, says so with
+# `mount_on` on that same record, and its entries are appended to the host's rail. Mounting keeps
+# the companion off the apps screen, so it takes precedence over any add_to_apps_screen above.
+
+# Includes in <head>
+# ------------------
+
+# include js, css files in header of desk.html
+# app_include_css = "/assets/css_group_core/css/css_group_core.css"
+# app_include_js = "/assets/css_group_core/js/css_group_core.js"
+
+# include js, css files in header of web template
+# web_include_css = "/assets/css_group_core/css/css_group_core.css"
+# web_include_js = "/assets/css_group_core/js/css_group_core.js"
+
+# include custom scss in every website theme (without file extension ".scss")
+# website_theme_scss = "css_group_core/public/scss/website"
+
+# include js, css files in header of web form
+# webform_include_js = {"doctype": "public/js/doctype.js"}
+# webform_include_css = {"doctype": "public/css/doctype.css"}
+
+# include js in page
+# page_js = {"page" : "public/js/file.js"}
+
+# include js in doctype views
+# doctype_js = {"doctype" : "public/js/doctype.js"}
+# doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
+# doctype_kanban_js = {"doctype" : "public/js/doctype_kanban.js"}
+# doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
+# doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
+
+# Svg Icons
+# ------------------
+# include app icons in desk
+# app_include_icons = "css_group_core/public/icons.svg"
+
+# Home Pages
+# ----------
+
+# application home page (will override Website Settings)
+# home_page = "login"
+
+# website user home page (by Role)
+# role_home_page = {
+# 	"Role": "home_page"
+# }
+
+# Generators
+# ----------
+
+# automatically create page for each record of this doctype
+# website_generators = ["Web Page"]
+
+# automatically load and sync documents of this doctype from downstream apps
+# importable_doctypes = [doctype_1]
+
+# Jinja
+# ----------
+
+# add methods and filters to jinja environment
+# jinja = {
+# 	"methods": "css_group_core.utils.jinja_methods",
+# 	"filters": "css_group_core.utils.jinja_filters"
+# }
+
+# Installation
+# ------------
+
+# before_install = "css_group_core.install.before_install"
+# after_install = "css_group_core.install.after_install"
+
+# Uninstallation
+# ------------
+
+# before_uninstall = "css_group_core.uninstall.before_uninstall"
+# after_uninstall = "css_group_core.uninstall.after_uninstall"
+
+# Integration Setup
+# ------------------
+# To set up dependencies/integrations with other apps
+# Name of the app being installed is passed as an argument
+
+# before_app_install = "css_group_core.utils.before_app_install"
+# after_app_install = "css_group_core.utils.after_app_install"
+
+# Integration Cleanup
+# -------------------
+# To clean up dependencies/integrations with other apps
+# Name of the app being uninstalled is passed as an argument
+
+# before_app_uninstall = "css_group_core.utils.before_app_uninstall"
+# after_app_uninstall = "css_group_core.utils.after_app_uninstall"
+
+# Build
+# ------------------
+# To hook into the build process
+
+# after_build = "css_group_core.build.after_build"
+
+# To hook into the build process of other apps
+# The list of apps being built is passed as an argument
+
+# after_app_build = "css_group_core.build.after_app_build"
+
+# Desk Notifications
+# ------------------
+# See frappe.core.notifications.get_notification_config
+
+# notification_config = "css_group_core.notifications.get_notification_config"
+
+# Awesome Bar
+# -----------
+# Extra search results: list of dicts with label, description, route, index.
+# route: ["List", "ToDo"], "/desk/docs/some/page", or "https://example.com"
+# awesomebar_search = ["css_group_core.search.awesomebar_results"]
+
+# Permissions
+# -----------
+# Permissions evaluated in scripted ways
+
+# permission_query_conditions = {
+# 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
+# }
+#
+# has_permission = {
+# 	"Event": "frappe.desk.doctype.event.event.has_permission",
+# }
+
+# Document Events
+# ---------------
+# Hook on document methods and events
+
+# doc_events = {
+# 	"*": {
+# 		"on_update": "method",
+# 		"on_cancel": "method",
+# 		"on_trash": "method"
+# 	}
+# }
+
+# Scheduled Tasks
+# ---------------
+
+# scheduler_events = {
+# 	"all": [
+# 		"css_group_core.tasks.all"
+# 	],
+# 	"daily": [
+# 		"css_group_core.tasks.daily"
+# 	],
+# 	"hourly": [
+# 		"css_group_core.tasks.hourly"
+# 	],
+# 	"weekly": [
+# 		"css_group_core.tasks.weekly"
+# 	],
+# 	"monthly": [
+# 		"css_group_core.tasks.monthly"
+# 	],
+# }
+
+# Testing
+# -------
+
+# before_tests = "css_group_core.install.before_tests"
+
+# Extend DocType Class
+# ------------------------------
+#
+# Specify custom mixins to extend the standard doctype controller.
+# extend_doctype_class = {
+# 	"Task": "css_group_core.custom.task.CustomTaskMixin"
+# }
+
+# Overriding Methods
+# ------------------------------
+#
+# override_whitelisted_methods = {
+# 	"frappe.desk.doctype.event.event.get_events": "css_group_core.event.get_events"
+# }
+#
+# each overriding function accepts a `data` argument;
+# generated from the base implementation of the doctype dashboard,
+# along with any modifications made in other Frappe apps
+# override_doctype_dashboards = {
+# 	"Task": "css_group_core.task.get_dashboard_data"
+# }
+
+# exempt linked doctypes from being automatically cancelled
+#
+# auto_cancel_exempted_doctypes = ["Auto Repeat"]
+
+# Ignore links to specified DocTypes when deleting documents
+# -----------------------------------------------------------
+
+# ignore_links_on_delete = ["Communication", "ToDo"]
+
+# Request Events
+# ----------------
+# before_request = ["css_group_core.utils.before_request"]
+# after_request = ["css_group_core.utils.after_request"]
+
+# Job Events
+# ----------
+# before_job = ["css_group_core.utils.before_job"]
+# after_job = ["css_group_core.utils.after_job"]
+
+# User Data Protection
+# --------------------
+
+# user_data_fields = [
+# 	{
+# 		"doctype": "{doctype_1}",
+# 		"filter_by": "{filter_by}",
+# 		"redact_fields": ["{field_1}", "{field_2}"],
+# 		"partial": 1,
+# 	},
+# 	{
+# 		"doctype": "{doctype_2}",
+# 		"filter_by": "{filter_by}",
+# 		"partial": 1,
+# 	},
+# 	{
+# 		"doctype": "{doctype_3}",
+# 		"strict": False,
+# 	},
+# 	{
+# 		"doctype": "{doctype_4}"
+# 	}
+# ]
+
+# Authentication and authorization
+# --------------------------------
+
+# auth_hooks = [
+# 	"css_group_core.auth.validate"
+# ]
+
+# on_social_login = "css_group_core.auth.on_social_login"
+
+# Automatically update python controller files with type annotations for this app.
+# export_python_type_annotations = True
+
+# default_log_clearing_doctypes = {
+# 	"Logging DocType Name": 30  # days to retain logs
+# }
+
+# Translation
+# ------------
+# List of apps whose translatable strings should be excluded from this app's translations.
+# ignore_translatable_strings_from = []

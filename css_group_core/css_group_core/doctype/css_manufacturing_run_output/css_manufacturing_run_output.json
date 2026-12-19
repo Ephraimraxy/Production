@@ -1,0 +1,98 @@
+{
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "source_type",
+    "stock_entry",
+    "stock_entry_detail",
+    "item_code",
+    "stock_uom",
+    "batch_no",
+    "serial_and_batch_bundle",
+    "output_category",
+    "qty",
+    "measurement_evidence"
+  ],
+  "fields": [
+    {
+      "default": "Stock Entry Detail",
+      "fieldname": "source_type",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Measurement Source",
+      "options": "Stock Entry Detail\nManual Measurement",
+      "reqd": 1
+    },
+    {
+      "fieldname": "stock_entry",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Submitted Stock Entry",
+      "options": "Stock Entry"
+    },
+    {
+      "fieldname": "stock_entry_detail",
+      "fieldtype": "Link",
+      "label": "Stock Entry Detail Row ID",
+      "options": "Stock Entry Detail",
+      "depends_on": "eval:doc.source_type == 'Stock Entry Detail'"
+    },
+    {
+      "fieldname": "item_code",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Item",
+      "options": "Item",
+      "reqd": 1
+    },
+    {
+      "fieldname": "stock_uom",
+      "fieldtype": "Link",
+      "label": "Stock UOM",
+      "options": "UOM",
+      "reqd": 1
+    },
+    {
+      "fieldname": "batch_no",
+      "fieldtype": "Link",
+      "label": "Batch",
+      "options": "Batch",
+      "read_only_depends_on": "eval:doc.source_type == 'Stock Entry Detail'"
+    },
+    {
+      "fieldname": "serial_and_batch_bundle",
+      "fieldtype": "Link",
+      "label": "Serial and Batch Bundle",
+      "options": "Serial and Batch Bundle",
+      "read_only_depends_on": "eval:doc.source_type == 'Stock Entry Detail'"
+    },
+    {
+      "fieldname": "output_category",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Output Category",
+      "options": "Good\nDamaged\nRecoverable By-product\nWaste\nWIP",
+      "reqd": 1
+    },
+    {
+      "fieldname": "qty",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Quantity (Stock UOM)",
+      "non_negative": 1,
+      "precision": "6",
+      "reqd": 1
+    },
+    {
+      "fieldname": "measurement_evidence",
+      "fieldtype": "Small Text",
+      "label": "Manual Measurement Evidence",
+      "mandatory_depends_on": "eval:doc.source_type == 'Manual Measurement'",
+      "depends_on": "eval:doc.source_type == 'Manual Measurement'"
+    }
+  ],
+  "istable": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Manufacturing Run Output",
+  "permissions": []
+}

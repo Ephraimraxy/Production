@@ -1,0 +1,103 @@
+{
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "exception_key",
+    "exception_type",
+    "variance_qty",
+    "stock_uom",
+    "details",
+    "evidence",
+    "responsible_owner",
+    "explanation",
+    "resolution_status",
+    "resolution_notes",
+    "resolved_by",
+    "resolved_on"
+  ],
+  "fields": [
+    {
+      "fieldname": "exception_key",
+      "fieldtype": "Data",
+      "label": "Exception Key",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "exception_type",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Exception",
+      "read_only": 1
+    },
+    {
+      "fieldname": "variance_qty",
+      "fieldtype": "Float",
+      "in_list_view": 1,
+      "label": "Variance",
+      "precision": "6",
+      "read_only": 1
+    },
+    {
+      "fieldname": "stock_uom",
+      "fieldtype": "Link",
+      "label": "UOM",
+      "options": "UOM",
+      "read_only": 1
+    },
+    {
+      "fieldname": "details",
+      "fieldtype": "Small Text",
+      "label": "Evidence / Details",
+      "read_only": 1
+    },
+    {
+      "fieldname": "evidence",
+      "fieldtype": "Attach",
+      "label": "Supporting Evidence"
+    },
+    {
+      "fieldname": "responsible_owner",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Responsible Owner",
+      "options": "User"
+    },
+    {
+      "fieldname": "explanation",
+      "fieldtype": "Small Text",
+      "label": "Variance Explanation"
+    },
+    {
+      "default": "Open",
+      "fieldname": "resolution_status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Resolution Status",
+      "options": "Open\nInvestigating\nResolved",
+      "reqd": 1
+    },
+    {
+      "fieldname": "resolution_notes",
+      "fieldtype": "Small Text",
+      "label": "Resolution Notes"
+    },
+    {
+      "fieldname": "resolved_by",
+      "fieldtype": "Link",
+      "label": "Resolved By",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "resolved_on",
+      "fieldtype": "Datetime",
+      "label": "Resolved On",
+      "read_only": 1
+    }
+  ],
+  "istable": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Production Reconciliation Exception",
+  "permissions": []
+}

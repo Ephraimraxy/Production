@@ -1,0 +1,157 @@
+{
+  "actions": [],
+  "allow_import": 1,
+  "allow_rename": 0,
+  "autoname": "field:calendar_code",
+  "doctype": "DocType",
+  "document_type": "Setup",
+  "engine": "InnoDB",
+  "field_order": [
+    "calendar_code",
+    "calendar_name",
+    "company",
+    "period_section",
+    "from_date",
+    "to_date",
+    "include_sundays",
+    "holiday_list",
+    "summary_section",
+    "total_calendar_days",
+    "total_holiday_days",
+    "total_working_days",
+    "monthly_breakdown"
+  ],
+  "fields": [
+    {
+      "fieldname": "calendar_code",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Calendar Code",
+      "read_only_depends_on": "eval:!doc.__islocal",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "calendar_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Calendar Name",
+      "reqd": 1
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Company",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "period_section",
+      "fieldtype": "Section Break",
+      "label": "Calendar Period"
+    },
+    {
+      "fieldname": "from_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "From Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "to_date",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "To Date",
+      "reqd": 1
+    },
+    {
+      "default": "0",
+      "fieldname": "include_sundays",
+      "fieldtype": "Check",
+      "label": "Include Sundays as Working Days"
+    },
+    {
+      "fieldname": "holiday_list",
+      "fieldtype": "Link",
+      "label": "ERPNext Holiday List",
+      "options": "Holiday List"
+    },
+    {
+      "fieldname": "summary_section",
+      "fieldtype": "Section Break",
+      "label": "Calculated Working-Day Summary"
+    },
+    {
+      "fieldname": "total_calendar_days",
+      "fieldtype": "Int",
+      "label": "Calendar Days",
+      "read_only": 1
+    },
+    {
+      "fieldname": "total_holiday_days",
+      "fieldtype": "Float",
+      "label": "Scheduled Holiday Days",
+      "precision": "1",
+      "read_only": 1
+    },
+    {
+      "fieldname": "total_working_days",
+      "fieldtype": "Float",
+      "label": "Working Days",
+      "precision": "1",
+      "read_only": 1
+    },
+    {
+      "fieldname": "monthly_breakdown",
+      "fieldtype": "Table",
+      "label": "Monthly Working-Day Breakdown",
+      "options": "CSS Production Calendar Month",
+      "read_only": 1
+    }
+  ],
+  "icon": "calendar",
+  "is_submittable": 1,
+  "links": [],
+  "module": "CSS Group Core",
+  "name": "CSS Production Calendar",
+  "naming_rule": "By fieldname",
+  "permissions": [
+    {
+      "cancel": 1,
+      "create": 1,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "submit": 1,
+      "write": 1
+    },
+    {
+      "create": 1,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Core Manager",
+      "submit": 1,
+      "write": 1
+    },
+    {
+      "create": 0,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Core User",
+      "write": 0
+    }
+  ],
+  "quick_entry": 0,
+  "row_format": "Dynamic",
+  "search_fields": "calendar_name,calendar_code,company,css_organizational_unit",
+  "show_name_in_global_search": 1,
+  "sort_field": "from_date",
+  "sort_order": "DESC",
+  "states": [],
+  "title_field": "calendar_name",
+  "track_changes": 1
+}

@@ -1,0 +1,50 @@
+{
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": ["cause", "from_time", "to_time", "duration_minutes", "responsible_owner", "notes"],
+  "fields": [
+    {
+      "fieldname": "cause",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Downtime Cause",
+      "reqd": 1
+    },
+    {
+      "fieldname": "from_time",
+      "fieldtype": "Datetime",
+      "in_list_view": 1,
+      "label": "From",
+      "reqd": 1
+    },
+    {
+      "fieldname": "to_time",
+      "fieldtype": "Datetime",
+      "in_list_view": 1,
+      "label": "To",
+      "reqd": 1
+    },
+    {
+      "fieldname": "duration_minutes",
+      "fieldtype": "Float",
+      "label": "Duration (Minutes)",
+      "precision": "2",
+      "read_only": 1
+    },
+    {
+      "fieldname": "responsible_owner",
+      "fieldtype": "Link",
+      "label": "Responsible Owner",
+      "options": "User"
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Small Text",
+      "label": "Notes"
+    }
+  ],
+  "istable": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Manufacturing Run Downtime",
+  "permissions": []
+}
