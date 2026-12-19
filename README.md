@@ -88,6 +88,12 @@ The app now includes source-only EOQ, reorder-point, shortage and inventory-turn
 
 The three DocTypes, roles, workspace links and organizational scope were synchronized on both local sites. Seven focused maintenance/safety tests pass on both sites. No Asset, maintenance event, safety inspection or safety incident records were created. Health, mental-wellbeing or employee-sensitive data is not collected by this implementation.
 
+## Management operations overview
+
+The `CSS Operations Overview` Script Report combines submitted manufacturing, reconciliation, quality, maintenance and safety records for a Company and optional organizational unit. It reports planned and good output, damage, reconciliation exceptions and unexplained loss, rejected quality inspections, open maintenance events, safety readiness failures and incident investigations. Detail rows link to their source documents.
+
+The report and workspace link were synchronized on both local sites. Two focused report tests pass on both sites. Runtime execution currently returns no KPI rows because no CSS Organizational Units or submitted operational records exist on either live site; this is intentionally not represented as a successful operational acceptance result.
+
 ## Workforce and management reporting calculations
 
 Source-only workforce performance calculations now reconcile good output, planned output, attendance, scheduled hours and actual hours. A management exception summary groups evidence-backed reconciliation exceptions by type and resolution status. These helpers do not create Employees, dashboards or submitted operational records. The focused module passes 29 tests.
