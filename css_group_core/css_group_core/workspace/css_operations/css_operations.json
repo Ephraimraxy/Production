@@ -11,7 +11,7 @@
  "hide_custom": 0,
  "icon": "factory",
  "sequence_id": 1,
- "content": "[{\"id\":\"cssops-card-planning\",\"type\":\"card\",\"data\":{\"card_name\":\"Planning & Capacity\",\"col\":4}},{\"id\":\"cssops-card-execution\",\"type\":\"card\",\"data\":{\"card_name\":\"Production Execution\",\"col\":4}},{\"id\":\"cssops-card-materials\",\"type\":\"card\",\"data\":{\"card_name\":\"Materials & Quality\",\"col\":4}},{\"id\":\"cssops-card-maintenance\",\"type\":\"card\",\"data\":{\"card_name\":\"Equipment & Maintenance\",\"col\":4}}]",
+ "content": "[{\"id\":\"cssops-card-planning\",\"type\":\"card\",\"data\":{\"card_name\":\"Planning & Capacity\",\"col\":4}},{\"id\":\"cssops-card-execution\",\"type\":\"card\",\"data\":{\"card_name\":\"Production Execution\",\"col\":4}},{\"id\":\"cssops-card-materials\",\"type\":\"card\",\"data\":{\"card_name\":\"Materials & Quality\",\"col\":4}},{\"id\":\"cssops-card-maintenance\",\"type\":\"card\",\"data\":{\"card_name\":\"Equipment & Maintenance\",\"col\":4}},{\"id\":\"cssops-card-factory-configuration\",\"type\":\"card\",\"data\":{\"card_name\":\"Factory Configuration\",\"col\":4}}]",
  "links": [
   {
    "hidden": 0,
@@ -181,7 +181,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Equipment & Maintenance",
-   "link_count": 4,
+   "link_count": 3,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -218,9 +218,57 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Factory Configuration",
+   "link_count": 5,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Operation",
+   "link_count": 0,
+   "link_to": "Operation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Workstation Type",
+   "link_count": 0,
+   "link_to": "Workstation Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Workstation",
    "link_count": 0,
    "link_to": "Workstation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Routing",
+   "link_count": 0,
+   "link_to": "Routing",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Production Routing Approval",
+   "link_count": 0,
+   "link_to": "CSS Production Routing Approval",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"

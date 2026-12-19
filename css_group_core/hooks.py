@@ -53,6 +53,10 @@ for doctype in ("Work Order", "Job Card", "Stock Entry"):
 doctype_js = {
 	"CSS Production Plan": "public/js/css_production_plan.js",
 	"CSS Manufacturing Run": "public/js/css_manufacturing_run.js",
+	"Routing": "public/js/css_routing.js",
+	"Workstation": "public/js/css_workstation.js",
+	"CSS Machine Capacity Profile": "public/js/css_machine_capacity_profile.js",
+	"CSS Production Routing Approval": "public/js/css_production_routing_approval.js",
 }
 
 # Apps
