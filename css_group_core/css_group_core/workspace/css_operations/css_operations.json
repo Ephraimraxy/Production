@@ -277,7 +277,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Quality & Food Safety",
-   "link_count": 6,
+   "link_count": 7,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -337,6 +337,16 @@
    "label": "CSS Quality Overview",
    "link_count": 0,
    "link_to": "CSS Quality Overview",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Batch Genealogy",
+   "link_count": 0,
+   "link_to": "CSS Batch Genealogy",
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"

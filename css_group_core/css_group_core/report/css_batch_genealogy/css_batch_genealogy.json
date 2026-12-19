@@ -1,0 +1,42 @@
+{
+  "add_total_row": 0,
+  "columns": [],
+  "doctype": "Report",
+  "filters": [
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "Company",
+      "mandatory": 1,
+      "options": "Company"
+    },
+    {
+      "fieldname": "css_organizational_unit",
+      "fieldtype": "Link",
+      "label": "CSS Organizational Unit",
+      "mandatory": 1,
+      "options": "CSS Organizational Unit"
+    },
+    {
+      "fieldname": "batch_no",
+      "fieldtype": "Link",
+      "label": "Batch",
+      "mandatory": 1,
+      "options": "Batch"
+    }
+  ],
+  "is_standard": "Yes",
+  "module": "CSS Group Core",
+  "name": "CSS Batch Genealogy",
+  "prepared_report": 0,
+  "ref_doctype": "Batch",
+  "report_name": "CSS Batch Genealogy",
+  "report_type": "Script Report",
+  "roles": [
+    { "role": "System Manager" },
+    { "role": "CSS Core Manager" },
+    { "role": "CSS Quality Inspector" },
+    { "role": "CSS Quality Approver" },
+    { "role": "CSS Food Safety Manager" }
+  ]
+}

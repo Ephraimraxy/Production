@@ -6,6 +6,8 @@ from frappe.tests.utils import FrappeTestCase
 
 from css_group_core.permissions import (
 	SCOPED_DOCTYPES,
+	batch_query,
+	inherit_operational_unit,
 	permission_applies_to_organization_unit,
 	resolve_accessible_unit_names,
 	scoped_document_has_permission,
@@ -165,6 +167,48 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 			query = work_order_query("operator@example.invalid")
 
 		self.assertIn("`tabWork Order`.`css_organizational_unit`", query)
+		self.assertIn(frappe.db.escape("UNIT-A"), query)
+		self.assertNotIn("UNIT-B", query)
+
+	def test_batch_scope_inherits_from_its_scoped_source(self):
+		doc = frappe._dict(
+			{
+				"doctype": "Batch",
+				"reference_doctype": "Purchase Receipt",
+				"reference_name": "PR-1",
+				"css_organizational_unit": None,
+				"meta": frappe._dict(
+					{
+						"fields": [
+							frappe._dict(
+								{
+									"fieldtype": "Dynamic Link",
+									"options": "reference_doctype",
+									"fieldname": "reference_name",
+								}
+							)
+						]
+					}
+				),
+			}
+		)
+		doc.set = lambda field, value: setattr(doc, field, value)
+
+		with patch(
+			"css_group_core.permissions.frappe.db.get_value", return_value="UNIT-A"
+		):
+			inherit_operational_unit(doc)
+
+		self.assertEqual(doc.css_organizational_unit, "UNIT-A")
+
+	def test_batch_query_filters_to_accessible_units(self):
+		with (
+			patch("css_group_core.permissions.is_system_manager", return_value=False),
+			patch("css_group_core.permissions.get_accessible_unit_names", return_value={"UNIT-A"}),
+		):
+			query = batch_query("operator@example.invalid")
+
+		self.assertIn("`tabBatch`.`css_organizational_unit`", query)
 		self.assertIn(frappe.db.escape("UNIT-A"), query)
 		self.assertNotIn("UNIT-B", query)
 

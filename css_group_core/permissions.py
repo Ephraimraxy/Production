@@ -20,6 +20,7 @@ SCOPED_DOCTYPES = (
 	"Asset Maintenance",
 	"Asset Maintenance Log",
 	"Asset Repair",
+	"Batch",
 	"BOM",
 	"CSS Manufacturing Run",
 	"CSS Production Calendar",
@@ -53,6 +54,7 @@ SCOPED_QUERY_HOOKS = {
 	"Asset Maintenance": "asset_maintenance_query",
 	"Asset Maintenance Log": "asset_maintenance_log_query",
 	"Asset Repair": "asset_repair_query",
+	"Batch": "batch_query",
 	"BOM": "bom_query",
 	"CSS Manufacturing Run": "css_manufacturing_run_query",
 	"CSS Production Calendar": "css_production_calendar_query",
@@ -192,6 +194,10 @@ def asset_maintenance_log_query(user=None):
 
 def asset_repair_query(user=None):
 	return _query_for("Asset Repair", user)
+
+
+def batch_query(user=None):
+	return _query_for("Batch", user)
 
 
 def bom_query(user=None):

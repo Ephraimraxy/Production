@@ -6,6 +6,7 @@ INSERT_AFTER = {
 	"Asset Maintenance Log": "asset_maintenance",
 	"Asset Repair": "company",
 	"BOM": "company",
+	"Batch": "item",
 	"CSS Production Calendar": "company",
 	"CSS Machine Capacity Profile": "company",
 	"CSS Production Plan": "company",
@@ -164,6 +165,48 @@ def ensure_quality_role_permissions():
 	from frappe.permissions import add_permission, update_permission_property
 
 	permissions = {
+		"Batch": {
+			"CSS Core Manager": {"read": 1},
+			"CSS Quality Inspector": {"read": 1},
+			"CSS Quality Approver": {"read": 1},
+			"CSS Food Safety Manager": {"read": 1},
+			"CSS Food Safety User": {"read": 1},
+		},
+		"CSS Manufacturing Run": {
+			"CSS Core Manager": {"read": 1},
+			"CSS Quality Inspector": {"read": 1},
+			"CSS Quality Approver": {"read": 1},
+			"CSS Food Safety Manager": {"read": 1},
+			"CSS Food Safety User": {"read": 1},
+		},
+		"Stock Entry": {
+			"CSS Core Manager": {"read": 1},
+			"CSS Quality Inspector": {"read": 1},
+			"CSS Quality Approver": {"read": 1},
+			"CSS Food Safety Manager": {"read": 1},
+			"CSS Food Safety User": {"read": 1},
+		},
+		"Purchase Receipt": {
+			"CSS Core Manager": {"read": 1},
+			"CSS Quality Inspector": {"read": 1},
+			"CSS Quality Approver": {"read": 1},
+			"CSS Food Safety Manager": {"read": 1},
+			"CSS Food Safety User": {"read": 1},
+		},
+		"Work Order": {
+			"CSS Core Manager": {"read": 1},
+			"CSS Quality Inspector": {"read": 1},
+			"CSS Quality Approver": {"read": 1},
+			"CSS Food Safety Manager": {"read": 1},
+			"CSS Food Safety User": {"read": 1},
+		},
+		"Job Card": {
+			"CSS Core Manager": {"read": 1},
+			"CSS Quality Inspector": {"read": 1},
+			"CSS Quality Approver": {"read": 1},
+			"CSS Food Safety Manager": {"read": 1},
+			"CSS Food Safety User": {"read": 1},
+		},
 		"Quality Inspection": {
 			"CSS Quality Inspector": {
 				"read": 1,
