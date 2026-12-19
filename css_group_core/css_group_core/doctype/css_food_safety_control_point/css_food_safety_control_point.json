@@ -1,0 +1,275 @@
+{
+ "actions": [],
+ "allow_import": 0,
+ "allow_rename": 0,
+ "autoname": "field:control_point_code",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "control_point_code",
+  "company",
+  "css_organizational_unit",
+  "process_step",
+  "operation",
+  "item_code",
+  "hazard_section",
+  "hazard_type",
+  "hazard_description",
+  "control_measure",
+  "is_critical_control_point",
+  "limit_section",
+  "minimum_limit",
+  "maximum_limit",
+  "unit_of_measure",
+  "qualitative_limit",
+  "monitoring_section",
+  "monitoring_method",
+  "monitoring_frequency",
+  "corrective_action_instructions",
+  "effective_section",
+  "valid_from",
+  "valid_to",
+  "source_evidence",
+  "approval_decision",
+  "approval_section",
+  "approved_by",
+  "approved_on",
+  "status",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "control_point_code",
+   "fieldtype": "Data",
+   "label": "Control Point Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "read_only_depends_on": "eval:!doc.__islocal"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "css_organizational_unit",
+   "fieldtype": "Link",
+   "label": "CSS Organizational Unit",
+   "options": "CSS Organizational Unit",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "process_step",
+   "fieldtype": "Data",
+   "label": "Process Step",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "operation",
+   "fieldtype": "Link",
+   "label": "ERPNext Operation",
+   "options": "Operation"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "hazard_section",
+   "fieldtype": "Section Break",
+   "label": "Hazard Analysis"
+  },
+  {
+   "fieldname": "hazard_type",
+   "fieldtype": "Select",
+   "label": "Hazard Type",
+   "options": "Biological\nChemical\nPhysical\nAllergen\nOther",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "hazard_description",
+   "fieldtype": "Small Text",
+   "label": "Hazard Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "control_measure",
+   "fieldtype": "Small Text",
+   "label": "Preventive Control",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "is_critical_control_point",
+   "fieldtype": "Check",
+   "label": "Critical Control Point",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "limit_section",
+   "fieldtype": "Section Break",
+   "label": "Approved Critical Limits"
+  },
+  {
+   "fieldname": "minimum_limit",
+   "fieldtype": "Float",
+   "label": "Minimum Limit"
+  },
+  {
+   "fieldname": "maximum_limit",
+   "fieldtype": "Float",
+   "label": "Maximum Limit"
+  },
+  {
+   "fieldname": "unit_of_measure",
+   "fieldtype": "Link",
+   "label": "Unit of Measure",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "qualitative_limit",
+   "fieldtype": "Small Text",
+   "label": "Qualitative Acceptance Criteria"
+  },
+  {
+   "fieldname": "monitoring_section",
+   "fieldtype": "Section Break",
+   "label": "Monitoring and Corrective Action"
+  },
+  {
+   "fieldname": "monitoring_method",
+   "fieldtype": "Small Text",
+   "label": "Monitoring Method",
+   "reqd": 1
+  },
+  {
+   "fieldname": "monitoring_frequency",
+   "fieldtype": "Data",
+   "label": "Monitoring Frequency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "corrective_action_instructions",
+   "fieldtype": "Small Text",
+   "label": "Corrective Action Instructions",
+   "reqd": 1
+  },
+  {
+   "fieldname": "effective_section",
+   "fieldtype": "Section Break",
+   "label": "Effective Period and Evidence"
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "Valid From",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "valid_to",
+   "fieldtype": "Date",
+   "label": "Valid To",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source_evidence",
+   "fieldtype": "Attach",
+   "label": "Approved Hazard Analysis Evidence",
+   "reqd": 1
+  },
+  {
+   "fieldname": "approval_decision",
+   "fieldtype": "Small Text",
+   "label": "Approval Decision",
+   "reqd": 1
+  },
+  {
+   "fieldname": "approval_section",
+   "fieldtype": "Section Break",
+   "label": "Approval Audit"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nApproved\nCancelled",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "CSS Food Safety Control Point",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "icon": "shield",
+ "is_submittable": 1,
+ "module": "CSS Group Core",
+ "name": "CSS Food Safety Control Point",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Core Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Food Safety Manager",
+   "write": 1,
+   "submit": 1
+  }
+ ],
+ "search_fields": "control_point_code,process_step,company,css_organizational_unit",
+ "sort_field": "valid_from",
+ "sort_order": "DESC",
+ "title_field": "control_point_code",
+ "track_changes": 1
+}

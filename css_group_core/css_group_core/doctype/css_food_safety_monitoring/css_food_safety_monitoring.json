@@ -1,0 +1,257 @@
+{
+ "actions": [],
+ "allow_import": 0,
+ "allow_rename": 0,
+ "autoname": "format:CSS-FSM-{#####}",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "control_point",
+  "company",
+  "css_organizational_unit",
+  "observation_section",
+  "observed_at",
+  "monitored_by",
+  "item_code",
+  "batch_no",
+  "manufacturing_run",
+  "quality_inspection",
+  "measurement_section",
+  "measured_value",
+  "unit_of_measure",
+  "qualitative_result",
+  "observation",
+  "outcome",
+  "source_evidence",
+  "corrective_section",
+  "quality_action",
+  "approval_section",
+  "submitted_by",
+  "submitted_on",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "control_point",
+   "fieldtype": "Link",
+   "label": "Food Safety Control Point",
+   "options": "CSS Food Safety Control Point",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "css_organizational_unit",
+   "fieldtype": "Link",
+   "label": "CSS Organizational Unit",
+   "options": "CSS Organizational Unit",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "observation_section",
+   "fieldtype": "Section Break",
+   "label": "Observation Context"
+  },
+  {
+   "fieldname": "observed_at",
+   "fieldtype": "Datetime",
+   "label": "Observed At",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "monitored_by",
+   "fieldtype": "Link",
+   "label": "Monitored By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch",
+   "options": "Batch",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "manufacturing_run",
+   "fieldtype": "Link",
+   "label": "Manufacturing Run",
+   "options": "CSS Manufacturing Run"
+  },
+  {
+   "fieldname": "quality_inspection",
+   "fieldtype": "Link",
+   "label": "Quality Inspection",
+   "options": "Quality Inspection"
+  },
+  {
+   "fieldname": "measurement_section",
+   "fieldtype": "Section Break",
+   "label": "Recorded Measurement"
+  },
+  {
+   "fieldname": "measured_value",
+   "fieldtype": "Float",
+   "label": "Measured Value",
+   "precision": "6"
+  },
+  {
+   "fieldname": "unit_of_measure",
+   "fieldtype": "Link",
+   "label": "Measurement Unit",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "qualitative_result",
+   "fieldtype": "Select",
+   "label": "Qualitative Result",
+   "options": "\nConforms\nDeviation"
+  },
+  {
+   "fieldname": "observation",
+   "fieldtype": "Small Text",
+   "label": "Observation"
+  },
+  {
+   "fieldname": "outcome",
+   "fieldtype": "Select",
+   "label": "Outcome",
+   "options": "\nWithin Limits\nDeviation",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source_evidence",
+   "fieldtype": "Attach",
+   "label": "Monitoring Evidence",
+   "reqd": 1
+  },
+  {
+   "fieldname": "corrective_section",
+   "fieldtype": "Section Break",
+   "label": "Deviation and Corrective Action"
+  },
+  {
+   "fieldname": "quality_action",
+   "fieldtype": "Link",
+   "label": "Corrective/Preventive Action",
+   "options": "Quality Action"
+  },
+  {
+   "fieldname": "approval_section",
+   "fieldtype": "Section Break",
+   "label": "Submission Audit"
+  },
+  {
+   "fieldname": "submitted_by",
+   "fieldtype": "Link",
+   "label": "Submitted By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "submitted_on",
+   "fieldtype": "Datetime",
+   "label": "Submitted On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "CSS Food Safety Monitoring",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "icon": "clipboard-list",
+ "is_submittable": 1,
+ "module": "CSS Group Core",
+ "name": "CSS Food Safety Monitoring",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Core Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Quality Approver",
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Quality Inspector",
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Production Executor",
+   "write": 0
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Food Safety User",
+   "write": 1,
+   "submit": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Food Safety Manager",
+   "write": 1,
+   "submit": 1
+  }
+ ],
+ "search_fields": "control_point,batch_no,item_code,company,css_organizational_unit",
+ "sort_field": "observed_at",
+ "sort_order": "DESC",
+ "title_field": "control_point",
+ "track_changes": 1
+}

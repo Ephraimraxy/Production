@@ -1,0 +1,208 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 0,
+ "autoname": "field:specification_code",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "specification_code",
+  "item_code",
+  "company",
+  "css_organizational_unit",
+  "effective_section",
+  "valid_from",
+  "valid_to",
+  "inspection_stages",
+  "evidence_section",
+  "source_evidence",
+  "approval_decision",
+  "approval_section",
+  "approved_by",
+  "approved_on",
+  "status",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "specification_code",
+   "fieldtype": "Data",
+   "label": "Quality Specification Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "read_only_depends_on": "eval:!doc.__islocal"
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "css_organizational_unit",
+   "fieldtype": "Link",
+   "label": "CSS Organizational Unit",
+   "options": "CSS Organizational Unit",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "effective_section",
+   "fieldtype": "Section Break",
+   "label": "Effective Period"
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "Valid From",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "valid_to",
+   "fieldtype": "Date",
+   "label": "Valid To",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "inspection_stages",
+   "fieldtype": "Table",
+   "label": "Inspection Stages",
+   "options": "CSS Quality Specification Stage",
+   "reqd": 1
+  },
+  {
+   "fieldname": "evidence_section",
+   "fieldtype": "Section Break",
+   "label": "Approved Specification Evidence"
+  },
+  {
+   "fieldname": "source_evidence",
+   "fieldtype": "Attach",
+   "label": "Approved Specification",
+   "reqd": 1
+  },
+  {
+   "fieldname": "approval_decision",
+   "fieldtype": "Small Text",
+   "label": "Approval Decision",
+   "reqd": 1
+  },
+  {
+   "fieldname": "approval_section",
+   "fieldtype": "Section Break",
+   "label": "Approval Audit"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nApproved\nCancelled",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "CSS Quality Specification",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "icon": "clipboard-check",
+ "is_submittable": 1,
+ "links": [],
+ "module": "CSS Group Core",
+ "name": "CSS Quality Specification",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Core Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Quality Inspector",
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Core User",
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Production Executor",
+   "write": 0
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 0,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Quality Approver",
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "specification_code,item_code,company,css_organizational_unit",
+ "sort_field": "valid_from",
+ "sort_order": "DESC",
+ "title_field": "specification_code",
+ "track_changes": 1
+}

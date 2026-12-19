@@ -15,6 +15,7 @@ INSERT_AFTER = {
 	"Maintenance Visit": "company",
 	"Material Request": "company",
 	"Production Plan": "company",
+	"Purchase Receipt": "company",
 	"Quality Action": "status",
 	"Quality Inspection": "company",
 	"Routing": "routing_name",
@@ -47,6 +48,10 @@ def after_migrate():
 		"CSS Capacity Approver",
 		"CSS Production Executor",
 		"CSS Reconciliation Approver",
+		"CSS Quality Inspector",
+		"CSS Quality Approver",
+		"CSS Food Safety Manager",
+		"CSS Food Safety User",
 	):
 		if not frappe.db.exists("Role", role_name):
 			frappe.get_doc(
@@ -56,6 +61,8 @@ def after_migrate():
 					"desk_access": 1,
 				}
 			).insert(ignore_permissions=True)
+
+	ensure_quality_role_permissions()
 
 	create_custom_fields(
 		{
@@ -116,8 +123,86 @@ def after_migrate():
 					"in_list_view": 1,
 					"in_standard_filter": 1,
 					"no_copy": 1,
+				},
+				{
+					"fieldname": "css_food_safety_monitoring",
+					"label": "CSS Food Safety Monitoring",
+					"fieldtype": "Link",
+					"options": "CSS Food Safety Monitoring",
+					"insert_after": "css_quality_inspection",
+					"in_list_view": 1,
+					"in_standard_filter": 1,
+					"no_copy": 1,
 				}
+			],
+			"Quality Inspection": [
+				{
+					"fieldname": "css_quality_specification",
+					"label": "CSS Quality Specification",
+					"fieldtype": "Link",
+					"options": "CSS Quality Specification",
+					"insert_after": "company",
+					"in_list_view": 1,
+					"in_standard_filter": 1,
+					"no_copy": 1,
+				},
+				{
+					"fieldname": "css_inspection_evidence",
+					"label": "CSS Inspection Evidence",
+					"fieldtype": "Attach",
+					"insert_after": "css_quality_specification",
+					"no_copy": 1,
+				},
 			],
 		},
 		update=True,
 	)
+
+
+def ensure_quality_role_permissions():
+	from frappe.core.doctype.doctype.doctype import validate_permissions_for_doctype
+	from frappe.permissions import add_permission, update_permission_property
+
+	permissions = {
+		"Quality Inspection": {
+			"CSS Quality Inspector": {
+				"read": 1,
+				"write": 1,
+				"create": 1,
+				"submit": 1,
+			},
+			"CSS Quality Approver": {"read": 1},
+			"CSS Food Safety Manager": {"read": 1},
+		},
+		"Quality Inspection Template": {
+			"CSS Quality Inspector": {"read": 1},
+			"CSS Quality Approver": {"read": 1},
+			"CSS Food Safety Manager": {"read": 1},
+		},
+		"Quality Action": {
+			"CSS Quality Inspector": {"read": 1, "write": 1, "create": 1},
+			"CSS Quality Approver": {"read": 1, "write": 1, "create": 1},
+			"CSS Food Safety User": {"read": 1, "write": 1, "create": 1},
+			"CSS Food Safety Manager": {"read": 1, "write": 1, "create": 1},
+		},
+	}
+
+	for doctype, role_permissions in permissions.items():
+		for role, properties in role_permissions.items():
+			if not frappe.db.exists(
+				"Custom DocPerm",
+				{"parent": doctype, "role": role, "permlevel": 0, "if_owner": 0},
+			):
+				add_permission(doctype, role, ptype="read")
+
+			for property_name, value in properties.items():
+				update_permission_property(
+					doctype,
+					role,
+					0,
+					property_name,
+					value,
+					validate=False,
+				)
+
+		validate_permissions_for_doctype(doctype)

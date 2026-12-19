@@ -3,7 +3,17 @@ from frappe import _
 
 ORGANIZATION_DOCTYPE = "CSS Organizational Unit"
 SCOPE_FIELD = "css_organizational_unit"
-APP_ACCESS_ROLES = frozenset({"CSS Core Manager", "CSS Core User", "System Manager"})
+APP_ACCESS_ROLES = frozenset(
+	{
+		"CSS Core Manager",
+		"CSS Core User",
+		"CSS Quality Inspector",
+		"CSS Quality Approver",
+		"CSS Food Safety Manager",
+		"CSS Food Safety User",
+		"System Manager",
+	}
+)
 
 SCOPED_DOCTYPES = (
 	"Asset",
@@ -17,11 +27,16 @@ SCOPED_DOCTYPES = (
 	"CSS Production Plan",
 	"CSS Production Shift Pattern",
 	"CSS Production Reconciliation",
+	"CSS Quality Specification",
+	"CSS Quality Batch Disposition",
+	"CSS Food Safety Control Point",
+	"CSS Food Safety Monitoring",
 	"Job Card",
 	"Maintenance Schedule",
 	"Maintenance Visit",
 	"Material Request",
 	"Production Plan",
+	"Purchase Receipt",
 	"Quality Action",
 	"Quality Inspection",
 	"Routing",
@@ -45,11 +60,16 @@ SCOPED_QUERY_HOOKS = {
 	"CSS Production Plan": "css_production_plan_query",
 	"CSS Production Shift Pattern": "css_production_shift_pattern_query",
 	"CSS Production Reconciliation": "css_production_reconciliation_query",
+	"CSS Quality Specification": "css_quality_specification_query",
+	"CSS Quality Batch Disposition": "css_quality_batch_disposition_query",
+	"CSS Food Safety Control Point": "css_food_safety_control_point_query",
+	"CSS Food Safety Monitoring": "css_food_safety_monitoring_query",
 	"Job Card": "job_card_query",
 	"Maintenance Schedule": "maintenance_schedule_query",
 	"Maintenance Visit": "maintenance_visit_query",
 	"Material Request": "material_request_query",
 	"Production Plan": "production_plan_query",
+	"Purchase Receipt": "purchase_receipt_query",
 	"Quality Action": "quality_action_query",
 	"Quality Inspection": "quality_inspection_query",
 	"Routing": "routing_query",
@@ -220,6 +240,26 @@ def material_request_query(user=None):
 
 def production_plan_query(user=None):
 	return _query_for("Production Plan", user)
+
+
+def purchase_receipt_query(user=None):
+	return _query_for("Purchase Receipt", user)
+
+
+def css_quality_specification_query(user=None):
+	return _query_for("CSS Quality Specification", user)
+
+
+def css_quality_batch_disposition_query(user=None):
+	return _query_for("CSS Quality Batch Disposition", user)
+
+
+def css_food_safety_control_point_query(user=None):
+	return _query_for("CSS Food Safety Control Point", user)
+
+
+def css_food_safety_monitoring_query(user=None):
+	return _query_for("CSS Food Safety Monitoring", user)
 
 
 def quality_action_query(user=None):

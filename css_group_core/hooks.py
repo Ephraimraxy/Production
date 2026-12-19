@@ -44,6 +44,20 @@ doc_events["Job Card"]["validate"] = [
 	"css_group_core.permissions.validate_operational_document",
 	"css_group_core.routing.validate_job_card_routing",
 ]
+doc_events["Quality Inspection"]["validate"] = [
+	"css_group_core.permissions.validate_operational_document",
+	"css_group_core.quality.validate_quality_inspection",
+]
+doc_events["Quality Inspection"]["before_cancel"] = (
+	"css_group_core.quality.validate_quality_inspection_cancellation"
+)
+doc_events["Stock Entry"]["validate"] = [
+	"css_group_core.permissions.validate_operational_document",
+	"css_group_core.quality.validate_stock_entry_quality_release",
+]
+doc_events["Delivery Note"] = {
+	"validate": "css_group_core.quality.validate_delivery_note_quality_release",
+}
 doc_events["Routing"]["before_save"] = "css_group_core.routing.validate_routing_not_approved"
 for doctype in ("Work Order", "Job Card", "Stock Entry"):
 	doc_events[doctype]["before_cancel"] = (

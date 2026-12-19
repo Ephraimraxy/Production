@@ -1,0 +1,39 @@
+{
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "inspection_type",
+  "quality_inspection_template",
+  "is_required"
+ ],
+ "fields": [
+  {
+   "fieldname": "inspection_type",
+   "fieldtype": "Select",
+   "label": "Inspection Stage",
+   "options": "Incoming\nIn Process\nFinished Product",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "quality_inspection_template",
+   "fieldtype": "Link",
+   "label": "ERPNext Quality Inspection Template",
+   "options": "Quality Inspection Template",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "is_required",
+   "fieldtype": "Check",
+   "label": "Required",
+   "in_list_view": 1
+  }
+ ],
+ "istable": 1,
+ "module": "CSS Group Core",
+ "name": "CSS Quality Specification Stage",
+ "permissions": []
+}

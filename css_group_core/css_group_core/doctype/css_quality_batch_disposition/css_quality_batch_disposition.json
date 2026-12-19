@@ -1,0 +1,245 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 0,
+ "autoname": "field:disposition_code",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "disposition_code",
+  "batch_no",
+  "item_code",
+  "inspection_type",
+  "company",
+  "css_organizational_unit",
+  "decision_section",
+  "quality_specification",
+  "quality_inspection",
+  "disposition",
+  "disposition_date",
+  "supersedes",
+  "source_evidence",
+  "decision_notes",
+  "approval_section",
+  "approved_by",
+  "approved_on",
+  "status",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "disposition_code",
+   "fieldtype": "Data",
+   "label": "Disposition Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "read_only_depends_on": "eval:!doc.__islocal"
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "label": "Batch",
+   "options": "Batch",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "inspection_type",
+   "fieldtype": "Select",
+   "label": "Inspection Stage",
+   "options": "Incoming\nFinished Product",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "css_organizational_unit",
+   "fieldtype": "Link",
+   "label": "CSS Organizational Unit",
+   "options": "CSS Organizational Unit",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "decision_section",
+   "fieldtype": "Section Break",
+   "label": "Inspection and Decision"
+  },
+  {
+   "fieldname": "quality_specification",
+   "fieldtype": "Link",
+   "label": "Quality Specification",
+   "options": "CSS Quality Specification",
+   "reqd": 1
+  },
+  {
+   "fieldname": "quality_inspection",
+   "fieldtype": "Link",
+   "label": "Quality Inspection",
+   "options": "Quality Inspection",
+   "reqd": 1
+  },
+  {
+   "fieldname": "disposition",
+   "fieldtype": "Select",
+   "label": "Disposition",
+   "options": "Release\nHold\nReject",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "disposition_date",
+   "fieldtype": "Date",
+   "label": "Decision Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "supersedes",
+   "fieldtype": "Link",
+   "label": "Supersedes Disposition",
+   "options": "CSS Quality Batch Disposition",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "source_evidence",
+   "fieldtype": "Attach",
+   "label": "Disposition Evidence",
+   "reqd": 1
+  },
+  {
+   "fieldname": "decision_notes",
+   "fieldtype": "Small Text",
+   "label": "Decision and Rationale",
+   "reqd": 1
+  },
+  {
+   "fieldname": "approval_section",
+   "fieldtype": "Section Break",
+   "label": "Approval Audit"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nApproved\nCancelled",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "CSS Quality Batch Disposition",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "icon": "shield-check",
+ "is_submittable": 1,
+ "module": "CSS Group Core",
+ "name": "CSS Quality Batch Disposition",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Core Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Quality Inspector",
+   "write": 1
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Core User",
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Production Executor",
+   "write": 0
+  },
+  {
+   "create": 0,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Food Safety Manager",
+   "write": 0
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 0,
+   "delete": 0,
+   "read": 1,
+   "report": 1,
+   "role": "CSS Quality Approver",
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "disposition_code,batch_no,item_code,quality_inspection",
+ "sort_field": "disposition_date",
+ "sort_order": "DESC",
+ "title_field": "disposition_code",
+ "track_changes": 1
+}

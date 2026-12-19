@@ -1,0 +1,47 @@
+{
+  "add_total_row": 0,
+  "columns": [],
+  "doctype": "Report",
+  "filters": [
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "Company",
+      "mandatory": 1,
+      "options": "Company"
+    },
+    {
+      "fieldname": "css_organizational_unit",
+      "fieldtype": "Link",
+      "label": "CSS Organizational Unit",
+      "options": "CSS Organizational Unit"
+    },
+    {
+      "fieldname": "from_date",
+      "fieldtype": "Date",
+      "label": "From Date",
+      "mandatory": 1
+    },
+    {
+      "fieldname": "to_date",
+      "fieldtype": "Date",
+      "label": "To Date",
+      "mandatory": 1,
+      "default": "Today"
+    }
+  ],
+  "is_standard": "Yes",
+  "module": "CSS Group Core",
+  "name": "CSS Quality Overview",
+  "prepared_report": 0,
+  "ref_doctype": "Quality Inspection",
+  "report_name": "CSS Quality Overview",
+  "report_type": "Script Report",
+  "roles": [
+    { "role": "System Manager" },
+    { "role": "CSS Core Manager" },
+    { "role": "CSS Quality Inspector" },
+    { "role": "CSS Quality Approver" },
+    { "role": "CSS Food Safety Manager" }
+  ]
+}
