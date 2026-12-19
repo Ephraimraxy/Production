@@ -1,0 +1,133 @@
+from datetime import timedelta
+
+import frappe
+from frappe import _
+from frappe.model.document import Document
+from frappe.utils import get_datetime, getdate
+
+
+class CSSMaintenanceEvent(Document):
+	def validate(self):
+		self.validate_asset_unit()
+		self.validate_dates()
+		self.validate_completion()
+		self.set_status()
+
+	def validate_asset_unit(self):
+		asset = frappe.get_doc("Asset", self.asset)
+		asset.check_permission("read")
+		if asset.company != self.company:
+			frappe.throw(_("The Maintenance Event Company must match the Asset."))
+		asset_unit = frappe.db.get_value("Asset", self.asset, "css_organizational_unit")
+		if asset_unit and asset_unit != self.css_organizational_unit:
+			frappe.throw(_("The Maintenance Event unit must match the Asset unit."))
+
+	def validate_dates(self):
+		if self.last_service_date and self.next_service_date:
+			if getdate(self.next_service_date) < getdate(self.last_service_date):
+				frappe.throw(_("Next service date cannot be before the last service date."))
+		if self.last_service_date and self.maintenance_interval_days:
+			next_date = getdate(self.last_service_date) + timedelta(days=int(self.maintenance_interval_days))
+			if self.next_service_date and getdate(self.next_service_date) != next_date:
+				frappe.throw(_("Next service date must match the configured maintenance interval."))
+			self.next_service_date = next_date
+		if self.started_at and self.completed_at:
+			if get_datetime(self.completed_at) < get_datetime(self.started_at):
+				frappe.throw(_("Completion time cannot be before repair start time."))
+
+	def validate_completion(self):
+		if self.docstatus == 1:
+			if not (self.work_performed or "").strip():
+				frappe.throw(_("Document the work performed before submitting a maintenance event."))
+			if not self.source_evidence:
+				frappe.throw(_("Attach maintenance evidence before submission."))
+
+	def set_status(self):
+		if self.docstatus == 2:
+			self.status = "Cancelled"
+		elif self.docstatus == 1:
+			self.status = "Completed"
+		else:
+			self.status = "Planned" if self.event_type == "Preventive" else "Open"
+
+	def before_submit(self):
+		self.validate_completion()
+
+	def before_cancel(self):
+		if frappe.db.exists(
+			"CSS Safety Incident",
+			{"maintenance_event": self.name, "docstatus": ["<", 2]},
+		):
+			frappe.throw(_("Cancel linked safety incidents before cancelling this maintenance event."))
+
+
+class CSSSafetyInspection(Document):
+	def validate(self):
+		self.validate_checklist()
+		self.validate_evidence()
+		self.set_status()
+
+	def validate_checklist(self):
+		required = (bool(self.ppe_checked), bool(self.first_aid_available), bool(self.fire_extinguisher_available))
+		self.readiness_status = "Ready" if all(required) else "Not Ready"
+
+	def validate_evidence(self):
+		if self.docstatus == 1 and not self.source_evidence:
+			frappe.throw(_("Attach inspection evidence before submission."))
+		if self.docstatus == 1 and not (self.inspection_notes or "").strip():
+			frappe.throw(_("Record the safety inspection findings before submission."))
+
+	def set_status(self):
+		self.status = {
+			0: "Draft",
+			1: "Completed",
+			2: "Cancelled",
+		}.get(self.docstatus, "Draft")
+
+	def before_submit(self):
+		self.validate_evidence()
+
+
+class CSSSafetyIncident(Document):
+	def validate(self):
+		self.validate_context()
+		self.validate_investigation()
+		self.set_status()
+
+	def validate_context(self):
+		if self.injury_occurred and not (self.injury_details or "").strip():
+			frappe.throw(_("Describe the injury details for an incident with an injury."))
+		if self.maintenance_event:
+			maintenance = frappe.get_doc("CSS Maintenance Event", self.maintenance_event)
+			maintenance.check_permission("read")
+			if (
+				maintenance.company != self.company
+				or maintenance.css_organizational_unit != self.css_organizational_unit
+			):
+				frappe.throw(_("The maintenance event must match the incident Company and unit."))
+
+	def validate_investigation(self):
+		requires_investigation = (
+			self.severity in ("High", "Critical")
+			or bool(self.injury_occurred)
+			or float(self.downtime_minutes or 0) > 0
+		)
+		self.requires_investigation = 1 if requires_investigation else 0
+		if self.docstatus == 1:
+			if not self.source_evidence:
+				frappe.throw(_("Attach incident evidence before submission."))
+			if requires_investigation and not (self.investigation_summary or "").strip():
+				frappe.throw(_("Record the investigation summary for this incident."))
+			if requires_investigation and not (self.corrective_action or "").strip():
+				frappe.throw(_("Record corrective action for this incident."))
+
+	def set_status(self):
+		if self.docstatus == 2:
+			self.status = "Cancelled"
+		elif self.docstatus == 1:
+			self.status = "Closed" if not self.requires_investigation else "Investigation"
+		else:
+			self.status = "Reported"
+
+	def before_submit(self):
+		self.validate_investigation()

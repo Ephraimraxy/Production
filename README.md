@@ -82,6 +82,12 @@ The Quality Action integration links actions to both `Quality Inspection` and Fo
 
 The app now includes source-only EOQ, reorder-point, shortage and inventory-turnover calculations. These calculations use explicit inputs and do not create purchase orders or inventory movements. The focused module passes 27 tests on `cssgroup.localhost`.
 
+## Maintenance and safety controls
+
+`CSS Maintenance Event` provides submitted evidence-backed maintenance and repair chronology for ERPNext Assets, including date and meter thresholds, start/completion timestamps, diagnosis, work performed and spare-part notes. `CSS Safety Inspection` records PPE, first-aid and fire-extinguisher readiness with evidence and organizational-unit scope. `CSS Safety Incident` records severity, injury, downtime, linked maintenance, evidence, investigation and corrective action. Critical, high-severity, injury or downtime incidents require investigation and corrective-action evidence.
+
+The three DocTypes, roles, workspace links and organizational scope were synchronized on both local sites. Seven focused maintenance/safety tests pass on both sites. No Asset, maintenance event, safety inspection or safety incident records were created. Health, mental-wellbeing or employee-sensitive data is not collected by this implementation.
+
 ## Workforce and management reporting calculations
 
 Source-only workforce performance calculations now reconcile good output, planned output, attendance, scheduled hours and actual hours. A management exception summary groups evidence-backed reconciliation exceptions by type and resolution status. These helpers do not create Employees, dashboards or submitted operational records. The focused module passes 29 tests.

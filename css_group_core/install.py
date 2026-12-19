@@ -53,6 +53,10 @@ def after_migrate():
 		"CSS Quality Approver",
 		"CSS Food Safety Manager",
 		"CSS Food Safety User",
+		"CSS Maintenance Planner",
+		"CSS Maintenance Technician",
+		"CSS Safety Officer",
+		"CSS Safety Approver",
 	):
 		if not frappe.db.exists("Role", role_name):
 			frappe.get_doc(

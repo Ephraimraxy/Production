@@ -11,6 +11,10 @@ APP_ACCESS_ROLES = frozenset(
 		"CSS Quality Approver",
 		"CSS Food Safety Manager",
 		"CSS Food Safety User",
+		"CSS Maintenance Planner",
+		"CSS Maintenance Technician",
+		"CSS Safety Officer",
+		"CSS Safety Approver",
 		"System Manager",
 	}
 )
@@ -28,6 +32,9 @@ SCOPED_DOCTYPES = (
 	"CSS Production Plan",
 	"CSS Production Shift Pattern",
 	"CSS Production Reconciliation",
+	"CSS Maintenance Event",
+	"CSS Safety Inspection",
+	"CSS Safety Incident",
 	"CSS Quality Specification",
 	"CSS Quality Batch Disposition",
 	"CSS Food Safety Control Point",
@@ -62,6 +69,9 @@ SCOPED_QUERY_HOOKS = {
 	"CSS Production Plan": "css_production_plan_query",
 	"CSS Production Shift Pattern": "css_production_shift_pattern_query",
 	"CSS Production Reconciliation": "css_production_reconciliation_query",
+	"CSS Maintenance Event": "css_maintenance_event_query",
+	"CSS Safety Inspection": "css_safety_inspection_query",
+	"CSS Safety Incident": "css_safety_incident_query",
 	"CSS Quality Specification": "css_quality_specification_query",
 	"CSS Quality Batch Disposition": "css_quality_batch_disposition_query",
 	"CSS Food Safety Control Point": "css_food_safety_control_point_query",
@@ -226,6 +236,18 @@ def css_production_shift_pattern_query(user=None):
 
 def css_production_reconciliation_query(user=None):
 	return _query_for("CSS Production Reconciliation", user)
+
+
+def css_maintenance_event_query(user=None):
+	return _query_for("CSS Maintenance Event", user)
+
+
+def css_safety_inspection_query(user=None):
+	return _query_for("CSS Safety Inspection", user)
+
+
+def css_safety_incident_query(user=None):
+	return _query_for("CSS Safety Incident", user)
 
 
 def job_card_query(user=None):

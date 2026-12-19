@@ -11,7 +11,7 @@
  "hide_custom": 0,
  "icon": "factory",
  "sequence_id": 1,
- "content": "[{\"id\":\"cssops-card-planning\",\"type\":\"card\",\"data\":{\"card_name\":\"Planning & Capacity\",\"col\":4}},{\"id\":\"cssops-card-execution\",\"type\":\"card\",\"data\":{\"card_name\":\"Production Execution\",\"col\":4}},{\"id\":\"cssops-card-materials\",\"type\":\"card\",\"data\":{\"card_name\":\"Materials & Quality\",\"col\":4}},{\"id\":\"cssops-card-maintenance\",\"type\":\"card\",\"data\":{\"card_name\":\"Equipment & Maintenance\",\"col\":4}},{\"id\":\"cssops-card-factory-configuration\",\"type\":\"card\",\"data\":{\"card_name\":\"Factory Configuration\",\"col\":4}},{\"id\":\"cssops-card-quality-safety\",\"type\":\"card\",\"data\":{\"card_name\":\"Quality & Food Safety\",\"col\":4}}]",
+ "content": "[{\"id\":\"cssops-card-planning\",\"type\":\"card\",\"data\":{\"card_name\":\"Planning & Capacity\",\"col\":4}},{\"id\":\"cssops-card-execution\",\"type\":\"card\",\"data\":{\"card_name\":\"Production Execution\",\"col\":4}},{\"id\":\"cssops-card-materials\",\"type\":\"card\",\"data\":{\"card_name\":\"Materials & Quality\",\"col\":4}},{\"id\":\"cssops-card-maintenance\",\"type\":\"card\",\"data\":{\"card_name\":\"Equipment & Maintenance\",\"col\":4}},{\"id\":\"cssops-card-factory-configuration\",\"type\":\"card\",\"data\":{\"card_name\":\"Factory Configuration\",\"col\":4}},{\"id\":\"cssops-card-quality-safety\",\"type\":\"card\",\"data\":{\"card_name\":\"Quality & Food Safety\",\"col\":4}},{\"id\":\"cssops-card-safety\",\"type\":\"card\",\"data\":{\"card_name\":\"Safety Management\",\"col\":4}}]",
  "links": [
   {
    "hidden": 0,
@@ -181,7 +181,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Equipment & Maintenance",
-   "link_count": 3,
+   "link_count": 4,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -211,6 +211,16 @@
    "label": "Maintenance Visit",
    "link_count": 0,
    "link_to": "Maintenance Visit",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Maintenance Event",
+   "link_count": 0,
+   "link_to": "CSS Maintenance Event",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -350,6 +360,34 @@
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Safety Management",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Safety Inspection",
+   "link_count": 0,
+   "link_to": "CSS Safety Inspection",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Safety Incident",
+   "link_count": 0,
+   "link_to": "CSS Safety Incident",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
  "roles": [
@@ -370,6 +408,18 @@
   },
   {
    "role": "CSS Core Manager"
+  },
+  {
+   "role": "CSS Maintenance Planner"
+  },
+  {
+   "role": "CSS Maintenance Technician"
+  },
+  {
+   "role": "CSS Safety Officer"
+  },
+  {
+   "role": "CSS Safety Approver"
   },
   {
    "role": "System Manager"
