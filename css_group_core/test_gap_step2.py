@@ -68,6 +68,7 @@ class TestOfflineEntry(TestCase):
 class TestOfflineEntryDB(FrappeTestCase):
 	def test_batch_is_idempotent_and_isolated(self):
 		import frappe
+
 		from css_group_core.offline_entry import submit_offline_entries
 		frappe.set_user("Administrator")
 		good = {"client_id": "t-dup-1", "entry_type": "Note", "entered_at": "2026-12-01 08:00:00", "payload": {"d": "x"}}
