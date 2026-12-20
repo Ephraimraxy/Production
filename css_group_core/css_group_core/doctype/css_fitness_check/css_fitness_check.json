@@ -1,0 +1,66 @@
+{
+  "actions": [],
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "module": "CSS Group Core",
+  "name": "CSS Fitness Check",
+  "field_order": [
+    "employee_ref",
+    "check_date",
+    "fit_for_duty",
+    "adjustment",
+    "confidential_note"
+  ],
+  "fields": [
+    {
+      "fieldname": "employee_ref",
+      "fieldtype": "Data",
+      "label": "Employee",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "check_date",
+      "fieldtype": "Date",
+      "label": "Check Date",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "fit_for_duty",
+      "fieldtype": "Select",
+      "label": "Fit For Duty",
+      "options": "Fit\nFit With Adjustment\nNot Fit Today",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "adjustment",
+      "fieldtype": "Small Text",
+      "label": "Adjustment"
+    },
+    {
+      "fieldname": "confidential_note",
+      "fieldtype": "Small Text",
+      "label": "Confidential Note",
+      "description": "Visible only to the Safety Officer. Never used as a performance score."
+    }
+  ],
+  "track_changes": 1,
+  "permissions": [
+    {
+      "role": "CSS Safety Officer",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "System Manager",
+      "read": 1
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "autoname": "hash",
+  "naming_rule": "Random"
+}

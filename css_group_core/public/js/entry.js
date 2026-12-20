@@ -11,7 +11,7 @@
   function render() {
     var q = queue(); $("count").textContent = q.length;
     $("queue").innerHTML = ""; q.forEach(function (e) { var li = document.createElement("li");
-      li.textContent = e.entry_type + " · " + e.entered_at + (e.error ? " · " + e.error : ""); $("queue").appendChild(li); });
+      li.textContent = e.entry_type + " · " + new Date(e.entered_at).toLocaleString() + (e.error ? " · " + e.error : ""); $("queue").appendChild(li); });
     var on = navigator.onLine; $("net").textContent = on ? "online" : "offline"; $("net").className = "pill" + (on ? "" : " off");
   }
   function fillChoices(c) {
@@ -20,7 +20,8 @@
     toggle();
   }
   function toggle() { $("reasonWrap").hidden = $("type").value !== "Downtime"; }
-  function csrf() { return window.frappe && frappe.csrf_token || ""; }
+  var token = localStorage.getItem("css_entry_csrf") || "";
+  function csrf() { return token; }
   function call(method, args) {
     return fetch("/api/method/" + method, { method: "POST", credentials: "same-origin",
       headers: { "Content-Type": "application/json", "X-Frappe-CSRF-Token": csrf() }, body: JSON.stringify(args) })
@@ -45,12 +46,23 @@
   $("save").addEventListener("click", function () {
     var details = $("details").value.trim(); if (!details) return say("Write the details first.");
     var p = { details: details }; if ($("type").value === "Downtime") p.reason = $("reason").value;
-    var q = queue(); q.push({ client_id: uid(), entry_type: $("type").value, entered_at: stamp(new Date()), payload: p });
+    var q = queue(); q.push({ client_id: uid(), entry_type: $("type").value, entered_at: new Date().toISOString(), payload: p });
     setQueue(q); $("details").value = ""; say(navigator.onLine ? "Saved. Sending…" : "Saved on this phone. Will send when online."); sync();
   });
   $("sync").addEventListener("click", sync);
   window.addEventListener("online", function () { render(); sync(); refreshChoices(); });
   window.addEventListener("offline", render);
   fillChoices({ entry_types: ["Downtime", "Output", "Attendance", "Note"], downtime_reasons: [] });
-  render(); refreshChoices(); sync();
+  function start() {
+    render();
+    if (!navigator.onLine) { refreshChoices(); return; }
+    fetch("/api/method/css_group_core.offline_entry.get_session_info", { credentials: "same-origin" })
+      .then(function (r) { if (r.status === 401 || r.status === 403) throw new Error("auth"); return r.json(); })
+      .then(function (j) { token = j.message.csrf_token || ""; localStorage.setItem("css_entry_csrf", token); refreshChoices(); sync(); })
+      .catch(function (e) { if (e.message === "auth") { $("signin").hidden = false; document.querySelector("main").hidden = true; } else { refreshChoices(); } });
+  }
+  start();
 })();
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/css-entry-sw.js", { scope: "/css-entry" }).catch(function () {});
+}

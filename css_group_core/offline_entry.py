@@ -23,7 +23,14 @@ def validate_entry(entry):
 	if entry.get("entry_type") not in ENTRY_TYPES:
 		raise ValueError("Entry type must be one of: " + ", ".join(ENTRY_TYPES) + ".")
 	try:
-		entered_at = get_datetime(entry.get("entered_at"))
+		raw_time = str(entry.get("entered_at") or "")
+		if raw_time.endswith("Z"):
+			# Phones send UTC so a phone's own clock zone cannot skew the lateness figure.
+			from frappe.utils import convert_utc_to_system_timezone
+
+			entered_at = convert_utc_to_system_timezone(get_datetime(raw_time[:-1].replace("T", " ").split(".")[0])).replace(tzinfo=None)
+		else:
+			entered_at = get_datetime(raw_time)
 	except Exception:
 		entered_at = None
 	if not entered_at:
@@ -77,3 +84,10 @@ def get_entry_choices():
 	reasons = frappe.get_all("CSS Downtime Reason", filters={"is_enabled": 1},
 		fields=["name", "category"], order_by="category, name")
 	return {"entry_types": list(ENTRY_TYPES), "downtime_reasons": reasons}
+
+
+@frappe.whitelist()
+def get_session_info():
+	"""Lets the static phone page confirm sign-in and obtain its request token."""
+	frappe.only_for(("CSS Core User", "CSS Core Manager", "System Manager"))
+	return {"user": frappe.session.user, "csrf_token": frappe.sessions.get_csrf_token()}

@@ -164,6 +164,25 @@ def after_migrate():
 					"no_copy": 1,
 				}
 			],
+			"Asset": [
+				{"fieldname": "css_equipment_code", "label": "CSS Equipment Code", "fieldtype": "Data",
+					"insert_after": "css_organizational_unit", "unique": 1, "in_standard_filter": 1,
+					"description": "Unique code, for example CSS-FM-MCH-001."},
+				{"fieldname": "css_manufacturer", "label": "Manufacturer", "fieldtype": "Data",
+					"insert_after": "css_equipment_code"},
+				{"fieldname": "css_warranty_expiry", "label": "Warranty Expiry", "fieldtype": "Date",
+					"insert_after": "css_manufacturer"},
+				{"fieldname": "css_expected_lifespan_years", "label": "Expected Lifespan (years)", "fieldtype": "Float",
+					"insert_after": "css_warranty_expiry"},
+				{"fieldname": "css_replacement_interval_years", "label": "Replacement Interval (years)", "fieldtype": "Float",
+					"insert_after": "css_expected_lifespan_years"},
+			],
+			"Item": [
+				{"fieldname": "css_pack_size", "label": "Pack Size", "fieldtype": "Data", "insert_after": "item_name"},
+				{"fieldname": "css_units_per_pack", "label": "Units Per Pack", "fieldtype": "Int", "insert_after": "css_pack_size"},
+				{"fieldname": "css_market_status", "label": "Market Status", "fieldtype": "Select",
+					"options": "\nActive\nSlow Moving\nSeasonal\nDiscontinued", "insert_after": "css_units_per_pack"},
+			],
 			"Quality Inspection": [
 				{
 					"fieldname": "css_quality_specification",

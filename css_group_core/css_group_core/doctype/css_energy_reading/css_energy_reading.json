@@ -1,0 +1,136 @@
+{
+  "actions": [],
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "module": "CSS Group Core",
+  "name": "CSS Energy Reading",
+  "field_order": [
+    "company",
+    "css_organizational_unit",
+    "reading_date",
+    "grid_kwh",
+    "generator_kwh",
+    "generator_litres",
+    "diesel_price_per_litre",
+    "grid_tariff_per_kwh",
+    "operating_hours",
+    "good_output_qty",
+    "total_kwh",
+    "total_energy_cost",
+    "kwh_per_output_unit",
+    "cost_per_output_unit"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "Company",
+      "options": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "css_organizational_unit",
+      "fieldtype": "Link",
+      "label": "CSS Organizational Unit",
+      "options": "CSS Organizational Unit"
+    },
+    {
+      "fieldname": "reading_date",
+      "fieldtype": "Date",
+      "label": "Reading Date",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "grid_kwh",
+      "fieldtype": "Float",
+      "label": "Grid kWh",
+      "default": "0"
+    },
+    {
+      "fieldname": "generator_kwh",
+      "fieldtype": "Float",
+      "label": "Generator kWh",
+      "default": "0"
+    },
+    {
+      "fieldname": "generator_litres",
+      "fieldtype": "Float",
+      "label": "Generator Diesel (litres)",
+      "default": "0"
+    },
+    {
+      "fieldname": "diesel_price_per_litre",
+      "fieldtype": "Currency",
+      "label": "Diesel Price Per Litre"
+    },
+    {
+      "fieldname": "grid_tariff_per_kwh",
+      "fieldtype": "Currency",
+      "label": "Grid Tariff Per Kwh"
+    },
+    {
+      "fieldname": "operating_hours",
+      "fieldtype": "Float",
+      "label": "Operating Hours"
+    },
+    {
+      "fieldname": "good_output_qty",
+      "fieldtype": "Float",
+      "label": "Good Output (units)"
+    },
+    {
+      "fieldname": "total_kwh",
+      "fieldtype": "Float",
+      "label": "Total Kwh",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "total_energy_cost",
+      "fieldtype": "Currency",
+      "label": "Total Energy Cost",
+      "read_only": 1
+    },
+    {
+      "fieldname": "kwh_per_output_unit",
+      "fieldtype": "Float",
+      "label": "Kwh Per Output Unit",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "cost_per_output_unit",
+      "fieldtype": "Currency",
+      "label": "Cost Per Output Unit",
+      "read_only": 1
+    }
+  ],
+  "track_changes": 1,
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "delete": 1
+    },
+    {
+      "role": "CSS Core Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "delete": 1
+    },
+    {
+      "role": "CSS Core User",
+      "read": 1
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "autoname": "format:CSS-ENG-{#####}",
+  "naming_rule": "Expression"
+}

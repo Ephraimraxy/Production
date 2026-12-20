@@ -8,6 +8,7 @@ app_email = "css-core@example.invalid"
 app_license = "mit"
 app_logo_url = "/assets/css_group_core/images/css-group-badge.svg"
 app_include_css = "/assets/css_group_core/css/css_group_core.css"
+web_include_css = "/assets/css_group_core/css/css_group_core.css"
 app_home = "/app/css-operations"
 
 before_install = "css_group_core.install.before_install"
@@ -36,6 +37,10 @@ doc_events = {
 	}
 	for doctype in SCOPED_DOCTYPES
 }
+doc_events["Asset"]["validate"] = [
+	"css_group_core.permissions.validate_operational_document",
+	"css_group_core.equipment.validate_asset_register",
+]
 doc_events["Work Order"]["validate"] = [
 	"css_group_core.permissions.validate_operational_document",
 	"css_group_core.routing.validate_work_order_routing",

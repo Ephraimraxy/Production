@@ -21,7 +21,11 @@
     "required_operators_per_shift",
     "source_evidence",
     "is_active",
-    "amended_from"
+    "amended_from",
+    "ladder_section",
+    "nameplate_rate_per_hour",
+    "realistic_rate_per_hour",
+    "achievable_hours_per_day"
   ],
   "fields": [
     {
@@ -134,6 +138,27 @@
       "no_copy": 1,
       "options": "CSS Machine Capacity Profile",
       "read_only": 1
+    },
+    {
+      "fieldname": "ladder_section",
+      "fieldtype": "Section Break",
+      "label": "Capacity Ladder"
+    },
+    {
+      "fieldname": "nameplate_rate_per_hour",
+      "fieldtype": "Float",
+      "label": "Nameplate Rate (maker's claim)"
+    },
+    {
+      "fieldname": "realistic_rate_per_hour",
+      "fieldtype": "Float",
+      "label": "Realistic Day-to-day Rate"
+    },
+    {
+      "fieldname": "achievable_hours_per_day",
+      "fieldtype": "Float",
+      "label": "Achievable Running Hours Per Day",
+      "description": "Limited by power supply and similar constraints."
     }
   ],
   "icon": "gauge",

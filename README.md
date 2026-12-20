@@ -146,3 +146,19 @@ The CSS Group app should present staff with responsive, task-focused pages while
 The `CSS Operations` Frappe workspace includes entry points for planning, manufacturing, material, quality, food-safety, and equipment records, including the quality overview report. App-scoped synchronization loaded the workspace on both sites. The app entry and workspace are restricted to CSS Core, Quality, and Food Safety roles, plus System Managers.
 
 Use Frappe's request, session, and permission handling for errors. Server validation should return clear, translated explanations; unexpected failures should remain in the site's error log rather than exposing stack traces to staff. Do not automatically retry a write: Frappe method calls commonly use POST even when a method reads data, so retry safety must be established per operation. Preserve native connection-loss and permission messages, and add contextual guidance only when it does not duplicate those messages.
+
+## Steps 2 and 3 (tested on a fresh Linux site)
+
+- **Integrity flags** on each run (late entry, future-dated, round figure, repeated figure, over capacity, hours exceed). Warnings only; they never block or edit a figure.
+- **Hours-based maintenance due**: next due, hours remaining, status (OK / Due Soon / Overdue).
+- **Spare Part Watch** with stock vs minimum vs next service, and a "Draft Material Request" list action (the request is left in draft).
+- **Capacity ladder** (nameplate >= proven >= realistic) and achievable hours per day.
+- **Substitution Approval** (submittable, approver must differ from preparer, no overlapping dates).
+- **Safety checklist templates** feeding the Safety Inspection; critical "No" means Not Ready. **Fitness Check** is visible to the Safety Officer only.
+- **Equipment register** fields and unique code (CSS-FM-MCH-001), item pack/market fields, **Energy Reading** (kWh per unit, cost per unit).
+- **Attendance**: CSS Attendance Settings switch (CSS-RMS fingerprint / Production app / Both). RMS pushes rows to `css_group_core.attendance_store.import_rms_attendance`; the app never writes to RMS.
+- **Offline entry**: phone page at `/css-entry` (works after first online open), inbox doctype, supervisor review. Device time is sent in UTC.
+- **Overview report**: average OEE, downtime hours, flagged runs, downtime by category.
+- `.github/workflows/tests.yml` runs the suite on push and pull request. It has not yet been run on GitHub.
+
+Still to do: a real RMS feed connection, applying inbox entries to runs automatically, hard-blocking unapproved substitutes on stock entries, replacing the placeholder contact email, and the staging server.
