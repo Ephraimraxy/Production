@@ -8,6 +8,7 @@ from frappe.model.document import Document
 from frappe.utils import flt, get_datetime, get_time, getdate
 
 from css_group_core.manufacturing import OUTPUT_CATEGORIES
+from css_group_core.operations import build_run_kpis
 from css_group_core.routing import get_approved_routing_for_plan
 
 
@@ -38,6 +39,7 @@ class CSSManufacturingRun(Document):
 		self.validate_stock_entries()
 		self.validate_outputs()
 		self.validate_downtime()
+		self.set_performance()
 		self.set_status()
 
 	def set_plan_context(self):
@@ -422,7 +424,11 @@ class CSSManufacturingRun(Document):
 			start = get_datetime(row.from_time)
 			end = get_datetime(row.to_time)
 			if not (row.cause or "").strip():
-				frappe.throw(_("Provide a cause for each downtime event."))
+				frappe.throw(_("Choose a reason for each downtime event."))
+			if not frappe.db.get_value("CSS Downtime Reason", row.cause, "is_enabled"):
+				frappe.throw(
+					_("Downtime reason {0} is not available. Choose an enabled reason.").format(row.cause)
+				)
 			if end <= start:
 				frappe.throw(_("Downtime end must be after its start."))
 			if start < get_datetime(self.actual_start) or end > get_datetime(self.actual_end):
@@ -437,6 +443,56 @@ class CSSManufacturingRun(Document):
 					_("Downtime events {0} and {1} overlap.").format(previous[2], current[2])
 				)
 		self.total_downtime_minutes = total
+
+	def set_performance(self):
+		"""Fill availability, performance, quality, OEE and per-operator figures.
+
+		These are informational. A missing capacity profile or an odd quantity never blocks the run;
+		the reason is written to the performance note instead.
+		"""
+		rate = self.get_validated_rate_per_hour()
+		kpis = build_run_kpis(
+			get_datetime(self.actual_start) if self.actual_start else None,
+			get_datetime(self.actual_end) if self.actual_end else None,
+			self.total_downtime_minutes,
+			rate,
+			self.actual_completed_qty,
+			self.good_output_qty,
+			self.actual_operator_count,
+		)
+		for field in (
+			"ideal_rate_per_hour",
+			"availability_percent",
+			"performance_percent",
+			"quality_percent",
+			"oee_percent",
+			"units_per_operator",
+			"units_per_operator_hour",
+		):
+			self.set(field, kpis[field])
+		self.kpi_note = kpis["note"]
+
+	def get_validated_rate_per_hour(self):
+		if not (self.workstation and self.work_order and self.shift_date):
+			return None
+		item_code = frappe.db.get_value("Work Order", self.work_order, "production_item")
+		profiles = frappe.get_all(
+			"CSS Machine Capacity Profile",
+			filters={
+				"workstation": self.workstation,
+				"item_code": item_code,
+				"company": self.company,
+				"docstatus": 1,
+				"is_active": 1,
+				"valid_from": ["<=", self.shift_date],
+				"valid_to": [">=", self.shift_date],
+			},
+			fields=["validated_rate_per_hour"],
+			order_by="valid_from desc, modified desc",
+			limit=1,
+			ignore_permissions=True,
+		)
+		return profiles[0].validated_rate_per_hour if profiles else None
 
 	def set_status(self):
 		self.status = {0: "Draft", 1: "Submitted", 2: "Cancelled"}.get(self.docstatus, "Draft")

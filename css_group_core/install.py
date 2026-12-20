@@ -40,6 +40,26 @@ def before_install():
 			).insert(ignore_permissions=True)
 
 
+def merge_custom_fields(*field_maps):
+	"""Merge several {doctype: [field, ...]} maps by concatenating each doctype's field list.
+
+	A plain dict union (`|`) silently replaces a doctype's list, which previously dropped the
+	``css_organizational_unit`` field from Production Plan, Work Order, Quality Action and
+	Quality Inspection on a fresh install. Duplicate fieldnames within a doctype are rejected.
+	"""
+	merged = {}
+	for field_map in field_maps:
+		for doctype, fields in field_map.items():
+			bucket = merged.setdefault(doctype, [])
+			existing = {field["fieldname"] for field in bucket}
+			for field in fields:
+				if field["fieldname"] in existing:
+					raise ValueError(f"Duplicate custom field {field['fieldname']} for {doctype}.")
+				existing.add(field["fieldname"])
+				bucket.append(field)
+	return merged
+
+
 def after_migrate():
 	from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
@@ -68,8 +88,12 @@ def after_migrate():
 			).insert(ignore_permissions=True)
 
 	ensure_quality_role_permissions()
+	from css_group_core.downtime_reasons import ensure_downtime_reasons
+
+	ensure_downtime_reasons()
 
 	create_custom_fields(
+		merge_custom_fields(
 		{
 			doctype: [
 				{
@@ -84,8 +108,8 @@ def after_migrate():
 				}
 			]
 			for doctype, insert_after in INSERT_AFTER.items()
-		}
-		| {
+		},
+		{
 			"Production Plan": [
 				{
 					"fieldname": "css_production_plan",
@@ -160,6 +184,7 @@ def after_migrate():
 				},
 			],
 		},
+		),
 		update=True,
 	)
 

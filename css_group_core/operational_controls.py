@@ -48,6 +48,30 @@ def calculate_repair_duration(start_datetime, end_datetime):
 	}
 
 
+def calculate_repair_timeline(broke_down_at=None, started_at=None, completed_at=None):
+	"""Separate the breakdown, repair start and repair finish timestamps.
+
+	Returns minutes from breakdown to repair start, repair time, and total time out of service.
+	Any value that cannot be computed yet is None. Raises ValueError for out-of-order times.
+	"""
+	if broke_down_at and started_at and started_at < broke_down_at:
+		raise ValueError("Repair cannot start before the machine broke down.")
+	if broke_down_at and completed_at and completed_at < broke_down_at:
+		raise ValueError("Repair cannot be completed before the machine broke down.")
+	minutes_to_start = repair_minutes = out_of_service = None
+	if broke_down_at and started_at:
+		minutes_to_start = (started_at - broke_down_at).total_seconds() / 60
+	if started_at and completed_at:
+		repair_minutes = calculate_repair_duration(started_at, completed_at)["duration_minutes"]
+	if broke_down_at and completed_at:
+		out_of_service = (completed_at - broke_down_at).total_seconds() / 60
+	return {
+		"minutes_to_start": minutes_to_start,
+		"total_repair_minutes": repair_minutes,
+		"total_downtime_minutes": out_of_service,
+	}
+
+
 def evaluate_safety_incident(severity, injury_occurred, downtime_minutes=0, evidence_count=0):
 	allowed = {"low", "medium", "high", "critical"}
 	severity_key = str(severity or "").strip().lower()
