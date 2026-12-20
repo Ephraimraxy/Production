@@ -19,6 +19,8 @@
     "accounted_output_qty",
     "unexplained_output_qty",
     "unexplained_output_percent",
+    "loss_tolerance",
+    "applied_tolerance_percent",
     "unclassified_finished_qty",
     "overclassified_finished_qty",
     "material_section",
@@ -141,6 +143,20 @@
       "label": "Unexplained Output Balance (%)",
       "precision": "4",
       "read_only": 1
+    },
+    {
+      "fieldname": "loss_tolerance",
+      "fieldtype": "Link",
+      "label": "Applied Loss Tolerance",
+      "options": "CSS Loss Tolerance",
+      "read_only": 1
+    },
+    {
+      "fieldname": "applied_tolerance_percent",
+      "fieldtype": "Percent",
+      "label": "Applied Tolerance (%)",
+      "read_only": 1,
+      "precision": "2"
     },
     {
       "fieldname": "unclassified_finished_qty",

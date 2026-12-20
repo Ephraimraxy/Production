@@ -17,7 +17,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Planning & Capacity",
-   "link_count": 4,
+   "link_count": 6,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -57,6 +57,26 @@
    "label": "CSS Production Plan",
    "link_count": 0,
    "link_to": "CSS Production Plan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Loss Tolerance",
+   "link_count": 0,
+   "link_to": "CSS Loss Tolerance",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Downtime Reason",
+   "link_count": 0,
+   "link_to": "CSS Downtime Reason",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"

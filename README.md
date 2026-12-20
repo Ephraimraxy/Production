@@ -56,6 +56,17 @@ Reconciliation calculates expected material quantities from the Work Order's exp
 
 The focused suite now passes 51/51 tests on both local sites, including non-posting routing approval and source-link validation. Native Job Card generation was invoked with an empty operation list and returned without creating a Job Card. The existing TEST Work Order's BOM and Work Order have no operations or routing, so generating Job Cards for that Work Order would require approved operation data that is not currently available. No CSS Manufacturing Run or reconciliation record has been created and integrated operational acceptance has not been performed. The costing restriction remains unchanged: `MAT-STE-2026-00001` must remain Draft until separately authorized.
 
+## Step 1 gap fixes (tested on a fresh Linux site)
+
+- **Fresh-install fix:** `after_migrate` no longer drops the `CSS Organizational Unit` field from Production Plan, Work Order, Quality Action and Quality Inspection (a dict union replaced their field lists). Custom fields are now merged per DocType and a duplicate field name raises an error.
+- **Downtime reasons:** `CSS Downtime Reason` is a drop-down master (category + reason) seeded with the operations meeting's list. Manufacturing Run downtime rows now link to it; a disabled or missing reason is rejected. Seeding is idempotent and never overwrites edits.
+- **Repair timeline:** `CSS Maintenance Event` records `Broke Down At`, repair start and completion separately, computes minutes to start, repair minutes and total time out of service, and requires breakdown time, repair type and completion before a Breakdown or Repair event can be submitted. Preventive events are unaffected.
+- **Loss tolerance:** `CSS Loss Tolerance` (submittable, evidence and approver required, no overlap in the same scope) sets the acceptable unexplained output per company, unit and/or product. The most specific tolerance in force applies. Within tolerance, the unexplained balance is not raised as an exception; above it, an exception states the measured and approved percentages. With no tolerance in force, behaviour is unchanged (every non-zero variance is reported). Other variances are never hidden by a tolerance.
+- **Run performance:** each Manufacturing Run now stores availability, performance, quality, OEE, units per operator and per operator-hour, using the approved Machine Capacity Profile for that Workstation and product. These figures are informational: a missing profile or an odd quantity never blocks a run; a note explains what was skipped.
+- `operations.calculate_production_flags` is deprecated (it can double-count losses); the reconciliation engine is the source of truth.
+
+Tolerance values, capacity rates and approvers must come from CSS; none are supplied by the app.
+
 ## Current verification status
 
 The latest full backup, `20261219_135021-cssgroup_localhost`, passed archive integrity checks and was restored into the isolated `restore-test.localhost` site without overwriting `cssgroup.localhost`. A full `bench migrate` on the Docker Desktop Windows bind mount stalled and did not complete. On both sites, app-scoped DocType synchronization for `css_group_core` and `after_migrate()` completed successfully; this does not verify migrations for other installed apps.

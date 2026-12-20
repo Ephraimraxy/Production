@@ -5,6 +5,8 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import get_datetime, getdate
 
+from css_group_core.operational_controls import calculate_repair_timeline
+
 
 class CSSMaintenanceEvent(Document):
 	def validate(self):
@@ -34,6 +36,20 @@ class CSSMaintenanceEvent(Document):
 		if self.started_at and self.completed_at:
 			if get_datetime(self.completed_at) < get_datetime(self.started_at):
 				frappe.throw(_("Completion time cannot be before repair start time."))
+		self.set_repair_timeline()
+
+	def set_repair_timeline(self):
+		try:
+			timeline = calculate_repair_timeline(
+				get_datetime(self.broke_down_at) if self.broke_down_at else None,
+				get_datetime(self.started_at) if self.started_at else None,
+				get_datetime(self.completed_at) if self.completed_at else None,
+			)
+		except ValueError as error:
+			frappe.throw(_(str(error)))
+		self.minutes_to_start = timeline["minutes_to_start"]
+		self.total_repair_minutes = timeline["total_repair_minutes"]
+		self.total_downtime_minutes = timeline["total_downtime_minutes"]
 
 	def validate_completion(self):
 		if self.docstatus == 1:
@@ -41,6 +57,23 @@ class CSSMaintenanceEvent(Document):
 				frappe.throw(_("Document the work performed before submitting a maintenance event."))
 			if not self.source_evidence:
 				frappe.throw(_("Attach maintenance evidence before submission."))
+			if self.event_type in ("Breakdown", "Repair"):
+				missing = [
+					label
+					for label, value in (
+						(_("Broke Down At"), self.broke_down_at),
+						(_("Repair Start"), self.started_at),
+						(_("Repair Completion"), self.completed_at),
+						(_("Repair Type"), self.repair_category),
+					)
+					if not value
+				]
+				if missing:
+					frappe.throw(
+						_("A breakdown or repair needs these before submission: {0}.").format(
+							", ".join(missing)
+						)
+					)
 
 	def set_status(self):
 		if self.docstatus == 2:

@@ -1,14 +1,22 @@
 {
   "doctype": "DocType",
   "engine": "InnoDB",
-  "field_order": ["cause", "from_time", "to_time", "duration_minutes", "responsible_owner", "notes"],
+  "field_order": [
+    "cause",
+    "from_time",
+    "to_time",
+    "duration_minutes",
+    "responsible_owner",
+    "notes"
+  ],
   "fields": [
     {
       "fieldname": "cause",
-      "fieldtype": "Data",
+      "fieldtype": "Link",
       "in_list_view": 1,
-      "label": "Downtime Cause",
-      "reqd": 1
+      "label": "Downtime Reason",
+      "reqd": 1,
+      "options": "CSS Downtime Reason"
     },
     {
       "fieldname": "from_time",

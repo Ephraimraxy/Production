@@ -39,6 +39,16 @@
     "downtime_section",
     "downtime_events",
     "total_downtime_minutes",
+    "kpi_section",
+    "ideal_rate_per_hour",
+    "availability_percent",
+    "performance_percent",
+    "quality_percent",
+    "oee_percent",
+    "kpi_column",
+    "units_per_operator",
+    "units_per_operator_hour",
+    "kpi_note",
     "reconciliation",
     "status"
   ],
@@ -272,6 +282,70 @@
       "fieldtype": "Float",
       "label": "Total Downtime (Minutes)",
       "precision": "2",
+      "read_only": 1
+    },
+    {
+      "fieldname": "kpi_section",
+      "fieldtype": "Section Break",
+      "label": "Performance"
+    },
+    {
+      "fieldname": "ideal_rate_per_hour",
+      "fieldtype": "Float",
+      "label": "Validated Rate (per hour)",
+      "read_only": 1,
+      "precision": "3"
+    },
+    {
+      "fieldname": "availability_percent",
+      "fieldtype": "Percent",
+      "label": "Availability",
+      "read_only": 1,
+      "precision": "2"
+    },
+    {
+      "fieldname": "performance_percent",
+      "fieldtype": "Percent",
+      "label": "Performance",
+      "read_only": 1,
+      "precision": "2"
+    },
+    {
+      "fieldname": "quality_percent",
+      "fieldtype": "Percent",
+      "label": "Quality",
+      "read_only": 1,
+      "precision": "2"
+    },
+    {
+      "fieldname": "oee_percent",
+      "fieldtype": "Percent",
+      "label": "OEE",
+      "read_only": 1,
+      "precision": "2"
+    },
+    {
+      "fieldname": "kpi_column",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "units_per_operator",
+      "fieldtype": "Float",
+      "label": "Units per Operator",
+      "read_only": 1,
+      "precision": "2"
+    },
+    {
+      "fieldname": "units_per_operator_hour",
+      "fieldtype": "Float",
+      "label": "Units per Operator-Hour",
+      "read_only": 1,
+      "precision": "2"
+    },
+    {
+      "fieldname": "kpi_note",
+      "fieldtype": "Small Text",
+      "label": "Performance Note",
       "read_only": 1
     },
     {

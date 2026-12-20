@@ -9,6 +9,7 @@ from css_group_core.manufacturing import (
 	reconcile_materials,
 	reconcile_outputs,
 )
+from css_group_core.tolerance import get_applicable_loss_tolerance
 
 
 class CSSProductionReconciliation(Document):
@@ -236,7 +237,16 @@ class CSSProductionReconciliation(Document):
 		):
 			self.set(field, output_summary[field])
 
-		new_exceptions = build_reconciliation_exceptions(material_rows, output_summary)
+		tolerance = get_applicable_loss_tolerance(
+			self.company, self.css_organizational_unit, self.item_code, run.shift_date
+		)
+		self.loss_tolerance = tolerance.name if tolerance else None
+		self.applied_tolerance_percent = tolerance.tolerance_percent if tolerance else None
+		new_exceptions = build_reconciliation_exceptions(
+			material_rows,
+			output_summary,
+			tolerance_percent=tolerance.tolerance_percent if tolerance else None,
+		)
 		existing_exceptions = {
 			row.exception_key: row for row in (self.exceptions or []) if row.exception_key
 		}

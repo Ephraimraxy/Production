@@ -4,7 +4,7 @@
  "autoname": "format:CSS-MNT-{#####}",
  "doctype": "DocType",
  "engine": "InnoDB",
- "field_order": ["asset","company","css_organizational_unit","event_type","last_service_date","maintenance_interval_days","next_service_date","meter_last","meter_interval","meter_current","started_at","completed_at","diagnosis","work_performed","spare_parts","source_evidence","status","amended_from"],
+ "field_order": ["asset","company","css_organizational_unit","event_type","last_service_date","maintenance_interval_days","next_service_date","meter_last","meter_interval","meter_current","broke_down_at","repair_category","started_at","completed_at","minutes_to_start","total_repair_minutes","total_downtime_minutes","diagnosis","work_performed","spare_parts","source_evidence","status","amended_from"],
  "fields": [
   {"fieldname":"asset","fieldtype":"Link","label":"Asset","options":"Asset","reqd":1,"in_list_view":1},
   {"fieldname":"company","fieldtype":"Link","label":"Company","options":"Company","reqd":1,"in_list_view":1},
@@ -16,8 +16,13 @@
   {"fieldname":"meter_last","fieldtype":"Float","label":"Meter Reading at Last Service","precision":"3"},
   {"fieldname":"meter_interval","fieldtype":"Float","label":"Meter Interval","precision":"3"},
   {"fieldname":"meter_current","fieldtype":"Float","label":"Current Meter Reading","precision":"3"},
+  {"fieldname":"broke_down_at","fieldtype":"Datetime","label":"Broke Down At","description":"When the machine actually stopped working. Required for breakdowns and repairs."},
+  {"fieldname":"repair_category","fieldtype":"Select","label":"Repair Type","options":"\nMechanical\nElectrical\nOther","description":"Required for breakdowns and repairs."},
   {"fieldname":"started_at","fieldtype":"Datetime","label":"Started At"},
   {"fieldname":"completed_at","fieldtype":"Datetime","label":"Completed At"},
+  {"fieldname":"minutes_to_start","fieldtype":"Float","label":"Minutes From Breakdown To Repair Start","read_only":1,"precision":"2"},
+  {"fieldname":"total_repair_minutes","fieldtype":"Float","label":"Repair Time (Minutes)","read_only":1,"precision":"2"},
+  {"fieldname":"total_downtime_minutes","fieldtype":"Float","label":"Total Time Out Of Service (Minutes)","read_only":1,"precision":"2","description":"From breakdown to repair completion."},
   {"fieldname":"diagnosis","fieldtype":"Small Text","label":"Diagnosis and Cause","reqd":1},
   {"fieldname":"work_performed","fieldtype":"Small Text","label":"Work Performed"},
   {"fieldname":"spare_parts","fieldtype":"Small Text","label":"Spares and Parts Used"},
@@ -25,15 +30,15 @@
   {"fieldname":"status","fieldtype":"Select","label":"Status","options":"Draft\nPlanned\nOpen\nCompleted\nCancelled","read_only":1,"in_list_view":1},
   {"fieldname":"amended_from","fieldtype":"Link","label":"Amended From","options":"CSS Maintenance Event","read_only":1,"no_copy":1}
  ],
- "is_submittable":1,
- "module":"CSS Group Core",
- "name":"CSS Maintenance Event",
- "permissions":[
+ "is_submittable": 1,
+ "module": "CSS Group Core",
+ "name": "CSS Maintenance Event",
+ "permissions": [
   {"role":"System Manager","read":1,"create":1,"write":1,"submit":1,"cancel":1,"amend":1},
   {"role":"CSS Core Manager","read":1,"create":1,"write":1,"submit":1,"cancel":1,"amend":1},
   {"role":"CSS Maintenance Planner","read":1,"create":1,"write":1,"submit":1,"cancel":1,"amend":1},
   {"role":"CSS Maintenance Technician","read":1,"create":1,"write":1}
  ],
- "title_field":"asset",
- "track_changes":1
+ "title_field": "asset",
+ "track_changes": 1
 }

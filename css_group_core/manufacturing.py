@@ -2,6 +2,8 @@ from collections import defaultdict
 from decimal import Decimal
 from hashlib import sha256
 
+from css_group_core.tolerance import is_within_tolerance
+
 
 ZERO = Decimal("0")
 OUTPUT_CATEGORIES = ("Good", "Damaged", "Recoverable By-product", "Waste", "WIP")
@@ -199,7 +201,7 @@ def reconcile_outputs(
 	}
 
 
-def build_reconciliation_exceptions(material_rows, output_summary):
+def build_reconciliation_exceptions(material_rows, output_summary, tolerance_percent=None):
 	exceptions = []
 	for row in material_rows:
 		transfer_variance = _signed_quantity(row.get("transfer_variance_qty", 0))
@@ -275,13 +277,23 @@ def build_reconciliation_exceptions(material_rows, output_summary):
 	):
 		variance = _signed_quantity(output_summary[field])
 		if variance:
+			details = f"Measured variance: {variance}. No tolerance has been applied."
+			if field == "unexplained_output_qty" and tolerance_percent is not None:
+				percent = output_summary.get("unexplained_output_percent")
+				if is_within_tolerance(percent, tolerance_percent):
+					continue
+				shown = "undefined" if percent is None else f"{abs(Decimal(str(percent))):.2f}%"
+				details = (
+					f"Measured variance: {variance} ({shown} of theoretical output), above the approved "
+					f"tolerance of {Decimal(str(tolerance_percent)):.2f}%."
+				)
 			exceptions.append(
 				{
 					"exception_key": key,
 					"exception_type": exception_type,
 					"variance_qty": float(variance),
 					"stock_uom": output_summary.get("finished_uom"),
-					"details": f"Measured variance: {variance}. No tolerance has been applied.",
+					"details": details,
 				}
 			)
 
