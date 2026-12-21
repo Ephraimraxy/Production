@@ -77,6 +77,7 @@ def after_migrate():
 		"CSS Maintenance Technician",
 		"CSS Safety Officer",
 		"CSS Safety Approver",
+		"CSS Attendance Feed",
 	):
 		if not frappe.db.exists("Role", role_name):
 			frappe.get_doc(

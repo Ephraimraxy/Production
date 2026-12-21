@@ -62,6 +62,12 @@
       "role": "CSS Core User",
       "read": 1,
       "create": 1
+    },
+    {
+      "role": "CSS Attendance Feed",
+      "read": 1,
+      "write": 1,
+      "create": 1
     }
   ],
   "sort_field": "creation",

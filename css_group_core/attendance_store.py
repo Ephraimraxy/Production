@@ -7,7 +7,7 @@ from css_group_core.attendance_source import APP, RMS, get_selected_source, reso
 @frappe.whitelist()
 def import_rms_attendance(rows):
 	"""Receive fingerprint-clock rows pushed from CSS-RMS (read-only feed; RMS is never written to)."""
-	frappe.only_for(("CSS Core Manager", "System Manager"))
+	frappe.only_for(("CSS Attendance Feed", "CSS Core Manager", "System Manager"))
 	import json
 
 	if isinstance(rows, str):

@@ -127,3 +127,17 @@ class TestOfflineApply(FrappeTestCase):
 		name = self.submit("ap-note-1", "Note", {"details": "belt noisy"})
 		self.assertEqual(review_offline_entry(name, "Applied", "seen"), "Applied")
 		self.assertFalse(frappe.db.get_value("CSS Offline Entry", name, "applied_reference"))
+
+
+class TestAttendanceFeedRole(FrappeTestCase):
+	def test_feed_role_is_least_privilege(self):
+		self.assertTrue(frappe.db.exists("Role", "CSS Attendance Feed"))
+		perms = frappe.get_all("DocPerm", filters={"role": "CSS Attendance Feed"}, fields=["parent", "write", "create", "delete", "submit"])
+		self.assertEqual({p.parent for p in perms}, {"CSS Attendance Record"})
+		self.assertFalse(any(p.delete or p.submit for p in perms))
+
+	def test_import_rejects_bad_rows_without_stopping(self):
+		from css_group_core.attendance_store import import_rms_attendance
+		frappe.set_user("Administrator")
+		out = import_rms_attendance([{"employee": "Z1", "date": "2026-12-03", "minutes_present": 480}, {"employee": "Z2"}, "junk"])
+		self.assertEqual((out["saved"], len(out["errors"])), (1, 2))

@@ -167,4 +167,6 @@ Use Frappe's request, session, and permission handling for errors. Server valida
 - `test_scenario.py` tells one shift end to end (offline downtime applied, availability and OEE, flags, tolerance); it uses made-up figures and switches off only the ERPNext-owned checks.
 - `deploy/`: `backup.sh`, `restore_test.sh` (restores the newest backup into a throw-away site and drops it; tried once on the test site) and `STAGING.md`.
 
-Still to do: the live CSS-RMS feed connection, the real contact email (placeholder remains), a real staging server, and a full run with CSS's own workstations, recipes and capacity figures.
+- **RMS attendance feed**: `integrations/rms_attendance_push.js` (read-only on RMS, token-authenticated, least-privilege `CSS Attendance Feed` role, idempotent). Tested against a running site with made-up rows; it has not been pointed at the real RMS database or run on the RMS host.
+
+Still to do: connect and schedule the feed on the RMS host, the real contact email (placeholder remains), a real staging server, and a full run with CSS's own workstations, recipes and capacity figures.
