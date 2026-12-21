@@ -10,6 +10,7 @@ from frappe.utils import flt, get_datetime, get_time, getdate, now_datetime
 from css_group_core.integrity import evaluate_integrity_flags, format_flags
 from css_group_core.manufacturing import OUTPUT_CATEGORIES
 from css_group_core.operations import build_run_kpis
+from css_group_core.substitution import unplanned_items
 from css_group_core.routing import get_approved_routing_for_plan
 
 
@@ -40,6 +41,7 @@ class CSSManufacturingRun(Document):
 		self.validate_stock_entries()
 		self.validate_outputs()
 		self.validate_downtime()
+		self.set_substitution_note()
 		self.set_performance()
 		self.set_integrity_flags()
 		self.set_status()
@@ -473,6 +475,24 @@ class CSSManufacturingRun(Document):
 		):
 			self.set(field, kpis[field])
 		self.kpi_note = kpis["note"]
+
+	def set_substitution_note(self):
+		"""Record which issued materials were not on the Work Order (approved substitutes)."""
+		self.substitutions_used = ""
+		if not self.work_order or not self.stock_entries:
+			return
+		planned = {
+			row.item_code
+			for row in frappe.get_all(
+				"Work Order Item", filters={"parent": self.work_order}, fields=["item_code"], ignore_permissions=True
+			)
+		}
+		used = set()
+		for entry in getattr(self, "_stock_entry_docs", {}).values():
+			if entry.purpose in ("Material Transfer for Manufacture", "Material Consumption for Manufacture"):
+				used.update(row.item_code for row in entry.items if row.get("s_warehouse"))
+		extra = unplanned_items(used, planned) if planned else []
+		self.substitutions_used = ", ".join(extra)
 
 	def set_integrity_flags(self):
 		"""Warn the reviewer about doubtful figures. Never blocks and never edits a figure."""

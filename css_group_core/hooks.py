@@ -57,6 +57,7 @@ doc_events["Quality Inspection"]["before_cancel"] = (
 	"css_group_core.quality.validate_quality_inspection_cancellation"
 )
 doc_events["Stock Entry"]["validate"] = [
+	"css_group_core.substitution.validate_stock_entry_substitutes",
 	"css_group_core.permissions.validate_operational_document",
 	"css_group_core.quality.validate_stock_entry_quality_release",
 ]

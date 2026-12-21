@@ -10,6 +10,9 @@
 <main>
 <label>What are you recording?<select id="type"></select></label>
 <label id="reasonWrap" hidden>Reason<select id="reason"></select></label>
+<label id="runWrap" hidden>Run code (from the run sheet)<input id="run" type="text"></label>
+<label id="minWrap" hidden>Minutes<input id="minutes" type="number" min="1" max="1440" inputmode="numeric"></label>
+<label id="empWrap" hidden>Employee name or number<input id="employee" type="text"></label>
 <label>Details (what happened, quantity, minutes, names)<textarea id="details" rows="4"></textarea></label>
 <button id="save">Save entry</button>
 <p id="msg" role="status"></p>

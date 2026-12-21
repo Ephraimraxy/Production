@@ -54,7 +54,8 @@
     "integrity_section",
     "reported_at",
     "integrity_flag_count",
-    "integrity_flags"
+    "integrity_flags",
+    "substitutions_used"
   ],
   "fields": [
     {
@@ -393,6 +394,12 @@
       "fieldname": "integrity_flags",
       "fieldtype": "Small Text",
       "label": "Integrity Flags",
+      "read_only": 1
+    },
+    {
+      "fieldname": "substitutions_used",
+      "fieldtype": "Small Text",
+      "label": "Substitute Materials Used",
       "read_only": 1
     }
   ],

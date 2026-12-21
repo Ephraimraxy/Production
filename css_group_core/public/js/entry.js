@@ -19,7 +19,12 @@
     $("reason").innerHTML = ""; c.downtime_reasons.forEach(function (r) { var o = document.createElement("option"); o.value = r.name; o.textContent = r.category + " – " + r.name; $("reason").appendChild(o); });
     toggle();
   }
-  function toggle() { $("reasonWrap").hidden = $("type").value !== "Downtime"; }
+  function toggle() {
+    var t = $("type").value;
+    $("reasonWrap").hidden = $("runWrap").hidden = t !== "Downtime";
+    $("minWrap").hidden = t !== "Downtime" && t !== "Attendance";
+    $("empWrap").hidden = t !== "Attendance";
+  }
   var token = localStorage.getItem("css_entry_csrf") || "";
   function csrf() { return token; }
   function call(method, args) {
@@ -45,9 +50,13 @@
   $("type").addEventListener("change", toggle);
   $("save").addEventListener("click", function () {
     var details = $("details").value.trim(); if (!details) return say("Write the details first.");
-    var p = { details: details }; if ($("type").value === "Downtime") p.reason = $("reason").value;
+    var t = $("type").value, p = { details: details };
+    if (t === "Downtime") { p.reason = $("reason").value; p.run = $("run").value.trim(); p.minutes = $("minutes").value; }
+    if (t === "Attendance") { p.employee = $("employee").value.trim(); p.minutes = $("minutes").value; }
+    if (t === "Downtime" && (!p.run || !p.minutes)) return say("Enter the run code and the minutes lost.");
+    if (t === "Attendance" && (!p.employee || !p.minutes)) return say("Enter the employee and the minutes present.");
     var q = queue(); q.push({ client_id: uid(), entry_type: $("type").value, entered_at: new Date().toISOString(), payload: p });
-    setQueue(q); $("details").value = ""; say(navigator.onLine ? "Saved. Sending…" : "Saved on this phone. Will send when online."); sync();
+    setQueue(q); $("details").value = $("run").value = $("minutes").value = $("employee").value = ""; say(navigator.onLine ? "Saved. Sending…" : "Saved on this phone. Will send when online."); sync();
   });
   $("sync").addEventListener("click", sync);
   window.addEventListener("online", function () { render(); sync(); refreshChoices(); });

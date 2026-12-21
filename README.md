@@ -161,4 +161,10 @@ Use Frappe's request, session, and permission handling for errors. Server valida
 - **Overview report**: average OEE, downtime hours, flagged runs, downtime by category.
 - `.github/workflows/tests.yml` runs the suite on push and pull request. It has not yet been run on GitHub.
 
-Still to do: a real RMS feed connection, applying inbox entries to runs automatically, hard-blocking unapproved substitutes on stock entries, replacing the placeholder contact email, and the staging server.
+- **Offline entries apply themselves**: a supervisor's "Applied" writes downtime onto a draft run (reason, minutes, run code) or attendance onto the attendance records. Incomplete entries stay pending with a plain reason. Output and notes are reviewed by hand.
+- **Unapproved substitutes are blocked** on Stock Entries issued to a Work Order; approved ones are listed on the run (Substitute Materials Used).
+- Energy Reading and Spare Part Watch are now limited by organizational unit like the other records.
+- `test_scenario.py` tells one shift end to end (offline downtime applied, availability and OEE, flags, tolerance); it uses made-up figures and switches off only the ERPNext-owned checks.
+- `deploy/`: `backup.sh`, `restore_test.sh` (restores the newest backup into a throw-away site and drops it; tried once on the test site) and `STAGING.md`.
+
+Still to do: the live CSS-RMS feed connection, the real contact email (placeholder remains), a real staging server, and a full run with CSS's own workstations, recipes and capacity figures.

@@ -5,6 +5,7 @@
   "module": "CSS Group Core",
   "name": "CSS Spare Part Watch",
   "field_order": [
+    "css_organizational_unit",
     "asset",
     "item_code",
     "warehouse",
@@ -17,6 +18,15 @@
     "status"
   ],
   "fields": [
+    {
+      "fieldname": "css_organizational_unit",
+      "fieldtype": "Link",
+      "label": "CSS Organizational Unit",
+      "options": "CSS Organizational Unit",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "read_only_depends_on": "eval:doc.asset"
+    },
     {
       "fieldname": "asset",
       "fieldtype": "Link",

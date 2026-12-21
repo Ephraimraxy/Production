@@ -35,6 +35,8 @@ SCOPED_DOCTYPES = (
 	"CSS Maintenance Event",
 	"CSS Safety Inspection",
 	"CSS Safety Incident",
+	"CSS Energy Reading",
+	"CSS Spare Part Watch",
 	"CSS Quality Specification",
 	"CSS Quality Batch Disposition",
 	"CSS Food Safety Control Point",
@@ -72,6 +74,8 @@ SCOPED_QUERY_HOOKS = {
 	"CSS Maintenance Event": "css_maintenance_event_query",
 	"CSS Safety Inspection": "css_safety_inspection_query",
 	"CSS Safety Incident": "css_safety_incident_query",
+	"CSS Energy Reading": "css_energy_reading_query",
+	"CSS Spare Part Watch": "css_spare_part_watch_query",
 	"CSS Quality Specification": "css_quality_specification_query",
 	"CSS Quality Batch Disposition": "css_quality_batch_disposition_query",
 	"CSS Food Safety Control Point": "css_food_safety_control_point_query",
@@ -248,6 +252,14 @@ def css_safety_inspection_query(user=None):
 
 def css_safety_incident_query(user=None):
 	return _query_for("CSS Safety Incident", user)
+
+
+def css_energy_reading_query(user=None):
+	return _query_for("CSS Energy Reading", user)
+
+
+def css_spare_part_watch_query(user=None):
+	return _query_for("CSS Spare Part Watch", user)
 
 
 def job_card_query(user=None):
