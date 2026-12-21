@@ -8,6 +8,21 @@ CSS Group Core adds the organizational hierarchy and scoped access foundation fo
 
 ERPNext `Company`, `Asset`, and `Workstation` records remain the source of truth for legal entities and equipment. This app does not duplicate stock, manufacturing, accounting, or machine records. Workstation job capacity is not treated as an hourly throughput figure.
 
+## Audit remediation verification (2026-12-21)
+
+The audit remediation branch now includes source and focused-test fixes for app-entry roles, Frappe v16 hook return semantics, stock-boundary quality checks, maintenance lifecycle status and safety investigation lifecycle fields.
+
+- Frappe v16.66.0 runtime `has_controller_permissions()` returned `True` for the explicit scoped/System Manager allow contract.
+- The app allow-list now includes the production, capacity, reconciliation, maintenance and safety operational roles.
+- Stock Entry validation now distinguishes Manufacture finished receipt, incoming receipt/consumption and transfer boundaries by purpose and row direction.
+- Purchase Receipt validation now checks incoming batch release where an active incoming Quality Specification applies.
+- Maintenance lifecycle status is separate from docstatus; submitted Completed events require a completion timestamp.
+- Safety incidents require assigned investigation owner, due date, investigation/corrective evidence and closure evidence for applicable investigations.
+- The original-site remediation suite passed 26/26 focused tests.
+- Live stock safeguards remained unchanged: 7 Stock Ledger Entries, `MAT-STE-2026-00001` remained Draft, and `allow_tests=False`.
+
+This does not claim full permission, cross-company or stock-movement acceptance. Real multi-company users, ERPNext Stock Entry fixtures and restore-site verification remain pending. The restore site became unavailable after a local container restart; no restore-site data was recreated or modified.
+
 ## Production routing and approvals (migrated; operational validation pending)
 
 `CSS Production Routing Approval` provides an evidence-backed, effective-dated approval record for an ERPNext Routing, Company, and production unit. Approval requires explicit, uniquely sequenced operations, Workstations assigned to the same unit, positive operation times and batch sizes, and attached process evidence with a recorded decision. Overlapping approvals are rejected, submitted approvals are immutable, and an approved Routing cannot be edited in place.

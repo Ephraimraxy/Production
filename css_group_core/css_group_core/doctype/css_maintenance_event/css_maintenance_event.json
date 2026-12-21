@@ -4,12 +4,13 @@
  "autoname": "format:CSS-MNT-{#####}",
  "doctype": "DocType",
  "engine": "InnoDB",
- "field_order": ["asset","company","css_organizational_unit","event_type","last_service_date","maintenance_interval_days","next_service_date","meter_last","meter_interval","meter_current","started_at","completed_at","diagnosis","work_performed","spare_parts","source_evidence","status","amended_from"],
+ "field_order": ["asset","company","css_organizational_unit","event_type","lifecycle_status","last_service_date","maintenance_interval_days","next_service_date","meter_last","meter_interval","meter_current","started_at","completed_at","diagnosis","work_performed","spare_parts","source_evidence","status","amended_from"],
  "fields": [
   {"fieldname":"asset","fieldtype":"Link","label":"Asset","options":"Asset","reqd":1,"in_list_view":1},
   {"fieldname":"company","fieldtype":"Link","label":"Company","options":"Company","reqd":1,"in_list_view":1},
   {"fieldname":"css_organizational_unit","fieldtype":"Link","label":"CSS Organizational Unit","options":"CSS Organizational Unit","reqd":1},
   {"fieldname":"event_type","fieldtype":"Select","label":"Event Type","options":"Preventive\nBreakdown\nInspection\nRepair","reqd":1,"in_list_view":1},
+  {"fieldname":"lifecycle_status","fieldtype":"Select","label":"Lifecycle Status","options":"Planned\nOpen\nIn Progress\nCompleted\nCancelled","default":"Open","in_list_view":1},
   {"fieldname":"last_service_date","fieldtype":"Date","label":"Last Service Date"},
   {"fieldname":"maintenance_interval_days","fieldtype":"Int","label":"Maintenance Interval (Days)","non_negative":1},
   {"fieldname":"next_service_date","fieldtype":"Date","label":"Next Service Date","read_only":1},
@@ -22,7 +23,7 @@
   {"fieldname":"work_performed","fieldtype":"Small Text","label":"Work Performed"},
   {"fieldname":"spare_parts","fieldtype":"Small Text","label":"Spares and Parts Used"},
   {"fieldname":"source_evidence","fieldtype":"Attach","label":"Maintenance Evidence"},
-  {"fieldname":"status","fieldtype":"Select","label":"Status","options":"Draft\nPlanned\nOpen\nCompleted\nCancelled","read_only":1,"in_list_view":1},
+  {"fieldname":"status","fieldtype":"Select","label":"Status","options":"Draft\nPlanned\nOpen\nIn Progress\nCompleted\nCancelled","read_only":1,"in_list_view":1},
   {"fieldname":"amended_from","fieldtype":"Link","label":"Amended From","options":"CSS Maintenance Event","read_only":1,"no_copy":1}
  ],
  "is_submittable":1,

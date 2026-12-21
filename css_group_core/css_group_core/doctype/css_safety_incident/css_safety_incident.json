@@ -4,7 +4,7 @@
  "autoname":"format:CSS-SAF-INC-{#####}",
  "doctype":"DocType",
  "engine":"InnoDB",
- "field_order":["company","css_organizational_unit","occurred_at","severity","injury_occurred","injury_details","downtime_minutes","maintenance_event","incident_description","source_evidence","requires_investigation","investigation_summary","corrective_action","status","amended_from"],
+ "field_order":["company","css_organizational_unit","occurred_at","severity","injury_occurred","injury_details","downtime_minutes","maintenance_event","incident_description","source_evidence","requires_investigation","lifecycle_status","investigator","investigation_due","investigation_summary","corrective_action","closure_evidence","closed_at","status","amended_from"],
  "fields":[
   {"fieldname":"company","fieldtype":"Link","label":"Company","options":"Company","reqd":1,"in_list_view":1},
   {"fieldname":"css_organizational_unit","fieldtype":"Link","label":"CSS Organizational Unit","options":"CSS Organizational Unit","reqd":1,"in_list_view":1},
@@ -17,8 +17,13 @@
   {"fieldname":"incident_description","fieldtype":"Small Text","label":"Incident Description","reqd":1},
   {"fieldname":"source_evidence","fieldtype":"Attach","label":"Incident Evidence"},
   {"fieldname":"requires_investigation","fieldtype":"Check","label":"Requires Investigation","read_only":1,"in_list_view":1},
+  {"fieldname":"lifecycle_status","fieldtype":"Select","label":"Lifecycle Status","options":"Reported\nInvestigation\nCorrective Action\nClosed\nCancelled","default":"Reported","in_list_view":1},
+  {"fieldname":"investigator","fieldtype":"Link","label":"Assigned Investigator","options":"User"},
+  {"fieldname":"investigation_due","fieldtype":"Datetime","label":"Investigation Due"},
   {"fieldname":"investigation_summary","fieldtype":"Small Text","label":"Investigation Summary"},
   {"fieldname":"corrective_action","fieldtype":"Small Text","label":"Corrective Action"},
+  {"fieldname":"closure_evidence","fieldtype":"Attach","label":"Closure Evidence"},
+  {"fieldname":"closed_at","fieldtype":"Datetime","label":"Closed At"},
   {"fieldname":"status","fieldtype":"Select","label":"Status","options":"Reported\nInvestigation\nClosed\nCancelled","read_only":1,"in_list_view":1},
   {"fieldname":"amended_from","fieldtype":"Link","label":"Amended From","options":"CSS Safety Incident","read_only":1,"no_copy":1}
  ],

@@ -98,7 +98,7 @@ def execute(filters=None):
 				[f"{filters.from_date} 00:00:00", f"{filters.to_date} 23:59:59"],
 			],
 		},
-		["name", "asset", "status", "css_organizational_unit"],
+		["name", "asset", "status", "lifecycle_status", "css_organizational_unit"],
 	)
 	safety_inspections = get_all_permitted_rows(
 		"CSS Safety Inspection",
@@ -120,7 +120,14 @@ def execute(filters=None):
 				[f"{filters.from_date} 00:00:00", f"{filters.to_date} 23:59:59"],
 			],
 		},
-		["name", "severity", "status", "requires_investigation", "css_organizational_unit"],
+		[
+			"name",
+			"severity",
+			"status",
+			"lifecycle_status",
+			"requires_investigation",
+			"css_organizational_unit",
+		],
 	)
 
 	return get_columns(), build_rows(
@@ -220,7 +227,11 @@ def build_rows(runs, reconciliations, inspections, maintenance, safety_inspectio
 		{
 			"metric": _("Maintenance Events"),
 			"total": len(maintenance),
-			"exceptions": sum(1 for row in maintenance if row.status in ("Open", "Planned")),
+			"exceptions": sum(
+				1
+				for row in maintenance
+				if (row.get("lifecycle_status") or row.status) in ("Open", "In Progress", "Planned")
+			),
 		}
 	)
 	for event in maintenance:
@@ -234,13 +245,21 @@ def build_rows(runs, reconciliations, inspections, maintenance, safety_inspectio
 
 	not_ready = [row for row in safety_inspections if row.readiness_status != "Ready"]
 	open_investigations = [
-		row for row in safety_incidents if int(row.requires_investigation or 0)
+		row
+		for row in safety_incidents
+		if int(row.requires_investigation or 0)
+		and (row.get("lifecycle_status") or row.status) not in ("Closed", "Cancelled")
+	]
+	unclosed_incidents = [
+		row
+		for row in safety_incidents
+		if (row.get("lifecycle_status") or row.status) not in ("Closed", "Cancelled")
 	]
 	rows.append(
 		{
 			"metric": _("Safety Summary"),
 			"total": len(safety_inspections),
-			"exceptions": len(not_ready) + len(safety_incidents),
+			"exceptions": len(not_ready) + len(unclosed_incidents),
 			"open_investigations": len(open_investigations),
 		}
 	)
@@ -252,12 +271,16 @@ def build_rows(runs, reconciliations, inspections, maintenance, safety_inspectio
 			}
 		)
 	for incident in safety_incidents:
+		is_open_investigation = (
+			int(incident.requires_investigation or 0)
+			and (incident.get("lifecycle_status") or incident.status) not in ("Closed", "Cancelled")
+		)
 		rows.append(
 			{
 				"metric": _("Safety Incident"),
 				"safety_incident": incident.name,
 				"severity": incident.severity,
-				"open_investigations": int(incident.requires_investigation or 0),
+				"open_investigations": int(bool(is_open_investigation)),
 			}
 		)
 

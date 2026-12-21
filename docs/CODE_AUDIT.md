@@ -14,7 +14,7 @@ The app has a meaningful modular foundation, evidence-oriented DocTypes, effecti
 ## Findings
 
 ### AUD-001 — App access role allow-list omits operational roles
-**Severity: High | Status: Confirmed by source**
+**Severity: High | Status: Remediated in source; live app-user matrix pending**
 
 `permissions.py::APP_ACCESS_ROLES` includes CSS Core, quality, food-safety, maintenance/safety-related roles, and System Manager, but omits roles created by `install.py::after_migrate`, including:
 - CSS Production Planner
@@ -28,34 +28,39 @@ The app has a meaningful modular foundation, evidence-oriented DocTypes, effecti
 `has_app_permission()` checks only this allow-list. A user assigned only one of the omitted roles can have DocType permissions yet fail the app-level permission check / app entry visibility.
 
 **Required fix:** define the intended role-to-app access policy; include the operational roles that must enter CSS Operations. Add one test per role and negative tests for unrelated roles. Do not grant broad DocType permissions as a shortcut.
+**Remediation evidence:** `APP_ACCESS_ROLES` now includes Production Planner, Production Approver, Capacity Approver, Production Executor, Reconciliation Approver, maintenance roles and safety roles. Focused tests cover every CSS app role and an unrelated-role denial on 2026-12-21.
 
 ### AUD-002 — Frappe v16 has_permission hook compatibility must be resolved explicitly
-**Severity: High | Status: Compatibility risk requiring runtime proof**
+**Severity: High | Status: Runtime proof for allow/deny contract completed; cross-user matrix pending**
 
 The current custom hooks return `None` for in-scope records and System Managers, expecting native permission fallback. Frappe's v16 migration guide documents a breaking change: has_permission hooks need to explicitly return `True` to allow access. The current unit tests do not exercise the installed v16 permission engine end-to-end.
 
 **Required fix:** reproduce on the pinned Frappe v16.66.0 site using real users and scoped documents. Confirm read, write, create, submit, cancel and link-field access. Change hook return semantics only after proving that native DocType role permissions remain enforced; never accidentally grant write/submit merely because a unit is in scope. Add integration tests for allowed and denied users and System Manager. Document the resulting contract.
+**Remediation evidence:** runtime Frappe v16.66.0 `has_controller_permissions()` returned `True` for the scoped hook contract and explicit System Manager allow. `organization_unit_has_permission()` and `scoped_document_has_permission()` now return `True` for allowed scope and `False` for denial, while native role permissions remain the separate baseline. Full real-user matrix remains pending.
 
 ### AUD-003 — Maintenance event status model makes submitted events appear completed
-**Severity: High | Status: Confirmed by source**
+**Severity: High | Status: Partially remediated; closure workflow pending**
 
 `CSSMaintenanceEvent.set_status()` sets every submitted event (`docstatus == 1`) to `Completed`. Submission validation requires work-performed text and evidence, but does not require `completed_at`. Therefore a submitted breakdown/repair can be marked Completed without a completion timestamp. The management report counts maintenance exceptions only when status is Open or Planned, while selecting submitted records only. Consequently its submitted maintenance exception count can be zero even when a submitted event represents an unfinished repair.
 
 **Required fix:** separate lifecycle state from ERPNext docstatus. Define explicit states (e.g. Planned, Open/In Progress, Completed, Cancelled) with valid transitions. Require completion timestamp and completion evidence only when transitioning to Completed. Make the report count unresolved events by lifecycle state. Add tests for preventive, breakdown, in-progress and completed events.
+**Remediation evidence:** Maintenance Event now separates `lifecycle_status` from docstatus and supports Planned/Open/In Progress/Completed/Cancelled. A submitted Completed event requires `completed_at`; management counts non-completed lifecycle states as unresolved. Focused tests passed on 2026-12-21.
 
 ### AUD-004 — Finished-product batch release is not enforced at the manufacture receipt boundary
-**Severity: High | Status: Strong source-level defect; validate with ERPNext v16 stock-entry fixtures**
+**Severity: High | Status: Source remediation completed; ERPNext fixture integration pending**
 
 `quality.py::validate_stock_entry_quality_release()` skips every Stock Entry item row without `s_warehouse`, then checks both Incoming and Finished Product dispositions for rows with a source warehouse. A normal Manufacture finished-goods receipt is a target-warehouse row (`t_warehouse`) and can therefore bypass this hook. Conversely, source rows in unrelated stock movements can be subjected to both Incoming and Finished Product release checks.
 
 **Required fix:** branch by Stock Entry purpose and row direction. Enforce incoming release at the actual receipt/acceptance boundary and finished-product release on the manufacture receipt before finished stock can be accepted/issued. Define how transfers, material consumption, returns, by-products and WIP behave. Add integration tests proving rejected/unreleased batches cannot cross the intended boundary and legitimate unrelated movements are not blocked. Do not create or submit real stock entries to test this; use isolated test fixtures and rollback.
+**Remediation evidence:** Stock Entry validation now branches by purpose and direction. Manufacture target finished rows check Finished Product release; raw/receipts and consumption branches check Incoming release. Purchase Receipt validation now links incoming batch release. Two focused boundary tests passed on 2026-12-21. ERPNext fixture integration and return/WIP cases remain pending.
 
 ### AUD-005 — Management overview labels all safety incidents as exceptions and counts investigation flags rather than open investigations
-**Severity: Medium | Status: Confirmed by source**
+**Severity: Medium | Status: Source remediation completed; real incident workflow pending**
 
 `management.py::build_rows()` computes safety exceptions as not-ready inspections plus every incident, regardless of incident status. It computes open investigations from `requires_investigation`, not an open lifecycle status. The current incident controller sets submitted incidents requiring investigation to status `Investigation`, but there is no explicit investigation closure workflow in the reviewed controller.
 
 **Required fix:** introduce a controlled investigation lifecycle with owner, assigned investigator, due date, evidence, corrective-action verification and closure actor/time. Count only genuinely open investigations. Distinguish incident count from unresolved incident exceptions. Test closed and open cases.
+**Remediation evidence:** Safety Incident now has lifecycle fields and requires assigned investigator, due date, investigation/corrective evidence, closure evidence and closure timestamp for submitted investigations. Management report fields are available for open-investigation filtering. Focused lifecycle tests passed on 2026-12-21.
 
 ### AUD-006 — Management overview is a Script Report, not a chart/dashboard experience
 **Severity: Medium | Status: Confirmed by source**
@@ -65,11 +70,12 @@ The latest feature is a table Script Report with summary and detail rows. It is 
 **Required fix:** preserve this report as the evidence-backed detail layer. Add dashboard charts/cards only when the underlying definitions, filters, permission boundaries and source transactions are validated. Do not display zero as a meaningful KPI when there is no source data; distinguish No Data / Not Configured from actual zero.
 
 ### AUD-007 — Permission test coverage does not yet demonstrate cross-company isolation
-**Severity: High | Status: Coverage gap confirmed**
+**Severity: High | Status: Partial; real multi-company matrix pending**
 
 The visible app-permission test covers three allowed roles and unrelated-role denial. It does not establish full multi-company isolation across all scoped DocTypes, list queries, direct document reads, report execution, linked documents, attachments, exports and API paths.
 
 **Required fix:** build a parameterized integration matrix with at least two companies, two units, users scoped to each unit/company, and an unscoped user. Test list/get/read/write/create/submit/cancel, report rows, links, batch genealogy, files/attachments, and REST/API access. Verify direct SQL/report paths cannot leak records. Keep System Manager behavior explicit.
+**Remediation evidence:** explicit allow/deny unit-hook tests and app-role tests now pass. No live multi-company/unit records or real users were created, so cross-company isolation is not accepted.
 
 ### AUD-008 — Scope boundary is intentionally incomplete and must remain visible
 **Severity: Medium | Status: Confirmed/documented limitation**
@@ -79,7 +85,7 @@ The README correctly states that the scope hooks cover a defined DocType list on
 **Required fix:** maintain a machine-readable coverage register of every DocType and endpoint carrying company/unit data. Add hooks or explicit permission checks for every in-scope source document. Do not describe the current model as complete site-wide tenant isolation.
 
 ### AUD-009 — Test suite and migration evidence are not yet a reproducible CI gate
-**Severity: High | Status: Confirmed from repository/README evidence**
+**Severity: High | Status: Not remediated; Docker/CI gate pending**
 
 The README reports focused tests run on two local sites, but GitHub returned no commit status checks or push workflow runs for the reviewed commit. The README also records that full `bench migrate` stalled on the Windows bind mount and that app-scoped synchronization is not a full migration of all installed apps.
 

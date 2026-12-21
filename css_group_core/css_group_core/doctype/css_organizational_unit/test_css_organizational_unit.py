@@ -153,7 +153,7 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 			patch("css_group_core.permissions.is_system_manager", return_value=False),
 			patch("css_group_core.permissions.get_accessible_unit_names", return_value={"UNIT-A"}),
 		):
-			self.assertIsNone(scoped_document_has_permission(doc, "operator@example.invalid", "read"))
+			self.assertTrue(scoped_document_has_permission(doc, "operator@example.invalid", "read"))
 			doc.css_organizational_unit = "UNIT-B"
 			self.assertFalse(scoped_document_has_permission(doc, "operator@example.invalid", "read"))
 			doc.css_organizational_unit = None
