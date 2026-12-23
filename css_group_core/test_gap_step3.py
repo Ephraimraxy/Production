@@ -1,5 +1,6 @@
 from datetime import date, datetime
 from unittest import TestCase
+from unittest.mock import patch
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
@@ -263,7 +264,12 @@ class TestStep3Database(FrappeTestCase):
 			self.skipTest("No Item on the site")
 		doc = frappe.new_doc("CSS Spare Part Watch")
 		doc.item_code, doc.minimum_qty = item, 1e9
-		CSSSparePartWatch.validate(doc)
+		doc.css_organizational_unit = "TEST-UNIT"
+		with patch(
+			"css_group_core.css_group_core.doctype.css_spare_part_watch.css_spare_part_watch.get_warehouse_names_for_unit",
+			return_value=["TEST-WAREHOUSE"],
+		):
+			CSSSparePartWatch.validate(doc)
 		self.assertGreater(doc.shortage_qty, 0)
 		self.assertIn(doc.status, ("Below Minimum", "Needed For Service", "Order Now"))
 
