@@ -539,6 +539,36 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 			)
 		)
 
+		frappe.set_user(company_manager)
+		self.assertTrue(
+			frappe.has_permission(
+				"CSS Energy Reading",
+				"write",
+				doc=frappe.get_doc("CSS Energy Reading", factory_reading),
+			)
+		)
+		self.assertTrue(
+			frappe.has_permission(
+				"CSS Energy Reading",
+				"delete",
+				doc=frappe.get_doc("CSS Energy Reading", factory_reading),
+			)
+		)
+		self.assertFalse(
+			frappe.has_permission(
+				"CSS Energy Reading",
+				"write",
+				doc=frappe.get_doc("CSS Energy Reading", other_company_reading),
+			)
+		)
+		self.assertFalse(
+			frappe.has_permission(
+				"CSS Energy Reading",
+				"delete",
+				doc=frappe.get_doc("CSS Energy Reading", other_company_reading),
+			)
+		)
+
 		frappe.set_user(unscoped_user)
 		self.assertEqual(frappe.get_list("CSS Energy Reading", pluck="name"), [])
 		self.assertFalse(
