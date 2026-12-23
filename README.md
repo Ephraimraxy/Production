@@ -25,6 +25,8 @@ This did not establish full permission or stock-movement acceptance. The 2026-12
 
 On the latest rerun, 129 app tests reported `OK`, but the `bench run-tests` process then exited with an error while preloading ERPNext Company test records: the site already has an overlapping Fiscal Year (`2026-2027`). Therefore this rerun is not reported as a successful full-suite command; the runner issue and full-suite acceptance remain open. `allow_tests` was restored to `False`.
 
+The first GitHub Actions run for commit `119668b` failed before tests because CI attempted to insert a `CSS Group` Company that ERPNext setup had already created. The workflow now checks for that Company before inserting it; the corrected CI run is pending.
+
 ## Production routing and approvals (migrated; operational validation pending)
 
 `CSS Production Routing Approval` provides an evidence-backed, effective-dated approval record for an ERPNext Routing, Company, and production unit. Approval requires explicit, uniquely sequenced operations, Workstations assigned to the same unit, positive operation times and batch sizes, and attached process evidence with a recorded decision. Overlapping approvals are rejected, submitted approvals are immutable, and an approved Routing cannot be edited in place.
