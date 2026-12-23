@@ -62,6 +62,22 @@ jobs:
           printf '%s\n' "$versions"
           grep -Fxq "frappe 16.66.0" <<< "$versions"
           grep -Fxq "erpnext 16.64.0" <<< "$versions"
+      - name: Build CSS Group Core assets
+        working-directory: /home/runner/bench
+        run: bench build --app css_group_core
+      - name: Verify upgrade migration from previous release
+        working-directory: /home/runner/bench
+        env:
+          CSS_BASELINE_COMMIT: ab4d20671136bbdf47b532dd9f64fca110b058e0
+        run: |
+          git -C apps/css_group_core fetch --depth=1 https://github.com/Ephraimraxy/Production.git "$CSS_BASELINE_COMMIT"
+          git -C apps/css_group_core checkout --detach "$CSS_BASELINE_COMMIT"
+          bench new-site ci-upgrade.localhost --mariadb-root-password root --admin-password admin --install-app erpnext
+          bench --site ci-upgrade.localhost install-app payments
+          bench --site ci-upgrade.localhost install-app css_group_core
+          bench --site ci-upgrade.localhost migrate
+          git -C apps/css_group_core checkout --detach "$GITHUB_SHA"
+          bench --site ci-upgrade.localhost migrate
       - name: Site and tests
         working-directory: /home/runner/bench
         run: |

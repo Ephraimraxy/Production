@@ -14,9 +14,9 @@ Verified in disposable local Frappe 16.66.0 / ERPNext 16.64.0 environments:
 - `bench build --app css_group_core` completed successfully.
 - The baseline candidate passed 163 focused tests on `cssgroup.localhost` and 163 on `restore-test.localhost`.
 - After the permission changes, app-scoped sync and `after_migrate()` ran on `restore-test.localhost`, where all 163 app tests passed again.
-- On the latest rerun, 129 app tests reported `OK`, but `bench run-tests` then exited with an error while preloading ERPNext Company test records because the site already has an overlapping Fiscal Year (`2026-2027`). This rerun is not counted as a successful full-suite command; full-suite acceptance remains open.
+- An earlier local rerun on an existing site reported 129 app tests as `OK`, then `bench run-tests` exited with an error while preloading ERPNext Company test records because that site has an overlapping Fiscal Year (`2026-2027`). The separate clean-site CI runs below passed.
 - GitHub Actions run 51353783290 exposed an install-order defect: CI inserted its Company fixture before `after_migrate()` provisioned the app's scope fields, so Warehouse hooks queried a missing `css_organizational_unit` column. The workflow was changed to run `bench migrate` after app installation and before fixture creation, check for an existing Company, and run on candidate-branch pushes. Subsequent CI bootstrap failures are detailed below.
-- Run 51355622284 then failed because Bench could not find its Redis cache service. Run 51356947128 passed migration but could not create the CI Company because ERPNext's standard `Warehouse Type: Transit` setup fixture was missing. Run 51358885296 completed migration and Company setup but failed during test-record preloading because the `Payment Gateway` DocType was missing; the `payments` app had been fetched but not installed. The workflow now configures all Bench Redis services, installs ERPNext's standard Nigeria setup fixtures and the `payments` app, pins Frappe `v16.66.0` and ERPNext `v16.64.0`, and asserts both versions. A new run is required; no passing CI result is claimed.
+- Run 51355622284 then failed because Bench could not find its Redis cache service. Run 51356947128 passed migration but could not create the CI Company because ERPNext's standard `Warehouse Type: Transit` setup fixture was missing. Run 51358885296 completed migration and Company setup but failed during test-record preloading because the `Payment Gateway` DocType was missing; the `payments` app had been fetched but not installed. After adding all Bench Redis services, the Nigeria setup fixtures and `payments`, run 51361625061 passed clean-site installation, migration, fixture setup and the app test suite on Frappe 16.66.0 / ERPNext 16.64.0. Run 51362705971 also passed on commit `0620c9f`; its logs report 56 Frappe tests and 134 app tests passing, including the real-user scope test with write/delete denial assertions. The candidate workflow now adds an asset build and a migration from baseline commit `ab4d206`; the first run containing these new steps is pending.
 - The quality boundary module passed 15/15 direct `unittest` cases on Frappe 16.66.0. The real-user permission test passed 1/1 on each local site and now includes a same-company create and an other-company create denial.
 - Database-backed tests create real users, two Companies, separate unit trees, unit assignments and Company `User Permission` records. They verify scoped lists, Frappe Link-picker results and document-read boundaries across unit, company and unscoped users.
 - Focused tests cover migration/idempotence of legacy unit permissions, preservation of DocType-specific legacy permissions, duplicate assignment rejection and role-authorized unit creation.
@@ -28,7 +28,7 @@ Verified in disposable local Frappe 16.66.0 / ERPNext 16.64.0 environments:
 - `allow_tests` was rechecked as `False` on both sites after the latest test attempt.
 - No stock transaction or costing transaction was created. Integration fixtures were cleaned/rolled back; no temporary Company or unit records remain.
 
-Permission integration tests have run on both `restore-test.localhost` and `cssgroup.localhost`. The additional company-scope create test passed on both. Full migration and live operational acceptance remain unproven. The tests do not close the full permission matrix, real Stock Entry integration, costing, approved factory configuration or production rollout.
+Permission integration tests have run on both `restore-test.localhost` and `cssgroup.localhost`. The additional company-scope create test passed on both. Upgrade migration from a prior schema snapshot and live operational acceptance remain unproven. The tests do not close the full permission matrix, real Stock Entry integration, costing, approved factory configuration or production rollout.
 
 ## Executive assessment
 
@@ -109,12 +109,12 @@ The README correctly states that the scope hooks cover a defined DocType list on
 
 **Required fix:** maintain a machine-readable coverage register of every DocType and endpoint carrying company/unit data. Add hooks or explicit permission checks for every in-scope source document. Do not describe the current model as complete site-wide tenant isolation.
 
-### AUD-009 — Test suite and migration evidence are not yet a reproducible CI gate
-**Severity: High | Status: CI gate in progress; upgrade/full-migration gate pending**
+### AUD-009 — Upgrade migration and asset-build evidence are not yet CI-verified
+**Severity: High | Status: Clean-install CI passed; new upgrade and asset-build steps awaiting CI**
 
-The reviewed `main` commit had no CI checks. The release-candidate branch now has a clean-install workflow, but its latest run failed during test-record preloading after three bootstrap corrections. Full `bench migrate` previously stalled on the Windows bind mount; app-scoped synchronization is not a full migration of all installed apps. No upgrade from a prior schema snapshot has yet been proven.
+The reviewed `main` commit had no CI checks. The release-candidate clean-install workflow installs pinned Frappe 16.66.0 and ERPNext 16.64.0, migrates a fresh site, provisions the required setup fixtures, and runs the CSS app test suite. Run 51362705971 passed those steps. The candidate workflow has now been extended to build CSS Group Core assets and migrate a site from baseline commit `ab4d206` to the current revision; those new CI steps are not yet verified.
 
-**Required fix:** add CI using pinned Frappe/ERPNext v16-compatible dependencies and disposable MariaDB/Redis services. Run lint/static checks, app tests, migration from a clean site, migration from a prior schema snapshot, and asset build. Publish logs/artifacts. Do not claim migration or build acceptance until those jobs pass.
+**Required fix:** confirm the new upgrade and asset-build CI steps pass and publish their logs. Add lint/static checks if not covered by the app test runner. Do not claim upgrade or build acceptance until those jobs pass.
 
 ### AUD-010 — Submitted safety/maintenance records need stronger lifecycle and correction controls
 **Severity: Medium | Status: Coverage gap**

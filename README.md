@@ -8,7 +8,7 @@ CSS Group Core adds the organizational hierarchy and scoped access foundation fo
 
 ERPNext `Company`, `Asset`, and `Workstation` records remain the source of truth for legal entities and equipment. This app does not duplicate stock, manufacturing, accounting, or machine records. Workstation job capacity is not treated as an hourly throughput figure.
 
-## Audit remediation verification (2026-12-21)
+## Audit remediation and verification (2026-12-23)
 
 The audit remediation branch now includes source and focused-test fixes for app-entry roles, Frappe v16 hook return semantics, stock-boundary quality checks, maintenance lifecycle status and safety investigation lifecycle fields.
 
@@ -25,9 +25,11 @@ The audit remediation branch now includes source and focused-test fixes for app-
 
 This did not establish full permission or stock-movement acceptance. The 2026-12-23 isolated permission test now uses real users, two Companies, separate unit trees, `CSS Organizational Unit Access` assignments, Company `User Permission` records, scoped-list and Link-picker queries, document-read checks on `CSS Energy Reading`, role-authorized unit creation through `frappe.has_permission`, and company-scoped operational-record create/deny behavior. It does not cover every scoped DocType or every API/report/export path.
 
-On the latest rerun, 129 app tests reported `OK`, but the `bench run-tests` process then exited with an error while preloading ERPNext Company test records: the site already has an overlapping Fiscal Year (`2026-2027`). Therefore this rerun is not reported as a successful full-suite command; the runner issue and full-suite acceptance remain open. `allow_tests` was restored to `False`.
+An earlier local rerun on an existing site reported 129 app tests as `OK`, then exited with an error while preloading ERPNext Company test records because that site has an overlapping Fiscal Year (`2026-2027`). This does not invalidate the separate clean-site CI result below. `allow_tests` was restored to `False`.
 
-CI run `51355622284` failed because the workflow did not provide Bench's Redis cache service. Run `51356947128` completed migration but failed while creating the test Company because ERPNext's standard `Warehouse Type: Transit` setup fixture was absent. Run `51358885296` then completed migration and Company setup but failed during test-record preloading because the `Payment Gateway` DocType was missing; the `payments` app had been fetched but not installed. The workflow now installs `payments`, pins Frappe `v16.66.0` and ERPNext `v16.64.0`, verifies both versions, and retains the standard fixture setup. A new run is needed; no clean-install CI pass is claimed.
+CI run `51355622284` failed because the workflow did not provide Bench's Redis cache service. Run `51356947128` completed migration but failed while creating the test Company because ERPNext's standard `Warehouse Type: Transit` setup fixture was absent. Run `51358885296` then completed migration and Company setup but failed during test-record preloading because the `Payment Gateway` DocType was missing; the `payments` app had been fetched but not installed. Those setup issues were corrected. CI run `51361625061` passed clean-site installation, migration, fixture setup and the CSS app test suite with Frappe `16.66.0` and ERPNext `16.64.0`. Run `51362705971` also passed; its logs report 56 Frappe tests and 134 app tests passing, including write/delete denial assertions and the spare-part scope tests.
+
+The candidate CI workflow now also builds CSS Group Core assets and migrates a site from the earlier `ab4d206` baseline to the current revision; the first run containing these steps is pending. The earlier local rerun failure on the existing site was due to its overlapping Fiscal Year (`2026-2027`); do not conflate that failure with the passing clean-site CI run.
 
 ## Production routing and approvals (migrated; operational validation pending)
 
