@@ -123,6 +123,13 @@ The reviewed controllers enforce evidence at submission, but do not consistently
 
 **Required fix:** define a common event lifecycle and correction pattern. Preserve submitted originals; corrections must be linked, reasoned, attributable and approved. Add tests that submitted source evidence and facts cannot be silently rewritten.
 
+### AUD-011 — Spare-part stock totals can cross organizational boundaries
+**Severity: Medium | Status: Material Request scope fixed; stock aggregation policy pending**
+
+`CSSSparePartWatch.validate()` reads `Bin` rows with `ignore_permissions=True`. When no Warehouse is selected, it filters only by Item and sums stock across all Warehouses, Companies and organizational units. That value controls the displayed shortage and may reveal stock outside the watch's scope. The request action now derives Company and organizational unit from selected watches and rejects a mixed-unit request; focused tests cover those boundaries.
+
+**Required fix:** CSS must define whether spare-part availability may include shared, central or cross-unit Warehouses. Then scope the Bin query to that approved rule and add real multi-company/unit tests. Until then, do not rely on an unfiltered Spare Part Watch total for purchase decisions.
+
 ## Priority order
 
 1. AUD-002 and AUD-007: prove and repair v16 permission behavior and cross-company isolation.
@@ -130,7 +137,8 @@ The reviewed controllers enforce evidence at submission, but do not consistently
 3. AUD-004: correct quality release enforcement at stock boundaries.
 4. AUD-003 and AUD-005: repair maintenance and incident lifecycle/KPI semantics.
 5. AUD-009: CI, clean migration and asset-build gate.
-6. AUD-006, AUD-008 and AUD-010: dashboard layer, coverage register and event correction governance.
+6. AUD-011: complete inventory visibility rules after CSS approves warehouse-sharing policy.
+7. AUD-006, AUD-008 and AUD-010: dashboard layer, coverage register and event correction governance.
 
 ## Acceptance criteria for this audit to be closed
 

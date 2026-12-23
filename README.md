@@ -120,6 +120,8 @@ The app now includes source-only EOQ, reorder-point, shortage and inventory-turn
 
 `CSS Maintenance Event` provides submitted evidence-backed maintenance and repair chronology for ERPNext Assets, including date and meter thresholds, start/completion timestamps, diagnosis, work performed and spare-part notes. `CSS Safety Inspection` records PPE, first-aid and fire-extinguisher readiness with evidence and organizational-unit scope. `CSS Safety Incident` records severity, injury, downtime, linked maintenance, evidence, investigation and corrective action. Critical, high-severity, injury or downtime incidents require investigation and corrective-action evidence.
 
+The Spare Part Watch action now derives the Material Request Company and organizational unit from selected watches and rejects requests mixing units. Its stock total still aggregates all Warehouses for an Item when no Warehouse is selected; do not use that unfiltered total for scoped purchase decisions until CSS approves the shared-warehouse policy and the query is restricted accordingly.
+
 The three DocTypes, roles, workspace links and organizational scope were synchronized on both local sites. Seven focused maintenance/safety tests pass on both sites. No Asset, maintenance event, safety inspection or safety incident records were created. Health, mental-wellbeing or employee-sensitive data is not collected by this implementation.
 
 ## Management operations overview

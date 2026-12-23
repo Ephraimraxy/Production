@@ -30,6 +30,8 @@ def make_material_request(names):
 	import json
 
 	names = json.loads(names) if isinstance(names, str) else names
+	if not isinstance(names, list) or not names:
+		frappe.throw(_("Select one or more spare-part watches."))
 	rows = []
 	for name in names:
 		doc = frappe.get_doc("CSS Spare Part Watch", name)
@@ -38,9 +40,21 @@ def make_material_request(names):
 			rows.append(doc)
 	if not rows:
 		frappe.throw(_("None of the selected spare parts is short."))
+
+	unit_names = {doc.css_organizational_unit for doc in rows}
+	if len(unit_names) != 1 or not next(iter(unit_names)):
+		frappe.throw(
+			_("Select short spare-part watches from one assigned CSS Organizational Unit.")
+		)
+	unit_name = next(iter(unit_names))
+	company = frappe.db.get_value("CSS Organizational Unit", unit_name, "company")
+	if not company:
+		frappe.throw(_("The selected CSS Organizational Unit must be linked to a Company."))
+
 	request = frappe.new_doc("Material Request")
 	request.material_request_type = "Purchase"
-	request.company = frappe.defaults.get_user_default("Company") or frappe.db.get_single_value("Global Defaults", "default_company")
+	request.company = company
+	request.css_organizational_unit = unit_name
 	request.schedule_date = frappe.utils.add_days(frappe.utils.nowdate(), 7)
 	for doc in rows:
 		request.append("items", {
