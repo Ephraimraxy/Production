@@ -44,6 +44,7 @@ jobs:
         run: |
           bench new-site ci.localhost --mariadb-root-password root --admin-password admin --install-app erpnext
           bench --site ci.localhost install-app css_group_core
+          bench --site ci.localhost migrate
           bench --site ci.localhost set-config allow_tests true
           if ! bench --site ci.localhost execute frappe.db.exists --args "('Company', 'CSS Group')" | grep -q '^CSS Group$'; then
             bench --site ci.localhost execute frappe.client.insert --kwargs '{"doc": {"doctype": "Company", "company_name": "CSS Group", "abbr": "CSS", "default_currency": "NGN", "country": "Nigeria"}}'

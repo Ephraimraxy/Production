@@ -25,7 +25,7 @@ This did not establish full permission or stock-movement acceptance. The 2026-12
 
 On the latest rerun, 129 app tests reported `OK`, but the `bench run-tests` process then exited with an error while preloading ERPNext Company test records: the site already has an overlapping Fiscal Year (`2026-2027`). Therefore this rerun is not reported as a successful full-suite command; the runner issue and full-suite acceptance remain open. `allow_tests` was restored to `False`.
 
-The first GitHub Actions run for commit `119668b` failed before tests because CI attempted to insert a `CSS Group` Company that ERPNext setup had already created. The workflow now checks for that Company before inserting it and runs on candidate-branch pushes so the fix can be verified; a corrected CI run is pending.
+GitHub Actions run `51353783290` exposed an install-order defect: CI inserted its Company fixture before `after_migrate()` had provisioned the app's scope fields, so Warehouse hooks queried a missing `css_organizational_unit` column. The workflow now runs `bench migrate` after app installation and before creating fixtures, checks whether the Company exists, and runs on candidate-branch pushes. A corrected CI run is pending.
 
 ## Production routing and approvals (migrated; operational validation pending)
 
