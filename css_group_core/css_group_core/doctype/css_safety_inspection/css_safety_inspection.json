@@ -1,31 +1,164 @@
 {
- "actions": [],
- "allow_import":1,
- "autoname":"format:CSS-SAF-I-{#####}",
- "doctype":"DocType",
- "engine":"InnoDB",
- "field_order":["company","css_organizational_unit","inspection_date","ppe_checked","first_aid_available","fire_extinguisher_available","readiness_status","inspection_notes","source_evidence","status","amended_from"],
- "fields":[
-  {"fieldname":"company","fieldtype":"Link","label":"Company","options":"Company","reqd":1,"in_list_view":1},
-  {"fieldname":"css_organizational_unit","fieldtype":"Link","label":"CSS Organizational Unit","options":"CSS Organizational Unit","reqd":1,"in_list_view":1},
-  {"fieldname":"inspection_date","fieldtype":"Datetime","label":"Inspection Date","reqd":1,"in_list_view":1},
-  {"fieldname":"ppe_checked","fieldtype":"Check","label":"PPE Available and Checked","default":"0"},
-  {"fieldname":"first_aid_available","fieldtype":"Check","label":"First Aid Available","default":"0"},
-  {"fieldname":"fire_extinguisher_available","fieldtype":"Check","label":"Fire Extinguisher Available","default":"0"},
-  {"fieldname":"readiness_status","fieldtype":"Select","label":"Readiness Status","options":"Ready\nNot Ready","read_only":1,"in_list_view":1},
-  {"fieldname":"inspection_notes","fieldtype":"Small Text","label":"Inspection Findings"},
-  {"fieldname":"source_evidence","fieldtype":"Attach","label":"Inspection Evidence"},
-  {"fieldname":"status","fieldtype":"Select","label":"Status","options":"Draft\nCompleted\nCancelled","read_only":1,"in_list_view":1},
-  {"fieldname":"amended_from","fieldtype":"Link","label":"Amended From","options":"CSS Safety Inspection","read_only":1,"no_copy":1}
- ],
- "is_submittable":1,
- "module":"CSS Group Core",
- "name":"CSS Safety Inspection",
- "permissions":[
-  {"role":"System Manager","read":1,"create":1,"write":1,"submit":1,"cancel":1,"amend":1},
-  {"role":"CSS Core Manager","read":1,"create":1,"write":1,"submit":1,"cancel":1,"amend":1},
-  {"role":"CSS Safety Officer","read":1,"create":1,"write":1,"submit":1,"cancel":1,"amend":1},
-  {"role":"CSS Safety Approver","read":1,"submit":1,"cancel":1,"amend":1}
- ],
- "track_changes":1
+  "actions": [],
+  "allow_import": 1,
+  "autoname": "format:CSS-SAF-I-{#####}",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "company",
+    "css_organizational_unit",
+    "inspection_date",
+    "ppe_checked",
+    "first_aid_available",
+    "fire_extinguisher_available",
+    "readiness_status",
+    "inspection_notes",
+    "source_evidence",
+    "status",
+    "amended_from",
+    "checklist_section",
+    "checklist_template",
+    "checklist_items",
+    "checklist_status"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "Company",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "css_organizational_unit",
+      "fieldtype": "Link",
+      "label": "CSS Organizational Unit",
+      "options": "CSS Organizational Unit",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "inspection_date",
+      "fieldtype": "Datetime",
+      "label": "Inspection Date",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "ppe_checked",
+      "fieldtype": "Check",
+      "label": "PPE Available and Checked",
+      "default": "0"
+    },
+    {
+      "fieldname": "first_aid_available",
+      "fieldtype": "Check",
+      "label": "First Aid Available",
+      "default": "0"
+    },
+    {
+      "fieldname": "fire_extinguisher_available",
+      "fieldtype": "Check",
+      "label": "Fire Extinguisher Available",
+      "default": "0"
+    },
+    {
+      "fieldname": "readiness_status",
+      "fieldtype": "Select",
+      "label": "Readiness Status",
+      "options": "Ready\nNot Ready",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "inspection_notes",
+      "fieldtype": "Small Text",
+      "label": "Inspection Findings"
+    },
+    {
+      "fieldname": "source_evidence",
+      "fieldtype": "Attach",
+      "label": "Inspection Evidence"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "Draft\nCompleted\nCancelled",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "options": "CSS Safety Inspection",
+      "read_only": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "checklist_section",
+      "fieldtype": "Section Break",
+      "label": "Checklist"
+    },
+    {
+      "fieldname": "checklist_template",
+      "fieldtype": "Link",
+      "label": "Checklist Template",
+      "options": "CSS Safety Checklist Template"
+    },
+    {
+      "fieldname": "checklist_items",
+      "fieldtype": "Table",
+      "label": "Checklist Items",
+      "options": "CSS Safety Inspection Item"
+    },
+    {
+      "fieldname": "checklist_status",
+      "fieldtype": "Data",
+      "label": "Checklist Status",
+      "read_only": 1
+    }
+  ],
+  "is_submittable": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Safety Inspection",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "create": 1,
+      "write": 1,
+      "submit": 1,
+      "cancel": 1,
+      "amend": 1
+    },
+    {
+      "role": "CSS Core Manager",
+      "read": 1,
+      "create": 1,
+      "write": 1,
+      "submit": 1,
+      "cancel": 1,
+      "amend": 1
+    },
+    {
+      "role": "CSS Safety Officer",
+      "read": 1,
+      "create": 1,
+      "write": 1,
+      "submit": 1,
+      "cancel": 1,
+      "amend": 1
+    },
+    {
+      "role": "CSS Safety Approver",
+      "read": 1,
+      "submit": 1,
+      "cancel": 1,
+      "amend": 1
+    }
+  ],
+  "track_changes": 1
 }

@@ -1,0 +1,131 @@
+{
+  "actions": [],
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "module": "CSS Group Core",
+  "name": "CSS Spare Part Watch",
+  "field_order": [
+    "css_organizational_unit",
+    "asset",
+    "item_code",
+    "warehouse",
+    "minimum_qty",
+    "upcoming_need_qty",
+    "lead_time_days",
+    "next_service_date",
+    "stock_qty",
+    "shortage_qty",
+    "status"
+  ],
+  "fields": [
+    {
+      "fieldname": "css_organizational_unit",
+      "fieldtype": "Link",
+      "label": "CSS Organizational Unit",
+      "options": "CSS Organizational Unit",
+      "in_list_view": 1,
+      "in_standard_filter": 1,
+      "read_only_depends_on": "eval:doc.asset"
+    },
+    {
+      "fieldname": "asset",
+      "fieldtype": "Link",
+      "label": "Asset",
+      "options": "Asset",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "item_code",
+      "fieldtype": "Link",
+      "label": "Spare Part",
+      "options": "Item",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "warehouse",
+      "fieldtype": "Link",
+      "label": "Warehouse",
+      "options": "Warehouse"
+    },
+    {
+      "fieldname": "minimum_qty",
+      "fieldtype": "Float",
+      "label": "Minimum Stock",
+      "reqd": 1
+    },
+    {
+      "fieldname": "upcoming_need_qty",
+      "fieldtype": "Float",
+      "label": "Needed For Next Service",
+      "default": "0"
+    },
+    {
+      "fieldname": "lead_time_days",
+      "fieldtype": "Int",
+      "label": "Supplier Lead Time (days)",
+      "default": "0"
+    },
+    {
+      "fieldname": "next_service_date",
+      "fieldtype": "Date",
+      "label": "Next Service Date"
+    },
+    {
+      "fieldname": "stock_qty",
+      "fieldtype": "Float",
+      "label": "Stock Now",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "shortage_qty",
+      "fieldtype": "Float",
+      "label": "Shortage Qty",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Data",
+      "label": "Status",
+      "read_only": 1,
+      "in_list_view": 1
+    }
+  ],
+  "track_changes": 1,
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "delete": 1
+    },
+    {
+      "role": "CSS Core Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "delete": 1
+    },
+    {
+      "role": "CSS Maintenance Planner",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "CSS Core User",
+      "read": 1
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "autoname": "hash",
+  "naming_rule": "Random"
+}

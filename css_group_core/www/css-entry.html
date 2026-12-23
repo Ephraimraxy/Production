@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSS Production Entry</title>
+<link rel="stylesheet" href="/assets/css_group_core/css/entry.css">
+</head><body>
+<p id="signin" hidden style="padding:16px">Please <a href="/login?redirect-to=/css-entry">sign in</a> to enter production figures.</p>
+<header><img src="/assets/css_group_core/images/css-group-badge.svg" alt="CSS Group" height="36"><h1>Production Entry</h1>
+<span id="net" class="pill">checking…</span></header>
+<main>
+<label>What are you recording?<select id="type"></select></label>
+<label id="reasonWrap" hidden>Reason<select id="reason"></select></label>
+<label id="runWrap" hidden>Run code (from the run sheet)<input id="run" type="text"></label>
+<label id="minWrap" hidden>Minutes<input id="minutes" type="number" min="1" max="1440" inputmode="numeric"></label>
+<label id="empWrap" hidden>Employee name or number<input id="employee" type="text"></label>
+<label>Details (what happened, quantity, minutes, names)<textarea id="details" rows="4"></textarea></label>
+<button id="save">Save entry</button>
+<p id="msg" role="status"></p>
+<h2>Waiting to send: <span id="count">0</span></h2>
+<ul id="queue"></ul>
+<button id="sync" class="secondary">Send now</button>
+</main>
+<script src="/assets/css_group_core/js/entry.js"></script>
+</body></html>

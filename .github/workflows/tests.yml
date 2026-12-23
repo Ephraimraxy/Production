@@ -1,0 +1,49 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=10
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install bench
+        run: |
+          pip install frappe-bench
+          bench init --skip-redis-config-generation --skip-assets --frappe-branch version-16-hotfix ~/bench
+      - name: Get apps
+        working-directory: /home/runner/bench
+        run: |
+          bench get-app --branch version-16-hotfix payments https://github.com/frappe/payments
+          bench get-app --branch version-16-hotfix erpnext https://github.com/frappe/erpnext
+          bench get-app css_group_core "$GITHUB_WORKSPACE"
+      - name: Site and tests
+        working-directory: /home/runner/bench
+        run: |
+          bench new-site ci.localhost --mariadb-root-password root --admin-password admin --install-app erpnext
+          bench --site ci.localhost install-app css_group_core
+          bench --site ci.localhost set-config allow_tests true
+          bench --site ci.localhost execute frappe.client.insert --kwargs '{"doc": {"doctype": "Company", "company_name": "CSS Group", "abbr": "CSS", "default_currency": "NGN", "country": "Nigeria"}}'
+          bench --site ci.localhost run-tests --app css_group_core

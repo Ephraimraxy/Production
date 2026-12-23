@@ -143,22 +143,17 @@
       "report": 1
     },
     {
-      "role": "CSS Production Approver",
-      "read": 1,
-      "write": 1,
-      "create": 1,
-      "submit": 1,
-      "cancel": 1,
-      "amend": 1,
-      "report": 1
-    },
-    {
       "role": "CSS Reconciliation Approver",
       "read": 1,
       "report": 1
     },
     {
       "role": "CSS Production Planner",
+      "read": 1,
+      "report": 1
+    },
+    {
+      "role": "CSS Production Approver",
       "read": 1,
       "report": 1
     }

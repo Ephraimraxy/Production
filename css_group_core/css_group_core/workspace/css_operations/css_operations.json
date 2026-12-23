@@ -17,7 +17,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Planning & Capacity",
-   "link_count": 6,
+   "link_count": 14,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -77,6 +77,86 @@
    "label": "CSS Downtime Reason",
    "link_count": 0,
    "link_to": "CSS Downtime Reason",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Attendance Settings",
+   "link_count": 0,
+   "link_to": "CSS Attendance Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Offline Entry",
+   "link_count": 0,
+   "link_to": "CSS Offline Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Attendance Record",
+   "link_count": 0,
+   "link_to": "CSS Attendance Record",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Spare Part Watch",
+   "link_count": 0,
+   "link_to": "CSS Spare Part Watch",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Substitution Approval",
+   "link_count": 0,
+   "link_to": "CSS Substitution Approval",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Safety Checklist Template",
+   "link_count": 0,
+   "link_to": "CSS Safety Checklist Template",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Fitness Check",
+   "link_count": 0,
+   "link_to": "CSS Fitness Check",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Energy Reading",
+   "link_count": 0,
+   "link_to": "CSS Energy Reading",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"

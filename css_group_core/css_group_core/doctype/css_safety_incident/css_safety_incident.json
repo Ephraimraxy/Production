@@ -1,35 +1,173 @@
 {
- "actions": [],
- "allow_import":1,
- "autoname":"format:CSS-SAF-INC-{#####}",
- "doctype":"DocType",
- "engine":"InnoDB",
- "field_order":["company","css_organizational_unit","occurred_at","severity","injury_occurred","injury_details","downtime_minutes","maintenance_event","incident_description","source_evidence","requires_investigation","investigation_summary","corrective_action","status","amended_from"],
- "fields":[
-  {"fieldname":"company","fieldtype":"Link","label":"Company","options":"Company","reqd":1,"in_list_view":1},
-  {"fieldname":"css_organizational_unit","fieldtype":"Link","label":"CSS Organizational Unit","options":"CSS Organizational Unit","reqd":1,"in_list_view":1},
-  {"fieldname":"occurred_at","fieldtype":"Datetime","label":"Occurred At","reqd":1,"in_list_view":1},
-  {"fieldname":"severity","fieldtype":"Select","label":"Severity","options":"Low\nMedium\nHigh\nCritical","reqd":1,"in_list_view":1},
-  {"fieldname":"injury_occurred","fieldtype":"Check","label":"Injury Occurred","default":"0"},
-  {"fieldname":"injury_details","fieldtype":"Small Text","label":"Injury Details"},
-  {"fieldname":"downtime_minutes","fieldtype":"Float","label":"Downtime Minutes","non_negative":1,"precision":"2","default":"0"},
-  {"fieldname":"maintenance_event","fieldtype":"Link","label":"Linked Maintenance Event","options":"CSS Maintenance Event"},
-  {"fieldname":"incident_description","fieldtype":"Small Text","label":"Incident Description","reqd":1},
-  {"fieldname":"source_evidence","fieldtype":"Attach","label":"Incident Evidence"},
-  {"fieldname":"requires_investigation","fieldtype":"Check","label":"Requires Investigation","read_only":1,"in_list_view":1},
-  {"fieldname":"investigation_summary","fieldtype":"Small Text","label":"Investigation Summary"},
-  {"fieldname":"corrective_action","fieldtype":"Small Text","label":"Corrective Action"},
-  {"fieldname":"status","fieldtype":"Select","label":"Status","options":"Reported\nInvestigation\nClosed\nCancelled","read_only":1,"in_list_view":1},
-  {"fieldname":"amended_from","fieldtype":"Link","label":"Amended From","options":"CSS Safety Incident","read_only":1,"no_copy":1}
- ],
- "is_submittable":1,
- "module":"CSS Group Core",
- "name":"CSS Safety Incident",
- "permissions":[
-  {"role":"System Manager","read":1,"create":1,"write":1,"submit":1,"cancel":1,"amend":1},
-  {"role":"CSS Core Manager","read":1,"create":1,"write":1,"submit":1,"cancel":1,"amend":1},
-  {"role":"CSS Safety Officer","read":1,"create":1,"write":1,"submit":1,"cancel":1,"amend":1},
-  {"role":"CSS Safety Approver","read":1,"submit":1,"cancel":1,"amend":1}
- ],
- "track_changes":1
+  "actions": [],
+  "allow_import": 1,
+  "autoname": "format:CSS-SAF-INC-{#####}",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "company",
+    "css_organizational_unit",
+    "occurred_at",
+    "severity",
+    "injury_occurred",
+    "injury_details",
+    "downtime_minutes",
+    "maintenance_event",
+    "incident_description",
+    "source_evidence",
+    "requires_investigation",
+    "investigation_summary",
+    "corrective_action",
+    "status",
+    "amended_from",
+    "accident_type"
+  ],
+  "fields": [
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "Company",
+      "options": "Company",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "css_organizational_unit",
+      "fieldtype": "Link",
+      "label": "CSS Organizational Unit",
+      "options": "CSS Organizational Unit",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "occurred_at",
+      "fieldtype": "Datetime",
+      "label": "Occurred At",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "severity",
+      "fieldtype": "Select",
+      "label": "Severity",
+      "options": "Low\nMedium\nHigh\nCritical",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "injury_occurred",
+      "fieldtype": "Check",
+      "label": "Injury Occurred",
+      "default": "0"
+    },
+    {
+      "fieldname": "injury_details",
+      "fieldtype": "Small Text",
+      "label": "Injury Details"
+    },
+    {
+      "fieldname": "downtime_minutes",
+      "fieldtype": "Float",
+      "label": "Downtime Minutes",
+      "non_negative": 1,
+      "precision": "2",
+      "default": "0"
+    },
+    {
+      "fieldname": "maintenance_event",
+      "fieldtype": "Link",
+      "label": "Linked Maintenance Event",
+      "options": "CSS Maintenance Event"
+    },
+    {
+      "fieldname": "incident_description",
+      "fieldtype": "Small Text",
+      "label": "Incident Description",
+      "reqd": 1
+    },
+    {
+      "fieldname": "source_evidence",
+      "fieldtype": "Attach",
+      "label": "Incident Evidence"
+    },
+    {
+      "fieldname": "requires_investigation",
+      "fieldtype": "Check",
+      "label": "Requires Investigation",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "investigation_summary",
+      "fieldtype": "Small Text",
+      "label": "Investigation Summary"
+    },
+    {
+      "fieldname": "corrective_action",
+      "fieldtype": "Small Text",
+      "label": "Corrective Action"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "Reported\nInvestigation\nClosed\nCancelled",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "options": "CSS Safety Incident",
+      "read_only": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "accident_type",
+      "fieldtype": "Select",
+      "label": "Accident Type",
+      "options": "\nSlip Or Fall\nMachine Contact\nElectrical\nLifting Injury\nChemical Or Dust\nFire\nVehicle\nOther"
+    }
+  ],
+  "is_submittable": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Safety Incident",
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "create": 1,
+      "write": 1,
+      "submit": 1,
+      "cancel": 1,
+      "amend": 1
+    },
+    {
+      "role": "CSS Core Manager",
+      "read": 1,
+      "create": 1,
+      "write": 1,
+      "submit": 1,
+      "cancel": 1,
+      "amend": 1
+    },
+    {
+      "role": "CSS Safety Officer",
+      "read": 1,
+      "create": 1,
+      "write": 1,
+      "submit": 1,
+      "cancel": 1,
+      "amend": 1
+    },
+    {
+      "role": "CSS Safety Approver",
+      "read": 1,
+      "submit": 1,
+      "cancel": 1,
+      "amend": 1
+    }
+  ],
+  "track_changes": 1
 }

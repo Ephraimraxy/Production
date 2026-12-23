@@ -1,0 +1,113 @@
+{
+  "actions": [],
+  "autoname": "hash",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "icon": "upload",
+  "module": "CSS Group Core",
+  "name": "CSS Offline Entry",
+  "naming_rule": "Random",
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "track_changes": 1,
+  "field_order": [
+    "client_id",
+    "entry_type",
+    "status",
+    "entered_at",
+    "received_at",
+    "late_minutes",
+    "payload",
+    "review_note",
+    "applied_reference"
+  ],
+  "fields": [
+    {
+      "fieldname": "client_id",
+      "fieldtype": "Data",
+      "label": "Device Entry ID",
+      "reqd": 1,
+      "unique": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "entry_type",
+      "fieldtype": "Select",
+      "label": "Entry Type",
+      "options": "Downtime\nOutput\nAttendance\nNote",
+      "reqd": 1,
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "label": "Status",
+      "options": "Pending Review\nApplied\nRejected",
+      "default": "Pending Review",
+      "in_list_view": 1,
+      "in_standard_filter": 1
+    },
+    {
+      "fieldname": "entered_at",
+      "fieldtype": "Datetime",
+      "label": "Entered On Device At",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "received_at",
+      "fieldtype": "Datetime",
+      "label": "Received By System At",
+      "read_only": 1
+    },
+    {
+      "fieldname": "late_minutes",
+      "fieldtype": "Int",
+      "label": "Minutes Between Entry And Receipt",
+      "read_only": 1
+    },
+    {
+      "fieldname": "payload",
+      "fieldtype": "Code",
+      "options": "JSON",
+      "label": "Entry Details",
+      "reqd": 1
+    },
+    {
+      "fieldname": "review_note",
+      "fieldtype": "Small Text",
+      "label": "Review Note"
+    },
+    {
+      "fieldname": "applied_reference",
+      "fieldtype": "Data",
+      "label": "Applied To",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "report": 1
+    },
+    {
+      "role": "CSS Core Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1
+    },
+    {
+      "role": "CSS Core User",
+      "read": 1,
+      "create": 1
+    }
+  ]
+}
