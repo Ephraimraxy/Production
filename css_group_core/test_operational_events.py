@@ -70,6 +70,30 @@ class TestOperationalEventControllers(TestCase):
 		with self.assertRaises(frappe.ValidationError):
 			event.validate_completion()
 
+	def test_completed_maintenance_requires_completion_timestamp(self):
+		event = frappe.new_doc("CSS Maintenance Event")
+		event.docstatus = 1
+		event.lifecycle_status = "Completed"
+		event.work_performed = "Replaced belt"
+		event.source_evidence = "/files/maintenance-evidence.pdf"
+		event.completed_at = None
+		with self.assertRaises(frappe.ValidationError):
+			event.validate_completion()
+
+	def test_submitted_incident_requires_investigation_owner_and_due_date(self):
+		incident = frappe.new_doc("CSS Safety Incident")
+		incident.docstatus = 1
+		incident.severity = "High"
+		incident.injury_occurred = 0
+		incident.downtime_minutes = 0
+		incident.source_evidence = "/files/incident-evidence.pdf"
+		incident.investigation_summary = "Investigating"
+		incident.corrective_action = "Install guard"
+		incident.investigator = None
+		incident.investigation_due = None
+		with self.assertRaises(frappe.ValidationError):
+			incident.validate_investigation()
+
 	def test_maintenance_asset_and_unit_must_match(self):
 		event = frappe.new_doc("CSS Maintenance Event")
 		event.asset = "ASSET-1"

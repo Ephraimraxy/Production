@@ -89,14 +89,16 @@ class CSSMaintenanceEvent(Document):
 							", ".join(missing)
 						)
 					)
+			if self.lifecycle_status == "Completed" and not self.completed_at:
+				frappe.throw(_("A completed maintenance event requires a completion timestamp."))
 
 	def set_status(self):
 		if self.docstatus == 2:
 			self.status = "Cancelled"
 		elif self.docstatus == 1:
-			self.status = "Completed"
+			self.status = self.lifecycle_status or "Open"
 		else:
-			self.status = "Planned" if self.event_type == "Preventive" else "Open"
+			self.status = self.lifecycle_status or ("Planned" if self.event_type == "Preventive" else "Open")
 
 	def before_submit(self):
 		self.validate_completion()
@@ -192,12 +194,20 @@ class CSSSafetyIncident(Document):
 				frappe.throw(_("Record the investigation summary for this incident."))
 			if requires_investigation and not (self.corrective_action or "").strip():
 				frappe.throw(_("Record corrective action for this incident."))
+			if requires_investigation and not self.investigator:
+				frappe.throw(_("Assign an investigator for this incident."))
+			if requires_investigation and not self.investigation_due:
+				frappe.throw(_("Set an investigation due date for this incident."))
+			if self.lifecycle_status == "Closed" and not self.closed_at:
+				frappe.throw(_("A closed incident requires a closure timestamp."))
+			if self.lifecycle_status == "Closed" and not (self.closure_evidence or "").strip():
+				frappe.throw(_("Attach closure evidence before closing an incident."))
 
 	def set_status(self):
 		if self.docstatus == 2:
 			self.status = "Cancelled"
 		elif self.docstatus == 1:
-			self.status = "Closed" if not self.requires_investigation else "Investigation"
+			self.status = self.lifecycle_status or ("Closed" if not self.requires_investigation else "Investigation")
 		else:
 			self.status = "Reported"
 

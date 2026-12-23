@@ -61,6 +61,10 @@ doc_events["Stock Entry"]["validate"] = [
 	"css_group_core.permissions.validate_operational_document",
 	"css_group_core.quality.validate_stock_entry_quality_release",
 ]
+doc_events["Purchase Receipt"]["validate"] = [
+	"css_group_core.permissions.validate_operational_document",
+	"css_group_core.quality.validate_purchase_receipt_quality_release",
+]
 doc_events["Delivery Note"] = {
 	"validate": "css_group_core.quality.validate_delivery_note_quality_release",
 }

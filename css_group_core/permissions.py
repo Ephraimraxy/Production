@@ -11,6 +11,11 @@ APP_ACCESS_ROLES = frozenset(
 		"CSS Quality Approver",
 		"CSS Food Safety Manager",
 		"CSS Food Safety User",
+		"CSS Production Planner",
+		"CSS Production Approver",
+		"CSS Capacity Approver",
+		"CSS Production Executor",
+		"CSS Reconciliation Approver",
 		"CSS Maintenance Planner",
 		"CSS Maintenance Technician",
 		"CSS Safety Officer",
@@ -354,13 +359,13 @@ def organization_unit_query(user=None):
 def organization_unit_has_permission(doc, user=None, permission_type=None):
 	user = user or frappe.session.user
 	if is_system_manager(user):
-		return None
+		return True
 
 	allowed_names = get_accessible_unit_names(user)
 	if doc and doc.name in allowed_names:
-		return None
+		return True
 	if permission_type == "create" and doc and doc.parent_unit in allowed_names:
-		return None
+		return True
 
 	return False
 
@@ -371,10 +376,10 @@ def scoped_document_has_permission(doc, user=None, permission_type=None):
 
 	user = user or frappe.session.user
 	if is_system_manager(user):
-		return None
+		return True
 
 	if doc.get(SCOPE_FIELD) in get_accessible_unit_names(user):
-		return None
+		return True
 
 	return False
 
