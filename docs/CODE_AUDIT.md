@@ -126,9 +126,9 @@ The reviewed controllers enforce evidence at submission, but do not consistently
 ### AUD-011 — Spare-part stock totals can cross organizational boundaries
 **Severity: Medium | Status: Material Request scope fixed; stock aggregation policy pending**
 
-`CSSSparePartWatch.validate()` reads `Bin` rows with `ignore_permissions=True`. When no Warehouse is selected, it filters only by Item and sums stock across all Warehouses, Companies and organizational units. That value controls the displayed shortage and may reveal stock outside the watch's scope. The request action now derives Company and organizational unit from selected watches and rejects a mixed-unit request; focused tests cover those boundaries.
+`CSSSparePartWatch.validate()` reads `Bin` rows with `ignore_permissions=True`. When no Warehouse is selected, it filters only by Item and sums stock across all Warehouses, Companies and organizational units. When a Warehouse is selected, the watch does not require that Warehouse's unit to match the watch's unit. These behaviors may reveal or use availability outside the watch's scope. The request action now derives Company and organizational unit from selected watches and rejects a mixed-unit request; focused tests cover those boundaries.
 
-**Required fix:** CSS must define whether spare-part availability may include shared, central or cross-unit Warehouses. Then scope the Bin query to that approved rule and add real multi-company/unit tests. Until then, do not rely on an unfiltered Spare Part Watch total for purchase decisions.
+**Required fix:** CSS must define whether spare-part availability may include shared, central or cross-unit Warehouses. Then scope the Bin query and validate Warehouse assignment according to that approved rule, and add real multi-company/unit tests. Until then, do not rely on unfiltered or cross-unit Spare Part Watch totals for purchase decisions.
 
 ## Priority order
 
