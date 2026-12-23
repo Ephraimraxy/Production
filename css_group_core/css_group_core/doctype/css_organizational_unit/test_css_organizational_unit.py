@@ -6,8 +6,8 @@ from frappe.tests.utils import FrappeTestCase
 
 from css_group_core.permissions import (
 	SCOPED_DOCTYPES,
-	get_accessible_unit_names,
 	batch_query,
+	get_accessible_unit_names,
 	inherit_operational_unit,
 	permission_applies_to_organization_unit,
 	resolve_accessible_unit_names,
@@ -15,6 +15,7 @@ from css_group_core.permissions import (
 	validate_operational_document,
 	work_order_query,
 )
+from css_group_core.warehouse_access import get_warehouse_names_for_unit
 
 IGNORE_TEST_RECORD_DEPENDENCIES = ["Company"]
 
@@ -27,6 +28,7 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		self.created_permission_names = []
 		self.created_access_names = []
 		self.created_energy_reading_names = []
+		self.created_warehouse_names = []
 		frappe.set_user("Administrator")
 		self.company = frappe.db.get_value("Company", {"company_name": "CSS Group"}, "name")
 		self.assertTrue(self.company, "The CSS Group Company must exist on the test site.")
@@ -47,6 +49,9 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		for name in reversed(self.created_energy_reading_names):
 			if frappe.db.exists("CSS Energy Reading", name):
 				frappe.delete_doc("CSS Energy Reading", name, force=True, ignore_permissions=True)
+		for name in reversed(self.created_warehouse_names):
+			if frappe.db.exists("Warehouse", name):
+				frappe.delete_doc("Warehouse", name, force=True, ignore_permissions=True)
 		for name in reversed(self.created_unit_names):
 			if frappe.db.exists("CSS Organizational Unit", name):
 				frappe.delete_doc(
@@ -141,6 +146,22 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		self.created_energy_reading_names.append(doc.name)
 		return doc.name
 
+	def create_warehouse(self, company, unit, shared_units=None):
+		doc = frappe.get_doc(
+			{
+				"doctype": "Warehouse",
+				"warehouse_name": f"Scope Test Warehouse {self.suffix}",
+				"company": company,
+				"css_organizational_unit": unit,
+				"css_shared_with_units": [
+					{"css_organizational_unit": shared_unit}
+					for shared_unit in shared_units or []
+				],
+			}
+		).insert(ignore_permissions=True)
+		self.created_warehouse_names.append(doc.name)
+		return doc
+
 	def test_valid_group_to_production_line_hierarchy(self):
 		group = self.create_unit("Group", "GROUP")
 		company = self.create_unit("Company", "COMPANY", group.name, self.company)
@@ -234,6 +255,33 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 			self.assertTrue(field, doctype)
 			self.assertEqual(field.options, "CSS Organizational Unit", doctype)
 			self.assertFalse(field.ignore_user_permissions, f"{doctype}.{field.fieldname}")
+		shared_warehouses = frappe.get_meta("Warehouse").get_field("css_shared_with_units")
+		self.assertTrue(shared_warehouses)
+		self.assertEqual(shared_warehouses.fieldtype, "Table")
+		self.assertEqual(shared_warehouses.options, "CSS Warehouse Shared Unit")
+		self.assertTrue(frappe.get_meta("CSS Warehouse Shared Unit").istable)
+
+	def test_warehouse_is_visible_to_a_unit_only_when_explicitly_shared(self):
+		group = self.create_unit("Group", "SHARED-WH-GROUP")
+		company_unit = self.create_unit(
+			"Company", "SHARED-WH-COMPANY", group.name, self.company
+		)
+		source_unit = self.create_unit(
+			"Factory", "SHARED-WH-SOURCE", company_unit.name, self.company
+		)
+		target_unit = self.create_unit(
+			"Factory", "SHARED-WH-TARGET", company_unit.name, self.company
+		)
+		warehouse = self.create_warehouse(
+			self.company, source_unit.name, [target_unit.name]
+		)
+
+		self.assertEqual(
+			get_warehouse_names_for_unit(source_unit.name), [warehouse.name]
+		)
+		self.assertEqual(
+			get_warehouse_names_for_unit(target_unit.name), [warehouse.name]
+		)
 
 	def test_scoped_document_permission_allows_only_assigned_units(self):
 		doc = frappe._dict(
@@ -467,6 +515,9 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 				"CSS Organizational Unit", "create", doc=new_department
 			)
 		)
+		company_reading = self.create_energy_reading(self.company, peer_factory_a.name)
+		with self.assertRaises(frappe.ValidationError):
+			self.create_energy_reading(other_company, factory_b.name)
 
 		frappe.set_user(unit_user)
 		self.assertEqual(
@@ -526,12 +577,42 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		frappe.set_user(company_user)
 		self.assertEqual(
 			set(frappe.get_list("CSS Energy Reading", pluck="name")),
-			{factory_reading, department_reading, peer_reading},
+			{factory_reading, department_reading, peer_reading, company_reading},
 		)
 		self.assertFalse(
 			frappe.has_permission(
 				"CSS Energy Reading",
 				"read",
+				doc=frappe.get_doc("CSS Energy Reading", other_company_reading),
+			)
+		)
+
+		frappe.set_user(company_manager)
+		self.assertTrue(
+			frappe.has_permission(
+				"CSS Energy Reading",
+				"write",
+				doc=frappe.get_doc("CSS Energy Reading", factory_reading),
+			)
+		)
+		self.assertTrue(
+			frappe.has_permission(
+				"CSS Energy Reading",
+				"delete",
+				doc=frappe.get_doc("CSS Energy Reading", factory_reading),
+			)
+		)
+		self.assertFalse(
+			frappe.has_permission(
+				"CSS Energy Reading",
+				"write",
+				doc=frappe.get_doc("CSS Energy Reading", other_company_reading),
+			)
+		)
+		self.assertFalse(
+			frappe.has_permission(
+				"CSS Energy Reading",
+				"delete",
 				doc=frappe.get_doc("CSS Energy Reading", other_company_reading),
 			)
 		)

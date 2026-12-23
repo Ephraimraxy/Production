@@ -37,6 +37,10 @@ doc_events = {
 	}
 	for doctype in SCOPED_DOCTYPES
 }
+doc_events["Warehouse"]["validate"] = [
+	"css_group_core.permissions.validate_operational_document",
+	"css_group_core.warehouse_access.validate_warehouse_sharing",
+]
 doc_events["Asset"]["validate"] = [
 	"css_group_core.permissions.validate_operational_document",
 	"css_group_core.equipment.validate_asset_register",

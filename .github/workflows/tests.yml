@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, release/100-percent-candidate]
   pull_request:
 
 jobs:
@@ -18,9 +18,24 @@ jobs:
         options: >-
           --health-cmd="healthcheck.sh --connect --innodb_initialized"
           --health-interval=5s --health-timeout=5s --health-retries=10
-      redis:
+      redis-cache:
         image: redis:7
-        ports: ["6379:6379"]
+        ports: ["13000:6379"]
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s --health-timeout=5s --health-retries=10
+      redis-queue:
+        image: redis:7
+        ports: ["11000:6379"]
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s --health-timeout=5s --health-retries=10
+      redis-socketio:
+        image: redis:7
+        ports: ["12000:6379"]
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s --health-timeout=5s --health-retries=10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,18 +47,47 @@ jobs:
       - name: Install bench
         run: |
           pip install frappe-bench
-          bench init --skip-redis-config-generation --skip-assets --frappe-branch version-16-hotfix ~/bench
+          bench init --skip-redis-config-generation --skip-assets --frappe-branch v16.66.0 ~/bench
+          cd ~/bench
+          bench set-config -g redis_cache redis://127.0.0.1:13000
+          bench set-config -g redis_queue redis://127.0.0.1:11000
+          bench set-config -g redis_socketio redis://127.0.0.1:12000
       - name: Get apps
         working-directory: /home/runner/bench
         run: |
           bench get-app --branch version-16-hotfix payments https://github.com/frappe/payments
-          bench get-app --branch version-16-hotfix erpnext https://github.com/frappe/erpnext
+          bench get-app --branch v16.64.0 erpnext https://github.com/frappe/erpnext
           bench get-app css_group_core "$GITHUB_WORKSPACE"
+          versions="$(bench version --format legacy)"
+          printf '%s\n' "$versions"
+          grep -Fxq "frappe 16.66.0" <<< "$versions"
+          grep -Fxq "erpnext 16.64.0" <<< "$versions"
+      - name: Build CSS Group Core assets
+        working-directory: /home/runner/bench
+        run: bench build --app css_group_core
+      - name: Verify upgrade migration from previous release
+        working-directory: /home/runner/bench
+        env:
+          CSS_BASELINE_COMMIT: ab4d20671136bbdf47b532dd9f64fca110b058e0
+        run: |
+          git -C apps/css_group_core fetch --depth=1 https://github.com/Ephraimraxy/Production.git "$CSS_BASELINE_COMMIT"
+          git -C apps/css_group_core checkout --detach "$CSS_BASELINE_COMMIT"
+          bench new-site ci-upgrade.localhost --mariadb-root-password root --admin-password admin --install-app erpnext
+          bench --site ci-upgrade.localhost install-app payments
+          bench --site ci-upgrade.localhost install-app css_group_core
+          bench --site ci-upgrade.localhost migrate
+          git -C apps/css_group_core checkout --detach "$GITHUB_SHA"
+          bench --site ci-upgrade.localhost migrate
       - name: Site and tests
         working-directory: /home/runner/bench
         run: |
           bench new-site ci.localhost --mariadb-root-password root --admin-password admin --install-app erpnext
+          bench --site ci.localhost install-app payments
           bench --site ci.localhost install-app css_group_core
+          bench --site ci.localhost migrate
           bench --site ci.localhost set-config allow_tests true
-          bench --site ci.localhost execute frappe.client.insert --kwargs '{"doc": {"doctype": "Company", "company_name": "CSS Group", "abbr": "CSS", "default_currency": "NGN", "country": "Nigeria"}}'
+          bench --site ci.localhost execute erpnext.setup.setup_wizard.operations.install_fixtures.install --kwargs '{"country": "Nigeria"}'
+          if ! bench --site ci.localhost execute frappe.db.exists --args "('Company', 'CSS Group')" | grep -q '^CSS Group$'; then
+            bench --site ci.localhost execute frappe.client.insert --kwargs '{"doc": {"doctype": "Company", "company_name": "CSS Group", "abbr": "CSS", "default_currency": "NGN", "country": "Nigeria"}}'
+          fi
           bench --site ci.localhost run-tests --app css_group_core

@@ -8,7 +8,7 @@ CSS Group Core adds the organizational hierarchy and scoped access foundation fo
 
 ERPNext `Company`, `Asset`, and `Workstation` records remain the source of truth for legal entities and equipment. This app does not duplicate stock, manufacturing, accounting, or machine records. Workstation job capacity is not treated as an hourly throughput figure.
 
-## Audit remediation verification (2026-12-21)
+## Audit remediation and verification (2026-12-23)
 
 The audit remediation branch now includes source and focused-test fixes for app-entry roles, Frappe v16 hook return semantics, stock-boundary quality checks, maintenance lifecycle status and safety investigation lifecycle fields.
 
@@ -20,10 +20,17 @@ The audit remediation branch now includes source and focused-test fixes for app-
 - Safety incidents require assigned investigation owner, due date, investigation/corrective evidence and closure evidence for applicable investigations.
 - The original-site remediation suite passed 26/26 focused tests.
 - Live stock safeguards remained unchanged: 7 Stock Ledger Entries, `MAT-STE-2026-00001` remained Draft, and `allow_tests=False`.
+- On 2026-12-23, the quality boundary module passed 15/15 direct `unittest` cases on Frappe 16.66.0. The real-user cross-company permission test passed 1/1 on both local sites, including an allowed same-company create and a denied other-company create.
+- The permission tests left no temporary Company, organizational unit, access assignment or test user; both sites still have 7 Stock Ledger Entries, the protected Stock Entry remains Draft, and `allow_tests=False`.
+- The warehouse-sharing change passes 9/9 focused tests and 1/1 database-backed same-company Warehouse-sharing test on `restore-test.localhost`; test warehouses and units were removed afterward.
 
-This did not establish full permission or stock-movement acceptance. The 2026-12-23 isolated permission test now uses real users, two Companies, separate unit trees, `CSS Organizational Unit Access` assignments, Company `User Permission` records, scoped-list and Link-picker queries, document-read checks on `CSS Energy Reading`, and a role-authorized unit-create check through `frappe.has_permission`. It does not cover every scoped DocType or every API/report/export path.
+This did not establish full permission or stock-movement acceptance. The 2026-12-23 isolated permission test now uses real users, two Companies, separate unit trees, `CSS Organizational Unit Access` assignments, Company `User Permission` records, scoped-list and Link-picker queries, document-read checks on `CSS Energy Reading`, role-authorized unit creation through `frappe.has_permission`, and company-scoped operational-record create/deny behavior. It does not cover every scoped DocType or every API/report/export path.
 
-On the latest rerun, 129 app tests reported `OK`, but the `bench run-tests` process then exited with an error while preloading ERPNext Company test records: the site already has an overlapping Fiscal Year (`2026-2027`). Therefore this rerun is not reported as a successful full-suite command; the runner issue and full-suite acceptance remain open. `allow_tests` was restored to `False`.
+An earlier local rerun on an existing site reported 129 app tests as `OK`, then exited with an error while preloading ERPNext Company test records because that site has an overlapping Fiscal Year (`2026-2027`). This does not invalidate the separate clean-site CI result below. `allow_tests` was restored to `False`.
+
+CI run `51355622284` failed because the workflow did not provide Bench's Redis cache service. Run `51356947128` completed migration but failed while creating the test Company because ERPNext's standard `Warehouse Type: Transit` setup fixture was absent. Run `51358885296` then completed migration and Company setup but failed during test-record preloading because the `Payment Gateway` DocType was missing; the `payments` app had been fetched but not installed. Those setup issues were corrected. CI run `51361625061` passed clean-site installation, migration, fixture setup and the CSS app test suite with Frappe `16.66.0` and ERPNext `16.64.0`. Run `51362705971` also passed; its logs report 56 Frappe tests and 134 app tests passing, including write/delete denial assertions and the spare-part scope tests.
+
+CI run `51364697028` passed the asset build, migration from the earlier `ab4d206` baseline, clean-site installation, and app tests. A follow-up local full `bench migrate` stalled at Frappe's DocType sync on the Windows bind mount and was stopped; the app's `after_migrate()` hook completed on the restore site. The latest warehouse-sharing code still needs its own CI run. The earlier local test rerun failure on the existing site was due to its overlapping Fiscal Year (`2026-2027`); do not conflate it with the passing clean-site CI runs.
 
 ## Production routing and approvals (migrated; operational validation pending)
 
@@ -116,6 +123,8 @@ The app now includes source-only EOQ, reorder-point, shortage and inventory-turn
 
 `CSS Maintenance Event` provides submitted evidence-backed maintenance and repair chronology for ERPNext Assets, including date and meter thresholds, start/completion timestamps, diagnosis, work performed and spare-part notes. `CSS Safety Inspection` records PPE, first-aid and fire-extinguisher readiness with evidence and organizational-unit scope. `CSS Safety Incident` records severity, injury, downtime, linked maintenance, evidence, investigation and corrective action. Critical, high-severity, injury or downtime incidents require investigation and corrective-action evidence.
 
+Spare Part Watch stock calculations are now limited to active Warehouses assigned to the watch's unit or explicitly shared with it in the same Company. Cross-company sharing, inaccessible-unit sharing, and a selected Warehouse outside that set are rejected; an unconfigured unit cannot produce a misleading zero-stock result. Material Requests derive Company and organizational unit from the selected watches and reject mixed-unit selections. The Warehouse form's "Shared with CSS Organizational Units" table is the explicit sharing configuration; CSS must still assign real warehouse/unit mappings before this feature is operational. No warehouse-sharing data or stock transactions were created for production. The focused and database-backed tests pass locally; CI for this latest change is pending.
+
 The three DocTypes, roles, workspace links and organizational scope were synchronized on both local sites. Seven focused maintenance/safety tests pass on both sites. No Asset, maintenance event, safety inspection or safety incident records were created. Health, mental-wellbeing or employee-sensitive data is not collected by this implementation.
 
 ## Management operations overview
@@ -143,16 +152,17 @@ The `release/100-percent-candidate` branch combines the larger operational imple
 - App asset build passed with `bench build --app css_group_core` and exit code 0.
 - The baseline candidate passed **163/163 tests** on `cssgroup.localhost` and **163/163** on `restore-test.localhost`.
 - After the permission changes, app-scoped sync and `after_migrate()` ran on `restore-test.localhost`; the complete app suite passed **163/163 tests** there again.
-- The permission integration test uses real users, two Companies, separate unit trees, unit assignments and Company `User Permission` records. It verifies list, Link-picker and document-read boundaries across unit, company and unscoped users, plus role-authorized unit creation.
+- The permission integration test uses real users, two Companies, separate unit trees, unit assignments and Company `User Permission` records. It verifies list, Link-picker and document-read boundaries across unit, company and unscoped users, role-authorized unit creation, and company-scoped record creation/denial.
 - Legacy unit-permission migration, preservation of DocType-specific legacy permissions, idempotence and duplicate-assignment rejection pass focused tests.
-- The latest permission changes have not been synchronized or retested on `cssgroup.localhost`.
+- App-scoped synchronization and `after_migrate()` now complete on both sites. Each has all 36 scope fields, the access DocType and workspace link; `allow_tests` remains `False`.
+- The updated real-user permission test has passed on both `cssgroup.localhost` and `restore-test.localhost`. Verification confirmed no temporary test Companies, units, access assignments or users remain.
 - The recreated restore site was populated from the verified `20261219_135021-cssgroup_localhost` backup.
 - Both sites retained 7 Stock Ledger Entries.
 - `MAT-STE-2026-00001` remained Draft (`docstatus=0`) on both sites.
 - `allow_tests` remained `False` on both sites.
 - No production stock transaction was created. Integration test fixtures were removed/rolled back; no test Company or organizational units remain.
 
-This evidence establishes source, migration-adjacent and asset-build progress. It does not establish full production acceptance. Full `bench migrate` still stalled on the Windows bind mount, so app-scoped synchronization was used. The latest permission changes were synchronized only on `restore-test.localhost`. Full migration, broader permission matrices across every scoped DocType and API/report/export path, real stock fixtures, costing, approved factory data, HRMS, staging, recovery rehearsal and CSS operational acceptance remain outstanding.
+This evidence establishes source, app-scoped synchronization and asset-build progress. It does not establish full production acceptance. Full `bench migrate` still stalled on the Windows bind mount, so app-scoped synchronization was used. Full migration, broader permission matrices across every scoped DocType and API/report/export path, real stock fixtures, costing, approved factory data, HRMS, staging, recovery rehearsal and CSS operational acceptance remain outstanding.
 
 On 2026-12-19, a full `bench migrate` against the Docker Desktop Windows bind mount stalled during DocType synchronization and did not complete. Subsequent app-scoped synchronization of `css_group_core` DocTypes and its `after_migrate()` hook completed with exit code `0` on both sites. This workaround does not constitute a successful full migration of the installed apps.
 
@@ -182,7 +192,7 @@ The Frappe desk now uses the [CSS Group badge from CSS-RMS](https://github.com/b
 
 The CSS Group app should present staff with responsive, task-focused pages while retaining ERPNext records, permissions, audit history, and transaction controls as the system of record. Native desk pages remain available for administration and specialist work. Avoid duplicating stock, production, employee, or approval data in a separate store.
 
-The `CSS Operations` Frappe workspace includes entry points for planning, manufacturing, material, quality, food-safety, and equipment records, including the quality overview report. App-scoped synchronization loaded the workspace on both sites. The app entry and workspace are restricted to CSS Core, Quality, and Food Safety roles, plus System Managers.
+The `CSS Operations` Frappe workspace includes entry points for planning, manufacturing, material, quality, food-safety, and equipment records, including the quality overview report. App-scoped synchronization loaded the workspace on both sites. The app-entry allow-list covers CSS Core, Production, Capacity, Reconciliation, Quality, Food Safety, Maintenance, and Safety roles, plus System Managers; the separate attendance-feed integration role is not a desk-app role.
 
 Use Frappe's request, session, and permission handling for errors. Server validation should return clear, translated explanations; unexpected failures should remain in the site's error log rather than exposing stack traces to staff. Do not automatically retry a write: Frappe method calls commonly use POST even when a method reads data, so retry safety must be established per operation. Preserve native connection-loss and permission messages, and add contextual guidance only when it does not duplicate those messages.
 

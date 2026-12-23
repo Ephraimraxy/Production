@@ -8,6 +8,8 @@ from css_group_core.food_safety import evaluate_food_safety_measurement
 from css_group_core.quality import (
 	get_active_quality_specification,
 	get_all_permitted_rows,
+	validate_delivery_note_quality_release,
+	validate_purchase_receipt_quality_release,
 	validate_quality_inspection_source,
 	validate_stock_entry_quality_release,
 )
@@ -230,6 +232,87 @@ class TestStockEntryQualityBoundary(TestCase):
 			"RAW-1",
 			"RAW-BATCH-1",
 			"Incoming",
+			"COMPANY",
+			"UNIT-A",
+			date(2026, 12, 21),
+		)
+
+
+class TestStockReleaseDocumentBoundaries(TestCase):
+	@patch("css_group_core.quality._require_batch_release")
+	@patch("css_group_core.quality._batch_numbers_from_row")
+	def test_purchase_receipt_checks_incoming_batch_release(
+		self, batch_numbers, require_release
+	):
+		batch_numbers.return_value = ["RAW-BATCH-1"]
+		doc = SimpleNamespace(
+			posting_date=date(2026, 12, 21),
+			company="COMPANY",
+			css_organizational_unit="UNIT-A",
+			items=[frappe._dict(item_code="RAW-1")],
+		)
+
+		validate_purchase_receipt_quality_release(doc)
+
+		require_release.assert_called_once_with(
+			"RAW-1",
+			"RAW-BATCH-1",
+			"Incoming",
+			"COMPANY",
+			"UNIT-A",
+			date(2026, 12, 21),
+		)
+
+	@patch("css_group_core.quality.frappe.db.get_value", return_value="UNIT-A")
+	@patch("css_group_core.quality._require_batch_release")
+	@patch("css_group_core.quality._batch_numbers_from_row")
+	def test_delivery_note_resolves_unit_from_warehouse_when_document_unit_is_missing(
+		self, batch_numbers, require_release, get_value
+	):
+		batch_numbers.return_value = ["FG-BATCH-1"]
+		doc = SimpleNamespace(
+			posting_date=date(2026, 12, 21),
+			company="COMPANY",
+			items=[frappe._dict(item_code="FG-1", warehouse="Finished Goods")],
+			get=lambda key, default=None: getattr(doc, key, default),
+		)
+
+		validate_delivery_note_quality_release(doc)
+
+		get_value.assert_called_once_with(
+			"Warehouse", "Finished Goods", "css_organizational_unit"
+		)
+		require_release.assert_called_once_with(
+			"FG-1",
+			"FG-BATCH-1",
+			"Finished Product",
+			"COMPANY",
+			"UNIT-A",
+			date(2026, 12, 21),
+		)
+
+	@patch("css_group_core.quality.frappe.db.get_value")
+	@patch("css_group_core.quality._require_batch_release")
+	@patch("css_group_core.quality._batch_numbers_from_row")
+	def test_delivery_note_uses_document_unit_without_warehouse_lookup(
+		self, batch_numbers, require_release, get_value
+	):
+		batch_numbers.return_value = ["FG-BATCH-1"]
+		doc = SimpleNamespace(
+			posting_date=date(2026, 12, 21),
+			company="COMPANY",
+			css_organizational_unit="UNIT-A",
+			items=[frappe._dict(item_code="FG-1", warehouse="Finished Goods")],
+			get=lambda key, default=None: getattr(doc, key, default),
+		)
+
+		validate_delivery_note_quality_release(doc)
+
+		get_value.assert_not_called()
+		require_release.assert_called_once_with(
+			"FG-1",
+			"FG-BATCH-1",
+			"Finished Product",
 			"COMPANY",
 			"UNIT-A",
 			date(2026, 12, 21),

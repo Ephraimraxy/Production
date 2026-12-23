@@ -3,13 +3,28 @@ from frappe import _
 from frappe.model.document import Document
 
 from css_group_core.spare_parts import watch_status
+from css_group_core.warehouse_access import get_warehouse_names_for_unit
 
 
 class CSSSparePartWatch(Document):
 	def validate(self):
-		filters = {"item_code": self.item_code}
-		if self.warehouse:
-			filters["warehouse"] = self.warehouse
+		if not self.css_organizational_unit:
+			frappe.throw(_("Assign this Spare Part Watch to a CSS Organizational Unit first."))
+
+		warehouse_names = get_warehouse_names_for_unit(self.css_organizational_unit)
+		if not warehouse_names:
+			frappe.throw(
+				_("Assign an active Warehouse to this unit or share one with it before checking stock.")
+			)
+		if self.warehouse and self.warehouse not in warehouse_names:
+			frappe.throw(
+				_("The selected Warehouse must be assigned to or shared with this CSS Organizational Unit.")
+			)
+
+		filters = {
+			"item_code": self.item_code,
+			"warehouse": ["in", [self.warehouse] if self.warehouse else warehouse_names],
+		}
 		bins = frappe.get_all("Bin", filters=filters, fields=["actual_qty"], ignore_permissions=True)
 		self.stock_qty = sum(float(row.actual_qty or 0) for row in bins)
 		days = None
@@ -30,6 +45,8 @@ def make_material_request(names):
 	import json
 
 	names = json.loads(names) if isinstance(names, str) else names
+	if not isinstance(names, list) or not names:
+		frappe.throw(_("Select one or more spare-part watches."))
 	rows = []
 	for name in names:
 		doc = frappe.get_doc("CSS Spare Part Watch", name)
@@ -38,9 +55,21 @@ def make_material_request(names):
 			rows.append(doc)
 	if not rows:
 		frappe.throw(_("None of the selected spare parts is short."))
+
+	unit_names = {doc.css_organizational_unit for doc in rows}
+	if len(unit_names) != 1 or not next(iter(unit_names)):
+		frappe.throw(
+			_("Select short spare-part watches from one assigned CSS Organizational Unit.")
+		)
+	unit_name = next(iter(unit_names))
+	company = frappe.db.get_value("CSS Organizational Unit", unit_name, "company")
+	if not company:
+		frappe.throw(_("The selected CSS Organizational Unit must be linked to a Company."))
+
 	request = frappe.new_doc("Material Request")
 	request.material_request_type = "Purchase"
-	request.company = frappe.defaults.get_user_default("Company") or frappe.db.get_single_value("Global Defaults", "default_company")
+	request.company = company
+	request.css_organizational_unit = unit_name
 	request.schedule_date = frappe.utils.add_days(frappe.utils.nowdate(), 7)
 	for doc in rows:
 		request.append("items", {
