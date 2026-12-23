@@ -130,6 +130,23 @@ Source-only calculations now derive energy cost, cost per output unit, kWh per o
 
 ## Migration recovery and isolated restore verification
 
+## 100-percent release-candidate verification (2026-12-23)
+
+The `release/100-percent-candidate` branch combines the larger operational implementation and the audit-remediation branch. It was merged from `origin/claude/step1-gap-fixes` and `origin/remediation/audit-pr-1`.
+
+- Merge candidate commit: `ab4d206`.
+- Python source parsing passed across 135 Python files.
+- App asset build passed with `bench build --app css_group_core` and exit code 0.
+- The merged focused suite passed **163/163 tests** on `cssgroup.localhost`.
+- The merged focused suite passed **163/163 tests** on the recreated `restore-test.localhost`.
+- The recreated restore site was populated from the verified `20261219_135021-cssgroup_localhost` backup.
+- Both sites retained 7 Stock Ledger Entries.
+- `MAT-STE-2026-00001` remained Draft (`docstatus=0`) on both sites.
+- `allow_tests` remained `False` on both sites.
+- No new operational production or stock records were created.
+
+This evidence establishes source, migration-adjacent and asset-build progress. It does not establish full production acceptance. Full `bench migrate` still stalled on the Windows bind mount, so app-scoped synchronization was used for both sites. Live permission matrices, real stock fixtures, costing, approved factory data, HRMS, staging, recovery rehearsal and CSS operational acceptance remain outstanding.
+
 On 2026-12-19, a full `bench migrate` against the Docker Desktop Windows bind mount stalled during DocType synchronization and did not complete. Subsequent app-scoped synchronization of `css_group_core` DocTypes and its `after_migrate()` hook completed with exit code `0` on both sites. This workaround does not constitute a successful full migration of the installed apps.
 
 The latest backup, `20261219_135021-cssgroup_localhost`, was verified and restored into the separate `restore-test.localhost` site. The isolated site contains Frappe 16.66.0, ERPNext 16.64.0 and `css_group_core` 0.0.1, all CSS DocType tables, the original stock baseline and the focused test module.

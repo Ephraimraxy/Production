@@ -5,6 +5,23 @@
 **Scope:** source-level review of permissions, management reporting, quality release controls, maintenance/safety events, batch genealogy, installation hooks and test coverage.
 **Method:** GitHub source inspection. This is not a local execution, penetration test, or production acceptance.
 
+## Release-candidate verification update — 2026-12-23
+
+The audit and operational implementation branches were merged into `release/100-percent-candidate` at commit `ab4d206`.
+
+Verified in disposable local ERPNext 16.66.0 / ERPNext 16.64.0 environments:
+- 135 Python files passed AST parsing.
+- `bench build --app css_group_core` completed successfully.
+- 163 focused tests passed on `cssgroup.localhost`.
+- 163 focused tests passed on recreated `restore-test.localhost`.
+- The recreated restore site was restored from `20261219_135021-cssgroup_localhost`.
+- Both sites retained 7 Stock Ledger Entries.
+- `MAT-STE-2026-00001` remained Draft.
+- `allow_tests` remained `False`.
+- No production stock transaction or costing transaction was created.
+
+Full migration and live operational acceptance remain unproven. This update does not close cross-company permission acceptance, real Stock Entry integration, costing, approved factory configuration or production rollout.
+
 ## Executive assessment
 
 The app has a meaningful modular foundation, evidence-oriented DocTypes, effective-dated controls, source links and focused unit tests. The largest remaining risks are not missing menus: they are permission integration, correctness of management indicators, quality-release enforcement at stock boundaries, and proving the complete workflows against a disposable test database.
