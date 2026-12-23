@@ -65,6 +65,7 @@ jobs:
           bench --site ci.localhost install-app css_group_core
           bench --site ci.localhost migrate
           bench --site ci.localhost set-config allow_tests true
+          bench --site ci.localhost execute erpnext.setup.setup_wizard.operations.install_fixtures.install --kwargs '{"country": "Nigeria"}'
           if ! bench --site ci.localhost execute frappe.db.exists --args "('Company', 'CSS Group')" | grep -q '^CSS Group$'; then
             bench --site ci.localhost execute frappe.client.insert --kwargs '{"doc": {"doctype": "Company", "company_name": "CSS Group", "abbr": "CSS", "default_currency": "NGN", "country": "Nigeria"}}'
           fi

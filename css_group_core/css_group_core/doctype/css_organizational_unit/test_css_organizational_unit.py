@@ -1,13 +1,16 @@
 import uuid
+from unittest import TestCase
 from unittest.mock import patch
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from css_group_core.permissions import (
+	APP_ACCESS_ROLES,
 	SCOPED_DOCTYPES,
-	get_accessible_unit_names,
 	batch_query,
+	get_accessible_unit_names,
+	has_app_permission,
 	inherit_operational_unit,
 	permission_applies_to_organization_unit,
 	resolve_accessible_unit_names,
@@ -17,6 +20,20 @@ from css_group_core.permissions import (
 )
 
 IGNORE_TEST_RECORD_DEPENDENCIES = ["Company"]
+
+
+class TestCSSAppPermission(TestCase):
+	@patch("css_group_core.permissions.frappe.get_roles")
+	def test_app_access_includes_production_executor_role(self, get_roles):
+		get_roles.return_value = ["CSS Production Executor"]
+
+		self.assertTrue(has_app_permission())
+
+	@patch("css_group_core.permissions.frappe.get_roles")
+	def test_app_access_rejects_unrelated_roles(self, get_roles):
+		get_roles.return_value = ["CSS Attendance Feed"]
+
+		self.assertFalse(has_app_permission())
 
 
 class TestCSSOrganizationalUnit(FrappeTestCase):
@@ -467,6 +484,9 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 				"CSS Organizational Unit", "create", doc=new_department
 			)
 		)
+		company_reading = self.create_energy_reading(self.company, peer_factory_a.name)
+		with self.assertRaises(frappe.ValidationError):
+			self.create_energy_reading(other_company, factory_b.name)
 
 		frappe.set_user(unit_user)
 		self.assertEqual(
@@ -526,7 +546,7 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		frappe.set_user(company_user)
 		self.assertEqual(
 			set(frappe.get_list("CSS Energy Reading", pluck="name")),
-			{factory_reading, department_reading, peer_reading},
+			{factory_reading, department_reading, peer_reading, company_reading},
 		)
 		self.assertFalse(
 			frappe.has_permission(
