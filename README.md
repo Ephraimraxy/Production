@@ -12,7 +12,7 @@ ERPNext `Company`, `Asset`, and `Workstation` records remain the source of truth
 
 The audit remediation branch now includes source and focused-test fixes for app-entry roles, Frappe v16 hook return semantics, stock-boundary quality checks, maintenance lifecycle status and safety investigation lifecycle fields.
 
-- Frappe v16.66.0 runtime `has_controller_permissions()` returned `True` for the explicit scoped/System Manager allow contract.
+- Frappe v16.66.0's `has_controller_permissions()` is deny-only: `True` does not grant access beyond native role permissions.
 - The app allow-list now includes the production, capacity, reconciliation, maintenance and safety operational roles.
 - Stock Entry validation now distinguishes Manufacture finished receipt, incoming receipt/consumption and transfer boundaries by purpose and row direction.
 - Purchase Receipt validation now checks incoming batch release where an active incoming Quality Specification applies.
@@ -21,7 +21,7 @@ The audit remediation branch now includes source and focused-test fixes for app-
 - The original-site remediation suite passed 26/26 focused tests.
 - Live stock safeguards remained unchanged: 7 Stock Ledger Entries, `MAT-STE-2026-00001` remained Draft, and `allow_tests=False`.
 
-This does not claim full permission, cross-company or stock-movement acceptance. Real multi-company users, ERPNext Stock Entry fixtures and restore-site verification remain pending. The restore site became unavailable after a local container restart; no restore-site data was recreated or modified.
+This did not establish full permission or stock-movement acceptance. The 2026-12-23 isolated permission test now uses real users, two Companies, separate unit trees, `User Permission` records, scoped-list queries, document-read checks on `CSS Energy Reading`, and a role-authorized unit-create check through `frappe.has_permission`. It does not cover every scoped DocType or every API/report/export path.
 
 ## Production routing and approvals (migrated; operational validation pending)
 
@@ -37,7 +37,9 @@ Blank CSV templates generated from ERPNext Data Import metadata are available fo
 
 ## Access control
 
-The app creates `CSS Core Manager` and `CSS Core User` roles. Native ERPNext role permissions still apply; CSS Core adds an organizational scope boundary using User Permissions on `CSS Organizational Unit` or `Company`. A unit assignment includes that unit and its descendants unless `hide_descendants` is set. System Managers retain their normal ERPNext access.
+The app creates `CSS Core Manager` and `CSS Core User` roles. Native ERPNext role permissions remain required; CSS Core adds an organizational scope boundary using User Permissions on `CSS Organizational Unit` or `Company`. A unit assignment includes that unit and its descendants unless `hide_descendants` is set. System Managers retain their normal ERPNext access.
+
+On scoped DocTypes, the `css_organizational_unit` Link field ignores Frappe's native exact-value User Permission filtering so it cannot contradict the app's descendant-scope calculation. The app's permission-query conditions, deny-only document hooks and server-side validation enforce the scope instead. This setting is applied to every DocType in `SCOPED_DOCTYPES`; adding a scoped DocType without the corresponding hooks and validation would be unsafe. Frappe's native User Permission check on `CSS Organizational Unit` records themselves remains exact-value based, so list/picker access to inherited descendant units is not yet accepted.
 
 After migration, CSS Core adds a `CSS Organizational Unit` link to Asset, Asset Maintenance, Asset Maintenance Log, Asset Repair, BOM, CSS Production Calendar, CSS Food Safety Control Point, CSS Food Safety Monitoring, CSS Quality Batch Disposition, CSS Quality Specification, Job Card, Maintenance Schedule, Maintenance Visit, Material Request, Production Plan, Purchase Receipt, Quality Action, Quality Inspection, Stock Entry, Stock Reconciliation, Warehouse, Work Order, and Workstation. Lists and document access are filtered by that link. For non-System Managers, new or changed records must have an active non-Group unit within the user's scope; linked scoped records must also be assigned and accessible. Some linked records inherit their unit automatically. Only a System Manager can reassign an existing record.
 
@@ -137,15 +139,17 @@ The `release/100-percent-candidate` branch combines the larger operational imple
 - Merge candidate commit: `ab4d206`.
 - Python source parsing passed across 135 Python files.
 - App asset build passed with `bench build --app css_group_core` and exit code 0.
-- The merged focused suite passed **163/163 tests** on `cssgroup.localhost`.
-- The merged focused suite passed **163/163 tests** on the recreated `restore-test.localhost`.
+- The baseline candidate passed **163/163 tests** on `cssgroup.localhost` and **163/163** on `restore-test.localhost`.
+- After the permission changes, app-scoped sync and `after_migrate()` ran on `restore-test.localhost`; the complete app suite passed **163/163 tests** there again.
+- The permission integration test uses real users, two Companies, separate unit trees and `User Permission` records. It verifies unit/company scoping through `get_accessible_unit_names`, `frappe.get_list` and `frappe.has_permission` on `CSS Energy Reading`.
+- The latest permission changes have not been synchronized or retested on `cssgroup.localhost`.
 - The recreated restore site was populated from the verified `20261219_135021-cssgroup_localhost` backup.
 - Both sites retained 7 Stock Ledger Entries.
 - `MAT-STE-2026-00001` remained Draft (`docstatus=0`) on both sites.
 - `allow_tests` remained `False` on both sites.
-- No new operational production or stock records were created.
+- No production stock transaction was created. Integration test fixtures were removed/rolled back; no test Company or organizational units remain.
 
-This evidence establishes source, migration-adjacent and asset-build progress. It does not establish full production acceptance. Full `bench migrate` still stalled on the Windows bind mount, so app-scoped synchronization was used for both sites. Live permission matrices, real stock fixtures, costing, approved factory data, HRMS, staging, recovery rehearsal and CSS operational acceptance remain outstanding.
+This evidence establishes source, migration-adjacent and asset-build progress. It does not establish full production acceptance. Full `bench migrate` still stalled on the Windows bind mount, so app-scoped synchronization was used. The latest permission changes were synchronized only on `restore-test.localhost`. Full migration, inherited-unit master-list behavior, broader permission matrices, real stock fixtures, costing, approved factory data, HRMS, staging, recovery rehearsal and CSS operational acceptance remain outstanding.
 
 On 2026-12-19, a full `bench migrate` against the Docker Desktop Windows bind mount stalled during DocType synchronization and did not complete. Subsequent app-scoped synchronization of `css_group_core` DocTypes and its `after_migrate()` hook completed with exit code `0` on both sites. This workaround does not constitute a successful full migration of the installed apps.
 

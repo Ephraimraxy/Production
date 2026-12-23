@@ -78,6 +78,7 @@
       "fieldname": "css_organizational_unit",
       "fieldtype": "Link",
       "label": "CSS Organizational Unit",
+      "ignore_user_permissions": 1,
       "options": "CSS Organizational Unit",
       "read_only": 1
     },

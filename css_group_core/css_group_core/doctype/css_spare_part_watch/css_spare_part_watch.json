@@ -23,6 +23,7 @@
       "fieldtype": "Link",
       "label": "CSS Organizational Unit",
       "options": "CSS Organizational Unit",
+      "ignore_user_permissions": 1,
       "in_list_view": 1,
       "in_standard_filter": 1,
       "read_only_depends_on": "eval:doc.asset"

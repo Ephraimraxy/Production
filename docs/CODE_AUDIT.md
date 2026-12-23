@@ -3,30 +3,31 @@
 **Review target:** `main` at `b7b9c9774871cf75e94ac6af5e764bb8590ebaf0`
 **Review date:** 2026-12-19
 **Scope:** source-level review of permissions, management reporting, quality release controls, maintenance/safety events, batch genealogy, installation hooks and test coverage.
-**Method:** GitHub source inspection. This is not a local execution, penetration test, or production acceptance.
+**Method:** GitHub source inspection plus the local runtime verification recorded below. This is not a penetration test or production acceptance.
 
 ## Release-candidate verification update — 2026-12-23
 
 The audit and operational implementation branches were merged into `release/100-percent-candidate` at commit `ab4d206`.
 
-Verified in disposable local ERPNext 16.66.0 / ERPNext 16.64.0 environments:
+Verified in disposable local Frappe 16.66.0 / ERPNext 16.64.0 environments:
 - 135 Python files passed AST parsing.
 - `bench build --app css_group_core` completed successfully.
-- 163 focused tests passed on `cssgroup.localhost`.
-- 163 focused tests passed on recreated `restore-test.localhost`.
+- The baseline candidate passed 163 focused tests on `cssgroup.localhost` and 163 on `restore-test.localhost`.
+- After the permission changes, app-scoped sync and `after_migrate()` ran on `restore-test.localhost`, where all 163 app tests passed again.
+- A new database-backed test creates real users, two Companies, separate unit trees and `User Permission` records. It verifies unit/company scoping through the app resolver, `frappe.get_list` and `frappe.has_permission` on `CSS Energy Reading`.
 - The recreated restore site was restored from `20261219_135021-cssgroup_localhost`.
 - Both sites retained 7 Stock Ledger Entries.
 - `MAT-STE-2026-00001` remained Draft.
 - `allow_tests` remained `False`.
-- No production stock transaction or costing transaction was created.
+- No stock transaction or costing transaction was created. Integration fixtures were cleaned/rolled back; no temporary Company or unit records remain.
 
-Full migration and live operational acceptance remain unproven. This update does not close cross-company permission acceptance, real Stock Entry integration, costing, approved factory configuration or production rollout.
+The permission changes were synchronized and tested only on `restore-test.localhost`; the latest code was not synchronized or rerun on `cssgroup.localhost`. Full migration and live operational acceptance remain unproven. The test does not close the full permission matrix, real Stock Entry integration, costing, approved factory configuration or production rollout.
 
 ## Executive assessment
 
 The app has a meaningful modular foundation, evidence-oriented DocTypes, effective-dated controls, source links and focused unit tests. The largest remaining risks are not missing menus: they are permission integration, correctness of management indicators, quality-release enforcement at stock boundaries, and proving the complete workflows against a disposable test database.
 
-**No production data was changed during this review.** No stock transaction, costing, organizational unit, approval, factory process or operational record was created.
+**No persistent production data was changed during this review.** Disposable permission-test records were created in the isolated restore-site test transaction and cleaned/rolled back. No stock transaction, costing transaction, routing approval or factory process was created.
 
 ## Findings
 
@@ -48,12 +49,12 @@ The app has a meaningful modular foundation, evidence-oriented DocTypes, effecti
 **Remediation evidence:** `APP_ACCESS_ROLES` now includes Production Planner, Production Approver, Capacity Approver, Production Executor, Reconciliation Approver, maintenance roles and safety roles. Focused tests cover every CSS app role and an unrelated-role denial on 2026-12-21.
 
 ### AUD-002 — Frappe v16 has_permission hook compatibility must be resolved explicitly
-**Severity: High | Status: Runtime proof for allow/deny contract completed; cross-user matrix pending**
+**Severity: High | Status: Deny-only hook semantics confirmed; scoped-record integration partially verified**
 
-The current custom hooks return `None` for in-scope records and System Managers, expecting native permission fallback. Frappe's v16 migration guide documents a breaking change: has_permission hooks need to explicitly return `True` to allow access. The current unit tests do not exercise the installed v16 permission engine end-to-end.
+Frappe 16.66.0's `has_controller_permissions()` implementation treats controller hooks as deny-only: `False` denies, while `True` does not grant access that native role permissions do not already allow. Native role permission checks and native User Permission checks are evaluated separately for documents and queries.
 
-**Required fix:** reproduce on the pinned Frappe v16.66.0 site using real users and scoped documents. Confirm read, write, create, submit, cancel and link-field access. Change hook return semantics only after proving that native DocType role permissions remain enforced; never accidentally grant write/submit merely because a unit is in scope. Add integration tests for allowed and denied users and System Manager. Document the resulting contract.
-**Remediation evidence:** runtime Frappe v16.66.0 `has_controller_permissions()` returned `True` for the scoped hook contract and explicit System Manager allow. `organization_unit_has_permission()` and `scoped_document_has_permission()` now return `True` for allowed scope and `False` for denial, while native role permissions remain the separate baseline. Full real-user matrix remains pending.
+**Required fix:** retain native DocType role permissions as the required baseline; use scope query conditions and deny hooks only to restrict, and validate write/create/submit/cancel independently. Test read, write, create, submit, cancel and link-field access with real users and System Manager.
+**Remediation evidence:** the app now marks its scoped `css_organizational_unit` Link fields to ignore Frappe's conflicting exact-value User Permission filtering; app query conditions, deny hooks and validation enforce organizational scope. Hook signatures use Frappe v16's `ptype` argument, and an isolated role-authorized unit-create check exercises it through `frappe.has_permission`. The integration test confirms allowed/denied list and read behavior for unit, company and unscoped users on `CSS Energy Reading`. Native User Permission on `CSS Organizational Unit` itself still applies exact-value filtering, so inherited descendant master-list/picker access remains unverified.
 
 ### AUD-003 — Maintenance event status model makes submitted events appear completed
 **Severity: High | Status: Partially remediated; closure workflow pending**
@@ -87,12 +88,12 @@ The latest feature is a table Script Report with summary and detail rows. It is 
 **Required fix:** preserve this report as the evidence-backed detail layer. Add dashboard charts/cards only when the underlying definitions, filters, permission boundaries and source transactions are validated. Do not display zero as a meaningful KPI when there is no source data; distinguish No Data / Not Configured from actual zero.
 
 ### AUD-007 — Permission test coverage does not yet demonstrate cross-company isolation
-**Severity: High | Status: Partial; real multi-company matrix pending**
+**Severity: High | Status: Partial; broader multi-company matrix pending**
 
 The visible app-permission test covers three allowed roles and unrelated-role denial. It does not establish full multi-company isolation across all scoped DocTypes, list queries, direct document reads, report execution, linked documents, attachments, exports and API paths.
 
 **Required fix:** build a parameterized integration matrix with at least two companies, two units, users scoped to each unit/company, and an unscoped user. Test list/get/read/write/create/submit/cancel, report rows, links, batch genealogy, files/attachments, and REST/API access. Verify direct SQL/report paths cannot leak records. Keep System Manager behavior explicit.
-**Remediation evidence:** explicit allow/deny unit-hook tests and app-role tests now pass. No live multi-company/unit records or real users were created, so cross-company isolation is not accepted.
+**Remediation evidence:** on `restore-test.localhost`, the new isolated integration test creates two Companies, multiple units, a unit-scoped user, a company-scoped user and an unscoped user. It verifies scoped `CSS Energy Reading` lists and direct read permission, including denied sibling-unit and other-company records. Fixtures leave no records behind. This does not cover all scoped DocTypes, mutations, reports, attachments, exports or APIs; cross-company acceptance remains open.
 
 ### AUD-008 — Scope boundary is intentionally incomplete and must remain visible
 **Severity: Medium | Status: Confirmed/documented limitation**
@@ -137,4 +138,4 @@ The reviewed controllers enforce evidence at submission, but do not consistently
 
 ## Review limitations
 
-This review used GitHub source inspection and official Frappe v16 documentation. It did not execute the app, inspect the live local databases, run a penetration test, or validate behavior against actual CSS operations. Findings labelled High are implementation priorities, not proof of a live-site exploit. Any change to permission semantics or stock validation must be reproduced on an isolated site before merge.
+The runtime tests used the disposable local restore site; no production site was accessed. No penetration test or CSS operational acceptance was performed. Findings labelled High are implementation priorities, not proof of a live-site exploit. Full Bench migration remains unverified, and the latest permission changes have not been synchronized to the original local site.

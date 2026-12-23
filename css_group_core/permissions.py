@@ -356,7 +356,7 @@ def organization_unit_query(user=None):
 	return f"`tabCSS Organizational Unit`.`name` IN ({escaped_names})"
 
 
-def organization_unit_has_permission(doc, user=None, permission_type=None):
+def organization_unit_has_permission(doc, user=None, ptype=None):
 	user = user or frappe.session.user
 	if is_system_manager(user):
 		return True
@@ -364,13 +364,13 @@ def organization_unit_has_permission(doc, user=None, permission_type=None):
 	allowed_names = get_accessible_unit_names(user)
 	if doc and doc.name in allowed_names:
 		return True
-	if permission_type == "create" and doc and doc.parent_unit in allowed_names:
+	if ptype == "create" and doc and doc.parent_unit in allowed_names:
 		return True
 
 	return False
 
 
-def scoped_document_has_permission(doc, user=None, permission_type=None):
+def scoped_document_has_permission(doc, user=None, ptype=None):
 	if doc is None:
 		return None
 

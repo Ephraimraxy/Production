@@ -62,6 +62,7 @@ def merge_custom_fields(*field_maps):
 
 def after_migrate():
 	from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+	from css_group_core.permissions import SCOPED_DOCTYPES, SCOPE_FIELD
 
 	for role_name in (
 		"CSS Production Planner",
@@ -93,23 +94,35 @@ def after_migrate():
 
 	ensure_downtime_reasons()
 
+	scope_fields = {}
+	for doctype in SCOPED_DOCTYPES:
+		meta = frappe.get_meta(doctype)
+		custom_field_exists = frappe.db.exists(
+			"Custom Field", {"dt": doctype, "fieldname": SCOPE_FIELD}
+		)
+		if meta.has_field(SCOPE_FIELD) and not custom_field_exists:
+			continue
+
+		scope_fields[doctype] = [
+			{
+				"fieldname": SCOPE_FIELD,
+				"label": "CSS Organizational Unit",
+				"fieldtype": "Link",
+				"options": "CSS Organizational Unit",
+				"insert_after": INSERT_AFTER.get(
+					doctype,
+					"company" if meta.has_field("company") else meta.fields[-1].fieldname,
+				),
+				"in_list_view": 1,
+				"in_standard_filter": 1,
+				"allow_on_submit": 1,
+				"ignore_user_permissions": 1,
+			}
+		]
+
 	create_custom_fields(
 		merge_custom_fields(
-		{
-			doctype: [
-				{
-					"fieldname": "css_organizational_unit",
-					"label": "CSS Organizational Unit",
-					"fieldtype": "Link",
-					"options": "CSS Organizational Unit",
-					"insert_after": insert_after,
-					"in_list_view": 1,
-					"in_standard_filter": 1,
-					"allow_on_submit": 1,
-				}
-			]
-			for doctype, insert_after in INSERT_AFTER.items()
-		},
+		scope_fields,
 		{
 			"Production Plan": [
 				{

@@ -47,6 +47,7 @@
    "in_list_view": 1,
    "label": "Parent Organizational Unit",
    "mandatory_depends_on": "eval:doc.unit_type != 'Group'",
+   "ignore_user_permissions": 1,
    "options": "CSS Organizational Unit"
   },
   {
