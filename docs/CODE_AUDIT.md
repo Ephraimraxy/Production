@@ -18,6 +18,7 @@ Verified in disposable local Frappe 16.66.0 / ERPNext 16.64.0 environments:
 - GitHub Actions run 51327942244 failed before tests because CI attempted to insert a `CSS Group` Company already created by ERPNext setup. The workflow now checks for the Company before inserting it; the corrected CI run is pending.
 - Database-backed tests create real users, two Companies, separate unit trees, unit assignments and Company `User Permission` records. They verify scoped lists, Frappe Link-picker results and document-read boundaries across unit, company and unscoped users.
 - Focused tests cover migration/idempotence of legacy unit permissions, preservation of DocType-specific legacy permissions, duplicate assignment rejection and role-authorized unit creation.
+- App-scoped synchronization and `after_migrate()` now complete on both local sites. Each has all 36 scope fields, the access DocType and workspace link; no legacy unit permissions were present and `allow_tests` remains `False`.
 - The recreated restore site was restored from `20261219_135021-cssgroup_localhost`.
 - Both sites retained 7 Stock Ledger Entries.
 - `MAT-STE-2026-00001` remained Draft.
@@ -25,7 +26,7 @@ Verified in disposable local Frappe 16.66.0 / ERPNext 16.64.0 environments:
 - `allow_tests` was rechecked as `False` on both sites after the latest test attempt.
 - No stock transaction or costing transaction was created. Integration fixtures were cleaned/rolled back; no temporary Company or unit records remain.
 
-The permission changes were synchronized and tested only on `restore-test.localhost`; the latest code was not synchronized or rerun on `cssgroup.localhost`. Full migration and live operational acceptance remain unproven. The test does not close the full permission matrix, real Stock Entry integration, costing, approved factory configuration or production rollout.
+Permission integration tests have run on `restore-test.localhost`; `cssgroup.localhost` has now been synchronized but not retested. Full migration and live operational acceptance remain unproven. The tests do not close the full permission matrix, real Stock Entry integration, costing, approved factory configuration or production rollout.
 
 ## Executive assessment
 
@@ -142,4 +143,4 @@ The reviewed controllers enforce evidence at submission, but do not consistently
 
 ## Review limitations
 
-The runtime tests used the disposable local restore site; no production site was accessed. No penetration test or CSS operational acceptance was performed. Findings labelled High are implementation priorities, not proof of a live-site exploit. Full Bench migration remains unverified, and the latest permission changes have not been synchronized to the original local site.
+The runtime tests used local sites; no production site was accessed. No penetration test or CSS operational acceptance was performed. Findings labelled High are implementation priorities, not proof of a live-site exploit. Full Bench migration remains unverified, and permission integration has not been rerun on the original local site after synchronization.

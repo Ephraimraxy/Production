@@ -147,14 +147,15 @@ The `release/100-percent-candidate` branch combines the larger operational imple
 - After the permission changes, app-scoped sync and `after_migrate()` ran on `restore-test.localhost`; the complete app suite passed **163/163 tests** there again.
 - The permission integration test uses real users, two Companies, separate unit trees, unit assignments and Company `User Permission` records. It verifies list, Link-picker and document-read boundaries across unit, company and unscoped users, plus role-authorized unit creation.
 - Legacy unit-permission migration, preservation of DocType-specific legacy permissions, idempotence and duplicate-assignment rejection pass focused tests.
-- The latest permission changes have not been synchronized or retested on `cssgroup.localhost`.
+- App-scoped synchronization and `after_migrate()` now complete on both sites. Each has all 36 scope fields, the access DocType and workspace link; `allow_tests` remains `False`.
+- Permission integration tests have run on `restore-test.localhost`; the latest schema sync on `cssgroup.localhost` has not been followed by a permission test rerun.
 - The recreated restore site was populated from the verified `20261219_135021-cssgroup_localhost` backup.
 - Both sites retained 7 Stock Ledger Entries.
 - `MAT-STE-2026-00001` remained Draft (`docstatus=0`) on both sites.
 - `allow_tests` remained `False` on both sites.
 - No production stock transaction was created. Integration test fixtures were removed/rolled back; no test Company or organizational units remain.
 
-This evidence establishes source, migration-adjacent and asset-build progress. It does not establish full production acceptance. Full `bench migrate` still stalled on the Windows bind mount, so app-scoped synchronization was used. The latest permission changes were synchronized only on `restore-test.localhost`. Full migration, broader permission matrices across every scoped DocType and API/report/export path, real stock fixtures, costing, approved factory data, HRMS, staging, recovery rehearsal and CSS operational acceptance remain outstanding.
+This evidence establishes source, app-scoped synchronization and asset-build progress. It does not establish full production acceptance. Full `bench migrate` still stalled on the Windows bind mount, so app-scoped synchronization was used. Full migration, broader permission matrices across every scoped DocType and API/report/export path, real stock fixtures, costing, approved factory data, HRMS, staging, recovery rehearsal and CSS operational acceptance remain outstanding.
 
 On 2026-12-19, a full `bench migrate` against the Docker Desktop Windows bind mount stalled during DocType synchronization and did not complete. Subsequent app-scoped synchronization of `css_group_core` DocTypes and its `after_migrate()` hook completed with exit code `0` on both sites. This workaround does not constitute a successful full migration of the installed apps.
 
