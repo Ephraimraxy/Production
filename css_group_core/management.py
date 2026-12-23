@@ -39,9 +39,13 @@ def execute(filters=None):
 			"actual_completed_qty",
 			"good_output_qty",
 			"damaged_output_qty",
+			"oee_percent",
+			"total_downtime_minutes",
+			"integrity_flag_count",
 			"css_organizational_unit",
 		],
 	)
+	downtime_by_category = get_downtime_by_category([run.name for run in runs])
 	reconciliations = get_all_permitted_rows(
 		"CSS Production Reconciliation",
 		{
@@ -98,7 +102,7 @@ def execute(filters=None):
 				[f"{filters.from_date} 00:00:00", f"{filters.to_date} 23:59:59"],
 			],
 		},
-		["name", "asset", "status", "css_organizational_unit"],
+		["name", "asset", "status", "lifecycle_status", "css_organizational_unit"],
 	)
 	safety_inspections = get_all_permitted_rows(
 		"CSS Safety Inspection",
@@ -120,7 +124,14 @@ def execute(filters=None):
 				[f"{filters.from_date} 00:00:00", f"{filters.to_date} 23:59:59"],
 			],
 		},
-		["name", "severity", "status", "requires_investigation", "css_organizational_unit"],
+		[
+			"name",
+			"severity",
+			"status",
+			"lifecycle_status",
+			"requires_investigation",
+			"css_organizational_unit",
+		],
 	)
 
 	return get_columns(), build_rows(
@@ -130,7 +141,29 @@ def execute(filters=None):
 		maintenance,
 		safety_inspections,
 		safety_incidents,
+		downtime_by_category,
 	)
+
+
+def get_downtime_by_category(run_names):
+	"""Minutes of downtime per reason category for the given (already permission-checked) runs."""
+	if not run_names:
+		return {}
+	rows = frappe.get_all(
+		"CSS Manufacturing Run Downtime",
+		filters={"parent": ["in", run_names], "parenttype": "CSS Manufacturing Run"},
+		fields=["cause", "duration_minutes"],
+		ignore_permissions=True,
+	)
+	categories = {
+		row.name: row.category
+		for row in frappe.get_all("CSS Downtime Reason", fields=["name", "category"], ignore_permissions=True)
+	}
+	totals = {}
+	for row in rows:
+		key = categories.get(row.cause) or "Uncategorised"
+		totals[key] = totals.get(key, 0.0) + float(row.duration_minutes or 0)
+	return totals
 
 
 def validate_filters(filters):
@@ -142,7 +175,15 @@ def validate_filters(filters):
 		frappe.throw(_("From Date cannot be after To Date."))
 
 
-def build_rows(runs, reconciliations, inspections, maintenance, safety_inspections, safety_incidents):
+def build_rows(
+	runs,
+	reconciliations,
+	inspections,
+	maintenance,
+	safety_inspections,
+	safety_incidents,
+	downtime_by_category=None,
+):
 	rows = []
 
 	planned = sum(float(row.planned_qty or 0) for row in runs)
@@ -160,6 +201,26 @@ def build_rows(runs, reconciliations, inspections, maintenance, safety_inspectio
 			"attainment_percent": round(good * 100 / planned, 2) if planned else 0,
 		}
 	)
+	oee_values = [float(r.oee_percent) for r in runs if getattr(r, "oee_percent", None)]
+	flagged = [r for r in runs if int(getattr(r, "integrity_flag_count", 0) or 0) > 0]
+	downtime_minutes = sum(float(getattr(r, "total_downtime_minutes", 0) or 0) for r in runs)
+	rows.append(
+		{
+			"metric": _("Performance Summary"),
+			"total": len(oee_values),
+			"exceptions": len(flagged),
+			"downtime_hours": round(downtime_minutes / 60, 2),
+			"average_oee_percent": round(sum(oee_values) / len(oee_values), 2) if oee_values else 0,
+		}
+	)
+	for category, minutes in sorted((downtime_by_category or {}).items()):
+		rows.append(
+			{
+				"metric": _("Downtime By Category"),
+				"inspection_type": category,
+				"downtime_hours": round(minutes / 60, 2),
+			}
+		)
 	for run in runs:
 		rows.append(
 			{
@@ -220,7 +281,11 @@ def build_rows(runs, reconciliations, inspections, maintenance, safety_inspectio
 		{
 			"metric": _("Maintenance Events"),
 			"total": len(maintenance),
-			"exceptions": sum(1 for row in maintenance if row.status in ("Open", "Planned")),
+			"exceptions": sum(
+				1
+				for row in maintenance
+				if (row.get("lifecycle_status") or row.status) in ("Open", "In Progress", "Planned")
+			),
 		}
 	)
 	for event in maintenance:
@@ -234,13 +299,21 @@ def build_rows(runs, reconciliations, inspections, maintenance, safety_inspectio
 
 	not_ready = [row for row in safety_inspections if row.readiness_status != "Ready"]
 	open_investigations = [
-		row for row in safety_incidents if int(row.requires_investigation or 0)
+		row
+		for row in safety_incidents
+		if int(row.requires_investigation or 0)
+		and (row.get("lifecycle_status") or row.status) not in ("Closed", "Cancelled")
+	]
+	unclosed_incidents = [
+		row
+		for row in safety_incidents
+		if (row.get("lifecycle_status") or row.status) not in ("Closed", "Cancelled")
 	]
 	rows.append(
 		{
 			"metric": _("Safety Summary"),
 			"total": len(safety_inspections),
-			"exceptions": len(not_ready) + len(safety_incidents),
+			"exceptions": len(not_ready) + len(unclosed_incidents),
 			"open_investigations": len(open_investigations),
 		}
 	)
@@ -252,12 +325,16 @@ def build_rows(runs, reconciliations, inspections, maintenance, safety_inspectio
 			}
 		)
 	for incident in safety_incidents:
+		is_open_investigation = (
+			int(incident.requires_investigation or 0)
+			and (incident.get("lifecycle_status") or incident.status) not in ("Closed", "Cancelled")
+		)
 		rows.append(
 			{
 				"metric": _("Safety Incident"),
 				"safety_incident": incident.name,
 				"severity": incident.severity,
-				"open_investigations": int(incident.requires_investigation or 0),
+				"open_investigations": int(bool(is_open_investigation)),
 			}
 		)
 
@@ -274,6 +351,8 @@ def get_columns():
 		{"label": _("Good Qty"), "fieldname": "good_qty", "fieldtype": "Float", "width": 100},
 		{"label": _("Damaged Qty"), "fieldname": "damaged_qty", "fieldtype": "Float", "width": 100},
 		{"label": _("Attainment (%)"), "fieldname": "attainment_percent", "fieldtype": "Percent", "width": 130},
+		{"label": _("Average OEE (%)"), "fieldname": "average_oee_percent", "fieldtype": "Percent", "width": 130},
+		{"label": _("Downtime (hours)"), "fieldname": "downtime_hours", "fieldtype": "Float", "width": 130},
 		{"label": _("Loss Qty"), "fieldname": "loss_qty", "fieldtype": "Float", "width": 100},
 		{"label": _("Loss (%)"), "fieldname": "loss_percent", "fieldtype": "Percent", "width": 100},
 		{"label": _("Rejection Rate (%)"), "fieldname": "rejection_rate_percent", "fieldtype": "Percent", "width": 140},

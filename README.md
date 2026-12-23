@@ -8,6 +8,23 @@ CSS Group Core adds the organizational hierarchy and scoped access foundation fo
 
 ERPNext `Company`, `Asset`, and `Workstation` records remain the source of truth for legal entities and equipment. This app does not duplicate stock, manufacturing, accounting, or machine records. Workstation job capacity is not treated as an hourly throughput figure.
 
+## Audit remediation verification (2026-12-21)
+
+The audit remediation branch now includes source and focused-test fixes for app-entry roles, Frappe v16 hook return semantics, stock-boundary quality checks, maintenance lifecycle status and safety investigation lifecycle fields.
+
+- Frappe v16.66.0's `has_controller_permissions()` is deny-only: `True` does not grant access beyond native role permissions.
+- The app allow-list now includes the production, capacity, reconciliation, maintenance and safety operational roles.
+- Stock Entry validation now distinguishes Manufacture finished receipt, incoming receipt/consumption and transfer boundaries by purpose and row direction.
+- Purchase Receipt validation now checks incoming batch release where an active incoming Quality Specification applies.
+- Maintenance lifecycle status is separate from docstatus; submitted Completed events require a completion timestamp.
+- Safety incidents require assigned investigation owner, due date, investigation/corrective evidence and closure evidence for applicable investigations.
+- The original-site remediation suite passed 26/26 focused tests.
+- Live stock safeguards remained unchanged: 7 Stock Ledger Entries, `MAT-STE-2026-00001` remained Draft, and `allow_tests=False`.
+
+This did not establish full permission or stock-movement acceptance. The 2026-12-23 isolated permission test now uses real users, two Companies, separate unit trees, `CSS Organizational Unit Access` assignments, Company `User Permission` records, scoped-list and Link-picker queries, document-read checks on `CSS Energy Reading`, and a role-authorized unit-create check through `frappe.has_permission`. It does not cover every scoped DocType or every API/report/export path.
+
+On the latest rerun, 129 app tests reported `OK`, but the `bench run-tests` process then exited with an error while preloading ERPNext Company test records: the site already has an overlapping Fiscal Year (`2026-2027`). Therefore this rerun is not reported as a successful full-suite command; the runner issue and full-suite acceptance remain open. `allow_tests` was restored to `False`.
+
 ## Production routing and approvals (migrated; operational validation pending)
 
 `CSS Production Routing Approval` provides an evidence-backed, effective-dated approval record for an ERPNext Routing, Company, and production unit. Approval requires explicit, uniquely sequenced operations, Workstations assigned to the same unit, positive operation times and batch sizes, and attached process evidence with a recorded decision. Overlapping approvals are rejected, submitted approvals are immutable, and an approved Routing cannot be edited in place.
@@ -22,7 +39,9 @@ Blank CSV templates generated from ERPNext Data Import metadata are available fo
 
 ## Access control
 
-The app creates `CSS Core Manager` and `CSS Core User` roles. Native ERPNext role permissions still apply; CSS Core adds an organizational scope boundary using User Permissions on `CSS Organizational Unit` or `Company`. A unit assignment includes that unit and its descendants unless `hide_descendants` is set. System Managers retain their normal ERPNext access.
+The app creates `CSS Core Manager` and `CSS Core User` roles. Native ERPNext role permissions remain required; CSS Core adds an organizational scope boundary using `CSS Organizational Unit Access` assignments for unit grants and native User Permissions for Company grants. A unit assignment includes that unit and its descendants unless `hide_descendants` is set. System Managers retain their normal ERPNext access.
+
+Unit assignments use an app-owned DocType because Frappe's native User Permission grants an exact record, not its organizational descendants. `after_migrate()` copies eligible legacy global or `CSS Organizational Unit`-specific User Permissions into assignments and removes those migrated source rows; permissions scoped to another DocType are left unchanged. The app's query conditions, deny-only document hooks and server-side validation enforce scope while native role permissions remain the baseline. Tests verify descendant unit access in both lists and Frappe's Link picker.
 
 After migration, CSS Core adds a `CSS Organizational Unit` link to Asset, Asset Maintenance, Asset Maintenance Log, Asset Repair, BOM, CSS Production Calendar, CSS Food Safety Control Point, CSS Food Safety Monitoring, CSS Quality Batch Disposition, CSS Quality Specification, Job Card, Maintenance Schedule, Maintenance Visit, Material Request, Production Plan, Purchase Receipt, Quality Action, Quality Inspection, Stock Entry, Stock Reconciliation, Warehouse, Work Order, and Workstation. Lists and document access are filtered by that link. For non-System Managers, new or changed records must have an active non-Group unit within the user's scope; linked scoped records must also be assigned and accessible. Some linked records inherit their unit automatically. Only a System Manager can reassign an existing record.
 
@@ -115,6 +134,26 @@ Source-only calculations now derive energy cost, cost per output unit, kWh per o
 
 ## Migration recovery and isolated restore verification
 
+## 100-percent release-candidate verification (2026-12-23)
+
+The `release/100-percent-candidate` branch combines the larger operational implementation and the audit-remediation branch. It was merged from `origin/claude/step1-gap-fixes` and `origin/remediation/audit-pr-1`.
+
+- Merge candidate commit: `ab4d206`.
+- Python source parsing passed across 135 Python files.
+- App asset build passed with `bench build --app css_group_core` and exit code 0.
+- The baseline candidate passed **163/163 tests** on `cssgroup.localhost` and **163/163** on `restore-test.localhost`.
+- After the permission changes, app-scoped sync and `after_migrate()` ran on `restore-test.localhost`; the complete app suite passed **163/163 tests** there again.
+- The permission integration test uses real users, two Companies, separate unit trees, unit assignments and Company `User Permission` records. It verifies list, Link-picker and document-read boundaries across unit, company and unscoped users, plus role-authorized unit creation.
+- Legacy unit-permission migration, preservation of DocType-specific legacy permissions, idempotence and duplicate-assignment rejection pass focused tests.
+- The latest permission changes have not been synchronized or retested on `cssgroup.localhost`.
+- The recreated restore site was populated from the verified `20261219_135021-cssgroup_localhost` backup.
+- Both sites retained 7 Stock Ledger Entries.
+- `MAT-STE-2026-00001` remained Draft (`docstatus=0`) on both sites.
+- `allow_tests` remained `False` on both sites.
+- No production stock transaction was created. Integration test fixtures were removed/rolled back; no test Company or organizational units remain.
+
+This evidence establishes source, migration-adjacent and asset-build progress. It does not establish full production acceptance. Full `bench migrate` still stalled on the Windows bind mount, so app-scoped synchronization was used. The latest permission changes were synchronized only on `restore-test.localhost`. Full migration, broader permission matrices across every scoped DocType and API/report/export path, real stock fixtures, costing, approved factory data, HRMS, staging, recovery rehearsal and CSS operational acceptance remain outstanding.
+
 On 2026-12-19, a full `bench migrate` against the Docker Desktop Windows bind mount stalled during DocType synchronization and did not complete. Subsequent app-scoped synchronization of `css_group_core` DocTypes and its `after_migrate()` hook completed with exit code `0` on both sites. This workaround does not constitute a successful full migration of the installed apps.
 
 The latest backup, `20261219_135021-cssgroup_localhost`, was verified and restored into the separate `restore-test.localhost` site. The isolated site contains Frappe 16.66.0, ERPNext 16.64.0 and `css_group_core` 0.0.1, all CSS DocType tables, the original stock baseline and the focused test module.
@@ -146,3 +185,27 @@ The CSS Group app should present staff with responsive, task-focused pages while
 The `CSS Operations` Frappe workspace includes entry points for planning, manufacturing, material, quality, food-safety, and equipment records, including the quality overview report. App-scoped synchronization loaded the workspace on both sites. The app entry and workspace are restricted to CSS Core, Quality, and Food Safety roles, plus System Managers.
 
 Use Frappe's request, session, and permission handling for errors. Server validation should return clear, translated explanations; unexpected failures should remain in the site's error log rather than exposing stack traces to staff. Do not automatically retry a write: Frappe method calls commonly use POST even when a method reads data, so retry safety must be established per operation. Preserve native connection-loss and permission messages, and add contextual guidance only when it does not duplicate those messages.
+
+## Steps 2 and 3 (tested on a fresh Linux site)
+
+- **Integrity flags** on each run (late entry, future-dated, round figure, repeated figure, over capacity, hours exceed). Warnings only; they never block or edit a figure.
+- **Hours-based maintenance due**: next due, hours remaining, status (OK / Due Soon / Overdue).
+- **Spare Part Watch** with stock vs minimum vs next service, and a "Draft Material Request" list action (the request is left in draft).
+- **Capacity ladder** (nameplate >= proven >= realistic) and achievable hours per day.
+- **Substitution Approval** (submittable, approver must differ from preparer, no overlapping dates).
+- **Safety checklist templates** feeding the Safety Inspection; critical "No" means Not Ready. **Fitness Check** is visible to the Safety Officer only.
+- **Equipment register** fields and unique code (CSS-FM-MCH-001), item pack/market fields, **Energy Reading** (kWh per unit, cost per unit).
+- **Attendance**: CSS Attendance Settings switch (CSS-RMS fingerprint / Production app / Both). RMS pushes rows to `css_group_core.attendance_store.import_rms_attendance`; the app never writes to RMS.
+- **Offline entry**: phone page at `/css-entry` (works after first online open), inbox doctype, supervisor review. Device time is sent in UTC.
+- **Overview report**: average OEE, downtime hours, flagged runs, downtime by category.
+- `.github/workflows/tests.yml` runs the suite on push and pull request. It has not yet been run on GitHub.
+
+- **Offline entries apply themselves**: a supervisor's "Applied" writes downtime onto a draft run (reason, minutes, run code) or attendance onto the attendance records. Incomplete entries stay pending with a plain reason. Output and notes are reviewed by hand.
+- **Unapproved substitutes are blocked** on Stock Entries issued to a Work Order; approved ones are listed on the run (Substitute Materials Used).
+- Energy Reading and Spare Part Watch are now limited by organizational unit like the other records.
+- `test_scenario.py` tells one shift end to end (offline downtime applied, availability and OEE, flags, tolerance); it uses made-up figures and switches off only the ERPNext-owned checks.
+- `deploy/`: `backup.sh`, `restore_test.sh` (restores the newest backup into a throw-away site and drops it; tried once on the test site) and `STAGING.md`.
+
+- **RMS attendance feed**: `integrations/rms_attendance_push.js` (read-only on RMS, token-authenticated, least-privilege `CSS Attendance Feed` role, idempotent). Tested against a running site with made-up rows; it has not been pointed at the real RMS database or run on the RMS host.
+
+Still to do: connect and schedule the feed on the RMS host, the real contact email (placeholder remains), a real staging server, and a full run with CSS's own workstations, recipes and capacity figures.

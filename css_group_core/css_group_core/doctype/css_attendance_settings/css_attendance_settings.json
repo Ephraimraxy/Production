@@ -1,0 +1,22 @@
+{
+  "actions": [],
+  "doctype": "DocType",
+  "document_type": "Setup",
+  "engine": "InnoDB",
+  "icon": "users",
+  "issingle": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Attendance Settings",
+  "field_order": ["attendance_source", "mismatch_tolerance_minutes", "note"],
+  "fields": [
+    {"fieldname": "attendance_source", "fieldtype": "Select", "label": "Attendance Source", "options": "CSS-RMS Fingerprint\nProduction App Records\nBoth (Compare)", "default": "Both (Compare)", "reqd": 1, "description": "Which record production reports use. Admin can change this at any time."},
+    {"fieldname": "mismatch_tolerance_minutes", "fieldtype": "Int", "label": "Mismatch Tolerance (minutes)", "default": "15", "description": "When both sources are on, clock times further apart than this are flagged."},
+    {"fieldname": "note", "fieldtype": "Small Text", "label": "Last Change Note"}
+  ],
+  "permissions": [
+    {"role": "System Manager", "read": 1, "write": 1, "create": 1},
+    {"role": "CSS Core Manager", "read": 1, "write": 1, "create": 1},
+    {"role": "CSS Core User", "read": 1}
+  ],
+  "track_changes": 1
+}

@@ -50,7 +50,12 @@
     "units_per_operator_hour",
     "kpi_note",
     "reconciliation",
-    "status"
+    "status",
+    "integrity_section",
+    "reported_at",
+    "integrity_flag_count",
+    "integrity_flags",
+    "substitutions_used"
   ],
   "fields": [
     {
@@ -364,6 +369,37 @@
       "in_list_view": 1,
       "label": "Status",
       "options": "Draft\nSubmitted\nCancelled",
+      "read_only": 1
+    },
+    {
+      "fieldname": "integrity_section",
+      "fieldtype": "Section Break",
+      "label": "Integrity Checks"
+    },
+    {
+      "fieldname": "reported_at",
+      "fieldtype": "Datetime",
+      "label": "Reported At",
+      "read_only": 1,
+      "no_copy": 1,
+      "description": "Set by the system when first saved."
+    },
+    {
+      "fieldname": "integrity_flag_count",
+      "fieldtype": "Int",
+      "label": "Integrity Flag Count",
+      "read_only": 1
+    },
+    {
+      "fieldname": "integrity_flags",
+      "fieldtype": "Small Text",
+      "label": "Integrity Flags",
+      "read_only": 1
+    },
+    {
+      "fieldname": "substitutions_used",
+      "fieldtype": "Small Text",
+      "label": "Substitute Materials Used",
       "read_only": 1
     }
   ],

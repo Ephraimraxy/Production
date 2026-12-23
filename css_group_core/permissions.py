@@ -11,6 +11,11 @@ APP_ACCESS_ROLES = frozenset(
 		"CSS Quality Approver",
 		"CSS Food Safety Manager",
 		"CSS Food Safety User",
+		"CSS Production Planner",
+		"CSS Production Approver",
+		"CSS Capacity Approver",
+		"CSS Production Executor",
+		"CSS Reconciliation Approver",
 		"CSS Maintenance Planner",
 		"CSS Maintenance Technician",
 		"CSS Safety Officer",
@@ -35,6 +40,8 @@ SCOPED_DOCTYPES = (
 	"CSS Maintenance Event",
 	"CSS Safety Inspection",
 	"CSS Safety Incident",
+	"CSS Energy Reading",
+	"CSS Spare Part Watch",
 	"CSS Quality Specification",
 	"CSS Quality Batch Disposition",
 	"CSS Food Safety Control Point",
@@ -72,6 +79,8 @@ SCOPED_QUERY_HOOKS = {
 	"CSS Maintenance Event": "css_maintenance_event_query",
 	"CSS Safety Inspection": "css_safety_inspection_query",
 	"CSS Safety Incident": "css_safety_incident_query",
+	"CSS Energy Reading": "css_energy_reading_query",
+	"CSS Spare Part Watch": "css_spare_part_watch_query",
 	"CSS Quality Specification": "css_quality_specification_query",
 	"CSS Quality Batch Disposition": "css_quality_batch_disposition_query",
 	"CSS Food Safety Control Point": "css_food_safety_control_point_query",
@@ -143,22 +152,28 @@ def permission_applies_to_organization_unit(permission):
 def get_accessible_unit_names(user):
 	permissions = frappe.get_all(
 		"User Permission",
-		filters={"user": user, "allow": ["in", [ORGANIZATION_DOCTYPE, "Company"]]},
-		fields=["allow", "for_value", "applicable_for", "hide_descendants"],
+		filters={"user": user, "allow": "Company"},
+		fields=["allow", "for_value", "applicable_for"],
 		ignore_permissions=True,
 	)
 	permissions = [
 		permission for permission in permissions if permission_applies_to_organization_unit(permission)
 	]
 	unit_permissions = [
-		permission
-		for permission in permissions
-		if permission["allow"] == ORGANIZATION_DOCTYPE
+		{
+			"for_value": permission["css_organizational_unit"],
+			"hide_descendants": permission["hide_descendants"],
+		}
+		for permission in frappe.get_all(
+			"CSS Organizational Unit Access",
+			filters={"user": user},
+			fields=["css_organizational_unit", "hide_descendants"],
+			ignore_permissions=True,
+		)
 	]
 	company_permissions = {
 		permission["for_value"]
 		for permission in permissions
-		if permission["allow"] == "Company"
 	}
 	units = frappe.get_all(
 		ORGANIZATION_DOCTYPE,
@@ -250,6 +265,14 @@ def css_safety_incident_query(user=None):
 	return _query_for("CSS Safety Incident", user)
 
 
+def css_energy_reading_query(user=None):
+	return _query_for("CSS Energy Reading", user)
+
+
+def css_spare_part_watch_query(user=None):
+	return _query_for("CSS Spare Part Watch", user)
+
+
 def job_card_query(user=None):
 	return _query_for("Job Card", user)
 
@@ -339,30 +362,30 @@ def organization_unit_query(user=None):
 	return f"`tabCSS Organizational Unit`.`name` IN ({escaped_names})"
 
 
-def organization_unit_has_permission(doc, user=None, permission_type=None):
+def organization_unit_has_permission(doc, user=None, ptype=None):
 	user = user or frappe.session.user
 	if is_system_manager(user):
-		return None
+		return True
 
 	allowed_names = get_accessible_unit_names(user)
 	if doc and doc.name in allowed_names:
-		return None
-	if permission_type == "create" and doc and doc.parent_unit in allowed_names:
-		return None
+		return True
+	if ptype == "create" and doc and doc.parent_unit in allowed_names:
+		return True
 
 	return False
 
 
-def scoped_document_has_permission(doc, user=None, permission_type=None):
+def scoped_document_has_permission(doc, user=None, ptype=None):
 	if doc is None:
 		return None
 
 	user = user or frappe.session.user
 	if is_system_manager(user):
-		return None
+		return True
 
 	if doc.get(SCOPE_FIELD) in get_accessible_unit_names(user):
-		return None
+		return True
 
 	return False
 

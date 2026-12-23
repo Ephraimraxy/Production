@@ -5,10 +5,13 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import getdate
 
+from css_group_core.capacity import validate_capacity_ladder
+
 
 class CSSMachineCapacityProfile(Document):
 	def validate(self):
 		self.validate_capacity()
+		self.validate_ladder()
 		self.validate_dates()
 		self.validate_workstation_scope()
 		self.validate_no_overlap()
@@ -30,6 +33,17 @@ class CSSMachineCapacityProfile(Document):
 			frappe.throw(_("At least one required operator must be specified per shift."))
 		if not self.source_evidence:
 			frappe.throw(_("Attach evidence for the validated capacity profile."))
+
+	def validate_ladder(self):
+		try:
+			validate_capacity_ladder(
+				self.nameplate_rate_per_hour, self.validated_rate_per_hour, self.realistic_rate_per_hour
+			)
+		except ValueError as error:
+			frappe.throw(_(str(error)))
+		hours = self.achievable_hours_per_day
+		if hours is not None and not 0 <= float(hours) <= 24:
+			frappe.throw(_("Achievable running hours per day must be between 0 and 24."))
 
 	def validate_dates(self):
 		if getdate(self.valid_from) > getdate(self.valid_to):

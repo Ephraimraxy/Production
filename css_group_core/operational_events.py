@@ -5,7 +5,9 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import get_datetime, getdate
 
+from css_group_core.maintenance_hours import hours_status
 from css_group_core.operational_controls import calculate_repair_timeline
+from css_group_core.safety import summarise_checklist
 
 
 class CSSMaintenanceEvent(Document):
@@ -13,6 +15,7 @@ class CSSMaintenanceEvent(Document):
 		self.validate_asset_unit()
 		self.validate_dates()
 		self.validate_completion()
+		self.set_hours_due()
 		self.set_status()
 
 	def validate_asset_unit(self):
@@ -37,6 +40,18 @@ class CSSMaintenanceEvent(Document):
 			if get_datetime(self.completed_at) < get_datetime(self.started_at):
 				frappe.throw(_("Completion time cannot be before repair start time."))
 		self.set_repair_timeline()
+
+	def set_hours_due(self):
+		if not self.meter_interval:
+			self.meter_next_due = self.hours_remaining = self.hours_status = None
+			return
+		try:
+			result = hours_status(self.meter_current or self.meter_last or 0, self.meter_last or 0, self.meter_interval)
+		except ValueError as error:
+			frappe.throw(_(str(error)))
+		self.meter_next_due = result["next_due_hours"]
+		self.hours_remaining = result["hours_remaining"]
+		self.hours_status = result["status"]
 
 	def set_repair_timeline(self):
 		try:
@@ -74,14 +89,16 @@ class CSSMaintenanceEvent(Document):
 							", ".join(missing)
 						)
 					)
+			if self.lifecycle_status == "Completed" and not self.completed_at:
+				frappe.throw(_("A completed maintenance event requires a completion timestamp."))
 
 	def set_status(self):
 		if self.docstatus == 2:
 			self.status = "Cancelled"
 		elif self.docstatus == 1:
-			self.status = "Completed"
+			self.status = self.lifecycle_status or "Open"
 		else:
-			self.status = "Planned" if self.event_type == "Preventive" else "Open"
+			self.status = self.lifecycle_status or ("Planned" if self.event_type == "Preventive" else "Open")
 
 	def before_submit(self):
 		self.validate_completion()
@@ -102,7 +119,31 @@ class CSSSafetyInspection(Document):
 
 	def validate_checklist(self):
 		required = (bool(self.ppe_checked), bool(self.first_aid_available), bool(self.fire_extinguisher_available))
-		self.readiness_status = "Ready" if all(required) else "Not Ready"
+		ready = all(required)
+		self.load_template_items()
+		if self.checklist_items:
+			answered_all = all(row.response for row in self.checklist_items)
+			if self.docstatus == 1 and not answered_all:
+				frappe.throw(_("Answer every checklist item before submitting."))
+			if answered_all:
+				try:
+					summary = summarise_checklist(
+						[{"response": r.response, "critical": r.is_critical} for r in self.checklist_items]
+					)
+				except ValueError as error:
+					frappe.throw(_(str(error)))
+				self.checklist_status = summary["status"]
+				ready = ready and summary["status"] != "Not Ready"
+		self.readiness_status = "Ready" if ready else "Not Ready"
+
+	def load_template_items(self):
+		if not self.checklist_template or self.checklist_items:
+			return
+		template = frappe.get_doc("CSS Safety Checklist Template", self.checklist_template)
+		if not template.is_enabled:
+			frappe.throw(_("This checklist template is disabled."))
+		for item in template.items:
+			self.append("checklist_items", {"question": item.question, "is_critical": item.is_critical})
 
 	def validate_evidence(self):
 		if self.docstatus == 1 and not self.source_evidence:
@@ -153,12 +194,20 @@ class CSSSafetyIncident(Document):
 				frappe.throw(_("Record the investigation summary for this incident."))
 			if requires_investigation and not (self.corrective_action or "").strip():
 				frappe.throw(_("Record corrective action for this incident."))
+			if requires_investigation and not self.investigator:
+				frappe.throw(_("Assign an investigator for this incident."))
+			if requires_investigation and not self.investigation_due:
+				frappe.throw(_("Set an investigation due date for this incident."))
+			if self.lifecycle_status == "Closed" and not self.closed_at:
+				frappe.throw(_("A closed incident requires a closure timestamp."))
+			if self.lifecycle_status == "Closed" and not (self.closure_evidence or "").strip():
+				frappe.throw(_("Attach closure evidence before closing an incident."))
 
 	def set_status(self):
 		if self.docstatus == 2:
 			self.status = "Cancelled"
 		elif self.docstatus == 1:
-			self.status = "Closed" if not self.requires_investigation else "Investigation"
+			self.status = self.lifecycle_status or ("Closed" if not self.requires_investigation else "Investigation")
 		else:
 			self.status = "Reported"
 

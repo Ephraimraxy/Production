@@ -233,11 +233,36 @@ def _require_batch_release(item_code, batch_no, inspection_type, company, unit, 
 
 def validate_stock_entry_quality_release(doc, method=None):
 	posting_date = doc.posting_date or getdate()
+	purpose = doc.purpose
 	for row in doc.items:
-		if not row.s_warehouse:
+		batch_numbers = _batch_numbers_from_row(row)
+		if not batch_numbers:
 			continue
-		for batch_no in _batch_numbers_from_row(row):
-			for inspection_type in ("Incoming", "Finished Product"):
+
+		inspection_types = set()
+		if purpose in ("Material Receipt", "Purchase", "Subcontracting Receipt", "Repack"):
+			if row.t_warehouse:
+				inspection_types.add("Incoming")
+		elif purpose == "Manufacture":
+			if row.t_warehouse and row.is_finished_item:
+				inspection_types.add("Finished Product")
+			elif row.t_warehouse:
+				inspection_types.add("Incoming")
+		elif purpose in (
+			"Material Transfer for Manufacture",
+			"Material Consumption for Manufacture",
+			"Send to Subcontractor",
+		):
+			if row.s_warehouse:
+				inspection_types.add("Incoming")
+		elif purpose in ("Return", "Sales Return", "Purchase Return"):
+			if row.t_warehouse:
+				inspection_types.add("Incoming")
+				if row.is_finished_item:
+					inspection_types.add("Finished Product")
+
+		for batch_no in batch_numbers:
+			for inspection_type in sorted(inspection_types):
 				_require_batch_release(
 					row.item_code,
 					batch_no,
@@ -246,6 +271,23 @@ def validate_stock_entry_quality_release(doc, method=None):
 					doc.css_organizational_unit,
 					posting_date,
 				)
+
+
+def validate_purchase_receipt_quality_release(doc, method=None):
+	posting_date = doc.posting_date or getdate()
+	for row in doc.items:
+		batch_numbers = _batch_numbers_from_row(row)
+		if not batch_numbers:
+			continue
+		for batch_no in batch_numbers:
+			_require_batch_release(
+				row.item_code,
+				batch_no,
+				"Incoming",
+				doc.company,
+				doc.css_organizational_unit,
+				posting_date,
+			)
 
 
 def validate_delivery_note_quality_release(doc, method=None):

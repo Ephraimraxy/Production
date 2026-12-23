@@ -5,10 +5,12 @@ import math
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import flt, get_datetime, get_time, getdate
+from frappe.utils import flt, get_datetime, get_time, getdate, now_datetime
 
+from css_group_core.integrity import evaluate_integrity_flags, format_flags
 from css_group_core.manufacturing import OUTPUT_CATEGORIES
 from css_group_core.operations import build_run_kpis
+from css_group_core.substitution import unplanned_items
 from css_group_core.routing import get_approved_routing_for_plan
 
 
@@ -39,7 +41,9 @@ class CSSManufacturingRun(Document):
 		self.validate_stock_entries()
 		self.validate_outputs()
 		self.validate_downtime()
+		self.set_substitution_note()
 		self.set_performance()
+		self.set_integrity_flags()
 		self.set_status()
 
 	def set_plan_context(self):
@@ -471,6 +475,65 @@ class CSSManufacturingRun(Document):
 		):
 			self.set(field, kpis[field])
 		self.kpi_note = kpis["note"]
+
+	def set_substitution_note(self):
+		"""Record which issued materials were not on the Work Order (approved substitutes)."""
+		self.substitutions_used = ""
+		if not self.work_order or not self.stock_entries:
+			return
+		planned = {
+			row.item_code
+			for row in frappe.get_all(
+				"Work Order Item", filters={"parent": self.work_order}, fields=["item_code"], ignore_permissions=True
+			)
+		}
+		used = set()
+		for entry in getattr(self, "_stock_entry_docs", {}).values():
+			if entry.purpose in ("Material Transfer for Manufacture", "Material Consumption for Manufacture"):
+				used.update(row.item_code for row in entry.items if row.get("s_warehouse"))
+		extra = unplanned_items(used, planned) if planned else []
+		self.substitutions_used = ", ".join(extra)
+
+	def set_integrity_flags(self):
+		"""Warn the reviewer about doubtful figures. Never blocks and never edits a figure."""
+		if not self.reported_at:
+			self.reported_at = now_datetime()
+		shift_start = shift_end = None
+		if self.shift_pattern and self.shift_date:
+			pattern = frappe.get_cached_doc("CSS Production Shift Pattern", self.shift_pattern)
+			shift_start, shift_end = _shift_bounds(self.shift_date, pattern)
+		scheduled = (shift_end - shift_start).total_seconds() / 60 if shift_start else None
+		previous = None
+		if self.workstation and self.shift_date:
+			rows = frappe.get_all(
+				"CSS Manufacturing Run",
+				filters={
+					"workstation": self.workstation,
+					"shift_date": ["<=", self.shift_date],
+					"docstatus": ["<", 2],
+					"name": ["!=", self.name or ""],
+				},
+				fields=["good_output_qty"],
+				order_by="shift_date desc, creation desc",
+				limit=1,
+				ignore_permissions=True,
+			)
+			previous = rows[0].good_output_qty if rows else None
+		minutes = None
+		if self.actual_start and self.actual_end:
+			minutes = (get_datetime(self.actual_end) - get_datetime(self.actual_start)).total_seconds() / 60
+		flags = evaluate_integrity_flags(
+			good_qty=self.good_output_qty,
+			shift_date=getdate(self.shift_date) if self.shift_date else None,
+			shift_end=shift_end,
+			reported_at=get_datetime(self.reported_at),
+			actual_minutes=minutes,
+			scheduled_minutes=scheduled,
+			ideal_rate_per_hour=self.ideal_rate_per_hour,
+			previous_good_qty=previous,
+		)
+		self.integrity_flag_count = len(flags)
+		self.integrity_flags = format_flags(flags)
 
 	def get_validated_rate_per_hour(self):
 		if not (self.workstation and self.work_order and self.shift_date):

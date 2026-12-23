@@ -9,6 +9,7 @@ from css_group_core.quality import (
 	get_active_quality_specification,
 	get_all_permitted_rows,
 	validate_quality_inspection_source,
+	validate_stock_entry_quality_release,
 )
 from css_group_core.css_group_core.report.css_quality_overview.css_quality_overview import (
 	build_rows,
@@ -165,6 +166,74 @@ class TestQualityInspectionSource(TestCase):
 		validate_quality_inspection_source(doc, item_has_batch_no=True)
 
 		get_value.assert_called_once_with("Warehouse", "FINISHED - CSS", "css_organizational_unit")
+
+
+class TestStockEntryQualityBoundary(TestCase):
+	@patch("css_group_core.quality._require_batch_release")
+	@patch("css_group_core.quality._batch_numbers_from_row")
+	def test_manufacture_receipt_checks_finished_release_only(
+		self, batch_numbers, require_release
+	):
+		batch_numbers.return_value = ["FG-BATCH-1"]
+		row = frappe._dict(
+			item_code="FG-1",
+			t_warehouse="Finished Goods",
+			s_warehouse=None,
+			is_finished_item=1,
+			serial_and_batch_bundle=None,
+			batch_no="FG-BATCH-1",
+		)
+		doc = SimpleNamespace(
+			purpose="Manufacture",
+			posting_date=date(2026, 12, 21),
+			company="COMPANY",
+			css_organizational_unit="UNIT-A",
+			items=[row],
+		)
+
+		validate_stock_entry_quality_release(doc)
+
+		require_release.assert_called_once_with(
+			"FG-1",
+			"FG-BATCH-1",
+			"Finished Product",
+			"COMPANY",
+			"UNIT-A",
+			date(2026, 12, 21),
+		)
+
+	@patch("css_group_core.quality._require_batch_release")
+	@patch("css_group_core.quality._batch_numbers_from_row")
+	def test_material_consumption_checks_incoming_release(
+		self, batch_numbers, require_release
+	):
+		batch_numbers.return_value = ["RAW-BATCH-1"]
+		row = frappe._dict(
+			item_code="RAW-1",
+			t_warehouse=None,
+			s_warehouse="Raw Materials",
+			is_finished_item=0,
+			serial_and_batch_bundle=None,
+			batch_no="RAW-BATCH-1",
+		)
+		doc = SimpleNamespace(
+			purpose="Material Consumption for Manufacture",
+			posting_date=date(2026, 12, 21),
+			company="COMPANY",
+			css_organizational_unit="UNIT-A",
+			items=[row],
+		)
+
+		validate_stock_entry_quality_release(doc)
+
+		require_release.assert_called_once_with(
+			"RAW-1",
+			"RAW-BATCH-1",
+			"Incoming",
+			"COMPANY",
+			"UNIT-A",
+			date(2026, 12, 21),
+		)
 
 
 class TestQualityOverviewRows(TestCase):
