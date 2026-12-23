@@ -1,0 +1,19 @@
+{
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": ["css_organizational_unit"],
+  "fields": [
+    {
+      "fieldname": "css_organizational_unit",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "CSS Organizational Unit",
+      "options": "CSS Organizational Unit",
+      "reqd": 1
+    }
+  ],
+  "istable": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Warehouse Shared Unit",
+  "permissions": []
+}

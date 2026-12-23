@@ -214,6 +214,20 @@ def after_migrate():
 					"no_copy": 1,
 				},
 			],
+			"Warehouse": [
+				{
+					"fieldname": "css_shared_with_units",
+					"label": "Shared with CSS Organizational Units",
+					"fieldtype": "Table",
+					"options": "CSS Warehouse Shared Unit",
+					"insert_after": "css_organizational_unit",
+					"description": (
+						"Units listed here may include this Warehouse's stock in Spare Part Watch "
+						"calculations within the same Company."
+					),
+					"no_copy": 1,
+				}
+			],
 			"Quality Action": [
 				{
 					"fieldname": "css_quality_inspection",
