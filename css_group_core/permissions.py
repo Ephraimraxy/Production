@@ -152,22 +152,28 @@ def permission_applies_to_organization_unit(permission):
 def get_accessible_unit_names(user):
 	permissions = frappe.get_all(
 		"User Permission",
-		filters={"user": user, "allow": ["in", [ORGANIZATION_DOCTYPE, "Company"]]},
-		fields=["allow", "for_value", "applicable_for", "hide_descendants"],
+		filters={"user": user, "allow": "Company"},
+		fields=["allow", "for_value", "applicable_for"],
 		ignore_permissions=True,
 	)
 	permissions = [
 		permission for permission in permissions if permission_applies_to_organization_unit(permission)
 	]
 	unit_permissions = [
-		permission
-		for permission in permissions
-		if permission["allow"] == ORGANIZATION_DOCTYPE
+		{
+			"for_value": permission["css_organizational_unit"],
+			"hide_descendants": permission["hide_descendants"],
+		}
+		for permission in frappe.get_all(
+			"CSS Organizational Unit Access",
+			filters={"user": user},
+			fields=["css_organizational_unit", "hide_descendants"],
+			ignore_permissions=True,
+		)
 	]
 	company_permissions = {
 		permission["for_value"]
 		for permission in permissions
-		if permission["allow"] == "Company"
 	}
 	units = frappe.get_all(
 		ORGANIZATION_DOCTYPE,

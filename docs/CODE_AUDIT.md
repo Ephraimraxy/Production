@@ -14,11 +14,14 @@ Verified in disposable local Frappe 16.66.0 / ERPNext 16.64.0 environments:
 - `bench build --app css_group_core` completed successfully.
 - The baseline candidate passed 163 focused tests on `cssgroup.localhost` and 163 on `restore-test.localhost`.
 - After the permission changes, app-scoped sync and `after_migrate()` ran on `restore-test.localhost`, where all 163 app tests passed again.
-- A new database-backed test creates real users, two Companies, separate unit trees and `User Permission` records. It verifies unit/company scoping through the app resolver, `frappe.get_list` and `frappe.has_permission` on `CSS Energy Reading`.
+- On the latest rerun, 129 app tests reported `OK`, but `bench run-tests` then exited with an error while preloading ERPNext Company test records because the site already has an overlapping Fiscal Year (`2026-2027`). This rerun is not counted as a successful full-suite command; full-suite acceptance remains open.
+- Database-backed tests create real users, two Companies, separate unit trees, unit assignments and Company `User Permission` records. They verify scoped lists, Frappe Link-picker results and document-read boundaries across unit, company and unscoped users.
+- Focused tests cover migration/idempotence of legacy unit permissions, preservation of DocType-specific legacy permissions, duplicate assignment rejection and role-authorized unit creation.
 - The recreated restore site was restored from `20261219_135021-cssgroup_localhost`.
 - Both sites retained 7 Stock Ledger Entries.
 - `MAT-STE-2026-00001` remained Draft.
 - `allow_tests` remained `False`.
+- `allow_tests` was rechecked as `False` on both sites after the latest test attempt.
 - No stock transaction or costing transaction was created. Integration fixtures were cleaned/rolled back; no temporary Company or unit records remain.
 
 The permission changes were synchronized and tested only on `restore-test.localhost`; the latest code was not synchronized or rerun on `cssgroup.localhost`. Full migration and live operational acceptance remain unproven. The test does not close the full permission matrix, real Stock Entry integration, costing, approved factory configuration or production rollout.
@@ -54,7 +57,7 @@ The app has a meaningful modular foundation, evidence-oriented DocTypes, effecti
 Frappe 16.66.0's `has_controller_permissions()` implementation treats controller hooks as deny-only: `False` denies, while `True` does not grant access that native role permissions do not already allow. Native role permission checks and native User Permission checks are evaluated separately for documents and queries.
 
 **Required fix:** retain native DocType role permissions as the required baseline; use scope query conditions and deny hooks only to restrict, and validate write/create/submit/cancel independently. Test read, write, create, submit, cancel and link-field access with real users and System Manager.
-**Remediation evidence:** the app now marks its scoped `css_organizational_unit` Link fields to ignore Frappe's conflicting exact-value User Permission filtering; app query conditions, deny hooks and validation enforce organizational scope. Hook signatures use Frappe v16's `ptype` argument, and an isolated role-authorized unit-create check exercises it through `frappe.has_permission`. The integration test confirms allowed/denied list and read behavior for unit, company and unscoped users on `CSS Energy Reading`. Native User Permission on `CSS Organizational Unit` itself still applies exact-value filtering, so inherited descendant master-list/picker access remains unverified.
+**Remediation evidence:** unit grants now use the app-owned `CSS Organizational Unit Access` DocType because native Frappe User Permissions are exact-value based. `after_migrate()` migrates eligible legacy assignments idempotently; Company grants remain native. Hook signatures use Frappe v16's `ptype` argument. On the isolated site, real-user tests confirm allowed/denied organizational-unit master lists, Link-picker results, scoped `CSS Energy Reading` lists and document reads, and role-authorized unit creation. The full permission matrix across all scoped DocTypes and mutation/report/API paths remains pending.
 
 ### AUD-003 — Maintenance event status model makes submitted events appear completed
 **Severity: High | Status: Partially remediated; closure workflow pending**
@@ -93,7 +96,7 @@ The latest feature is a table Script Report with summary and detail rows. It is 
 The visible app-permission test covers three allowed roles and unrelated-role denial. It does not establish full multi-company isolation across all scoped DocTypes, list queries, direct document reads, report execution, linked documents, attachments, exports and API paths.
 
 **Required fix:** build a parameterized integration matrix with at least two companies, two units, users scoped to each unit/company, and an unscoped user. Test list/get/read/write/create/submit/cancel, report rows, links, batch genealogy, files/attachments, and REST/API access. Verify direct SQL/report paths cannot leak records. Keep System Manager behavior explicit.
-**Remediation evidence:** on `restore-test.localhost`, the new isolated integration test creates two Companies, multiple units, a unit-scoped user, a company-scoped user and an unscoped user. It verifies scoped `CSS Energy Reading` lists and direct read permission, including denied sibling-unit and other-company records. Fixtures leave no records behind. This does not cover all scoped DocTypes, mutations, reports, attachments, exports or APIs; cross-company acceptance remains open.
+**Remediation evidence:** on `restore-test.localhost`, the isolated integration test creates two Companies, multiple units, a unit-scoped user, a company-scoped user and an unscoped user. It verifies unit master/list-picker access, scoped `CSS Energy Reading` lists and direct read permission, including denied sibling-unit and other-company records. Fixtures leave no records behind. This does not cover all scoped DocTypes, mutations, reports, attachments, exports or APIs; cross-company acceptance remains open.
 
 ### AUD-008 — Scope boundary is intentionally incomplete and must remain visible
 **Severity: Medium | Status: Confirmed/documented limitation**

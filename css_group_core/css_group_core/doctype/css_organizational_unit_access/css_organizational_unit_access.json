@@ -1,0 +1,55 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:CSS-OU-ACCESS-{#####}",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "user",
+  "css_organizational_unit",
+  "hide_descendants"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "User",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "css_organizational_unit",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "CSS Organizational Unit",
+   "options": "CSS Organizational Unit",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "hide_descendants",
+   "fieldtype": "Check",
+   "label": "Hide Descendants"
+  }
+ ],
+ "module": "CSS Group Core",
+ "name": "CSS Organizational Unit Access",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "CSS Core Manager",
+   "write": 1
+  }
+ ],
+ "track_changes": 1
+}

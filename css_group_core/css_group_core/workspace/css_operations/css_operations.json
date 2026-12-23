@@ -11,7 +11,7 @@
  "hide_custom": 0,
  "icon": "factory",
  "sequence_id": 1,
- "content": "[{\"id\":\"cssops-card-planning\",\"type\":\"card\",\"data\":{\"card_name\":\"Planning & Capacity\",\"col\":4}},{\"id\":\"cssops-card-execution\",\"type\":\"card\",\"data\":{\"card_name\":\"Production Execution\",\"col\":4}},{\"id\":\"cssops-card-materials\",\"type\":\"card\",\"data\":{\"card_name\":\"Materials & Quality\",\"col\":4}},{\"id\":\"cssops-card-maintenance\",\"type\":\"card\",\"data\":{\"card_name\":\"Equipment & Maintenance\",\"col\":4}},{\"id\":\"cssops-card-factory-configuration\",\"type\":\"card\",\"data\":{\"card_name\":\"Factory Configuration\",\"col\":4}},{\"id\":\"cssops-card-quality-safety\",\"type\":\"card\",\"data\":{\"card_name\":\"Quality & Food Safety\",\"col\":4}},{\"id\":\"cssops-card-safety\",\"type\":\"card\",\"data\":{\"card_name\":\"Safety Management\",\"col\":4}}]",
+ "content": "[{\"id\":\"cssops-card-planning\",\"type\":\"card\",\"data\":{\"card_name\":\"Planning & Capacity\",\"col\":4}},{\"id\":\"cssops-card-execution\",\"type\":\"card\",\"data\":{\"card_name\":\"Production Execution\",\"col\":4}},{\"id\":\"cssops-card-materials\",\"type\":\"card\",\"data\":{\"card_name\":\"Materials & Quality\",\"col\":4}},{\"id\":\"cssops-card-maintenance\",\"type\":\"card\",\"data\":{\"card_name\":\"Equipment & Maintenance\",\"col\":4}},{\"id\":\"cssops-card-factory-configuration\",\"type\":\"card\",\"data\":{\"card_name\":\"Factory Configuration\",\"col\":4}},{\"id\":\"cssops-card-organizational-access\",\"type\":\"card\",\"data\":{\"card_name\":\"Organizational Access\",\"col\":4}},{\"id\":\"cssops-card-quality-safety\",\"type\":\"card\",\"data\":{\"card_name\":\"Quality & Food Safety\",\"col\":4}},{\"id\":\"cssops-card-safety\",\"type\":\"card\",\"data\":{\"card_name\":\"Safety Management\",\"col\":4}}]",
  "links": [
   {
    "hidden": 0,
@@ -379,6 +379,24 @@
    "label": "CSS Production Routing Approval",
    "link_count": 0,
    "link_to": "CSS Production Routing Approval",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Organizational Access",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Organizational Unit Access",
+   "link_count": 0,
+   "link_to": "CSS Organizational Unit Access",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"

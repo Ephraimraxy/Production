@@ -25,6 +25,7 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		self.created_unit_names = []
 		self.created_user_names = []
 		self.created_permission_names = []
+		self.created_access_names = []
 		self.created_energy_reading_names = []
 		frappe.set_user("Administrator")
 		self.company = frappe.db.get_value("Company", {"company_name": "CSS Group"}, "name")
@@ -35,6 +36,14 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		for name in reversed(self.created_permission_names):
 			if frappe.db.exists("User Permission", name):
 				frappe.delete_doc("User Permission", name, force=True, ignore_permissions=True)
+		for name in reversed(self.created_access_names):
+			if frappe.db.exists("CSS Organizational Unit Access", name):
+				frappe.delete_doc(
+					"CSS Organizational Unit Access",
+					name,
+					force=True,
+					ignore_permissions=True,
+				)
 		for name in reversed(self.created_energy_reading_names):
 			if frappe.db.exists("CSS Energy Reading", name):
 				frappe.delete_doc("CSS Energy Reading", name, force=True, ignore_permissions=True)
@@ -96,6 +105,17 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		self, permission_doctype, permission_value, role="CSS Core User"
 	):
 		user_name = self.create_user(role)
+		if permission_doctype == "CSS Organizational Unit":
+			access = frappe.get_doc(
+				{
+					"doctype": "CSS Organizational Unit Access",
+					"user": user_name,
+					"css_organizational_unit": permission_value,
+				}
+			).insert(ignore_permissions=True)
+			self.created_access_names.append(access.name)
+			return user_name
+
 		permission = frappe.get_doc(
 			{
 				"doctype": "User Permission",
@@ -212,7 +232,8 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		for doctype in SCOPED_DOCTYPES:
 			field = frappe.get_meta(doctype).get_field("css_organizational_unit")
 			self.assertTrue(field, doctype)
-			self.assertTrue(field.ignore_user_permissions, f"{doctype}.{field.fieldname}")
+			self.assertEqual(field.options, "CSS Organizational Unit", doctype)
+			self.assertFalse(field.ignore_user_permissions, f"{doctype}.{field.fieldname}")
 
 	def test_scoped_document_permission_allows_only_assigned_units(self):
 		doc = frappe._dict(
@@ -325,6 +346,72 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 			with self.assertRaises(frappe.ValidationError):
 				validate_operational_document(doc)
 
+	def test_unit_access_assignment_rejects_duplicate_user_and_unit(self):
+		group = self.create_unit("Group", "DUPLICATE-GROUP")
+		company = self.create_unit("Company", "DUPLICATE-COMPANY", group.name, self.company)
+		factory = self.create_unit("Factory", "DUPLICATE-FACTORY", company.name, self.company)
+		user = self.create_user("CSS Core Manager")
+		access = frappe.get_doc(
+			{
+				"doctype": "CSS Organizational Unit Access",
+				"user": user,
+				"css_organizational_unit": factory.name,
+			}
+		).insert(ignore_permissions=True)
+		self.created_access_names.append(access.name)
+
+		with self.assertRaises(frappe.ValidationError):
+			frappe.get_doc(
+				{
+					"doctype": "CSS Organizational Unit Access",
+					"user": user,
+					"css_organizational_unit": factory.name,
+				}
+			).insert(ignore_permissions=True)
+
+	def test_legacy_unit_permissions_migrate_to_access_records(self):
+		from css_group_core.install import migrate_organizational_unit_user_permissions
+
+		group = self.create_unit("Group", "LEGACY-GROUP")
+		company = self.create_unit("Company", "LEGACY-COMPANY", group.name, self.company)
+		factory = self.create_unit("Factory", "LEGACY-FACTORY", company.name, self.company)
+		user = self.create_user()
+		permission = frappe.get_doc(
+			{
+				"doctype": "User Permission",
+				"user": user,
+				"allow": "CSS Organizational Unit",
+				"for_value": factory.name,
+				"hide_descendants": 0,
+			}
+		).insert(ignore_permissions=True)
+		self.created_permission_names.append(permission.name)
+		scoped_permission = frappe.get_doc(
+			{
+				"doctype": "User Permission",
+				"user": user,
+				"allow": "CSS Organizational Unit",
+				"for_value": factory.name,
+				"applicable_for": "Work Order",
+				"hide_descendants": 1,
+			}
+		).insert(ignore_permissions=True)
+		self.created_permission_names.append(scoped_permission.name)
+
+		self.assertEqual(migrate_organizational_unit_user_permissions(), 1)
+		self.assertFalse(frappe.db.exists("User Permission", permission.name))
+		self.assertTrue(frappe.db.exists("User Permission", scoped_permission.name))
+		access = frappe.get_all(
+			"CSS Organizational Unit Access",
+			filters={"user": user, "css_organizational_unit": factory.name},
+			fields=["name", "hide_descendants"],
+		)
+		self.assertEqual(len(access), 1)
+		self.assertFalse(access[0].hide_descendants)
+		self.created_access_names.extend(row.name for row in access)
+		self.assertEqual(migrate_organizational_unit_user_permissions(), 0)
+		self.assertEqual(get_accessible_unit_names(user), {factory.name})
+
 	def test_real_user_permissions_isolate_units_and_companies(self):
 		other_company = self.create_company()
 
@@ -382,11 +469,32 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		)
 
 		frappe.set_user(unit_user)
+		self.assertEqual(
+			set(frappe.get_list("CSS Organizational Unit", pluck="name")),
+			unit_access,
+		)
+		from frappe.desk.search import search_link
+
+		picker_units = search_link(
+			"CSS Organizational Unit",
+			txt="",
+			page_length=20,
+			reference_doctype="CSS Energy Reading",
+			link_fieldname="css_organizational_unit",
+		)
+		self.assertEqual({row["value"] for row in picker_units}, unit_access)
 		self.assertTrue(
 			frappe.has_permission(
 				"CSS Organizational Unit",
 				"read",
 				doc=frappe.get_doc("CSS Organizational Unit", factory_a.name),
+			)
+		)
+		self.assertTrue(
+			frappe.has_permission(
+				"CSS Organizational Unit",
+				"read",
+				doc=frappe.get_doc("CSS Organizational Unit", department_a.name),
 			)
 		)
 		self.assertFalse(

@@ -14,7 +14,7 @@
  "fields": [
   {"fieldname":"asset","fieldtype":"Link","label":"Asset","options":"Asset","reqd":1,"in_list_view":1},
   {"fieldname":"company","fieldtype":"Link","label":"Company","options":"Company","reqd":1,"in_list_view":1},
-  {"fieldname":"css_organizational_unit","fieldtype":"Link","label":"CSS Organizational Unit","options":"CSS Organizational Unit","ignore_user_permissions":1,"reqd":1},
+  {"fieldname":"css_organizational_unit","fieldtype":"Link","label":"CSS Organizational Unit","options":"CSS Organizational Unit","reqd":1},
   {"fieldname":"event_type","fieldtype":"Select","label":"Event Type","options":"Preventive\nBreakdown\nInspection\nRepair","reqd":1,"in_list_view":1},
   {"fieldname":"lifecycle_status","fieldtype":"Select","label":"Lifecycle Status","options":"Planned\nOpen\nIn Progress\nCompleted\nCancelled","default":"Open","in_list_view":1},
   {"fieldname":"last_service_date","fieldtype":"Date","label":"Last Service Date"},

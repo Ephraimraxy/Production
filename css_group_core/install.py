@@ -60,6 +60,63 @@ def merge_custom_fields(*field_maps):
 	return merged
 
 
+def migrate_organizational_unit_user_permissions():
+	from collections import defaultdict
+
+	from css_group_core.permissions import ORGANIZATION_DOCTYPE
+
+	legacy_permissions = frappe.get_all(
+		"User Permission",
+		filters={"allow": ORGANIZATION_DOCTYPE},
+		fields=["name", "user", "for_value", "applicable_for", "hide_descendants"],
+		ignore_permissions=True,
+	)
+	permissions_by_assignment = defaultdict(list)
+	for permission in legacy_permissions:
+		if permission.applicable_for not in (None, "", ORGANIZATION_DOCTYPE):
+			continue
+		permissions_by_assignment[(permission.user, permission.for_value)].append(permission)
+
+	migrated = 0
+	for (user, unit), permissions in permissions_by_assignment.items():
+		existing = frappe.get_all(
+			"CSS Organizational Unit Access",
+			filters={"user": user, "css_organizational_unit": unit},
+			fields=["name", "hide_descendants"],
+			limit=1,
+			ignore_permissions=True,
+		)
+		legacy_includes_descendants = any(
+			not permission.hide_descendants for permission in permissions
+		)
+		if existing:
+			assignment = frappe.get_doc("CSS Organizational Unit Access", existing[0].name)
+			assignment.hide_descendants = int(
+				bool(assignment.hide_descendants) and not legacy_includes_descendants
+			)
+			assignment.save(ignore_permissions=True)
+		else:
+			frappe.get_doc(
+				{
+					"doctype": "CSS Organizational Unit Access",
+					"user": user,
+					"css_organizational_unit": unit,
+					"hide_descendants": int(not legacy_includes_descendants),
+				}
+			).insert(ignore_permissions=True)
+
+		for permission in permissions:
+			frappe.delete_doc(
+				"User Permission",
+				permission.name,
+				force=True,
+				ignore_permissions=True,
+			)
+			migrated += 1
+
+	return migrated
+
+
 def after_migrate():
 	from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 	from css_group_core.permissions import SCOPED_DOCTYPES, SCOPE_FIELD
@@ -93,6 +150,7 @@ def after_migrate():
 	from css_group_core.downtime_reasons import ensure_downtime_reasons
 
 	ensure_downtime_reasons()
+	migrate_organizational_unit_user_permissions()
 
 	scope_fields = {}
 	for doctype in SCOPED_DOCTYPES:
@@ -116,7 +174,7 @@ def after_migrate():
 				"in_list_view": 1,
 				"in_standard_filter": 1,
 				"allow_on_submit": 1,
-				"ignore_user_permissions": 1,
+				"ignore_user_permissions": 0,
 			}
 		]
 

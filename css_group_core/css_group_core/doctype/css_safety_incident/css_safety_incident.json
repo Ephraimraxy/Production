@@ -12,7 +12,7 @@
  ],
  "fields": [
   {"fieldname":"company","fieldtype":"Link","label":"Company","options":"Company","reqd":1,"in_list_view":1},
-  {"fieldname":"css_organizational_unit","fieldtype":"Link","label":"CSS Organizational Unit","options":"CSS Organizational Unit","ignore_user_permissions":1,"reqd":1,"in_list_view":1},
+  {"fieldname":"css_organizational_unit","fieldtype":"Link","label":"CSS Organizational Unit","options":"CSS Organizational Unit","reqd":1,"in_list_view":1},
   {"fieldname":"occurred_at","fieldtype":"Datetime","label":"Occurred At","reqd":1,"in_list_view":1},
   {"fieldname":"severity","fieldtype":"Select","label":"Severity","options":"Low\nMedium\nHigh\nCritical","reqd":1,"in_list_view":1},
   {"fieldname":"injury_occurred","fieldtype":"Check","label":"Injury Occurred","default":"0"},
