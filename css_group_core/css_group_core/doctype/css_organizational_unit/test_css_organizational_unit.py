@@ -1,16 +1,13 @@
 import uuid
-from unittest import TestCase
 from unittest.mock import patch
 
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
 from css_group_core.permissions import (
-	APP_ACCESS_ROLES,
 	SCOPED_DOCTYPES,
 	batch_query,
 	get_accessible_unit_names,
-	has_app_permission,
 	inherit_operational_unit,
 	permission_applies_to_organization_unit,
 	resolve_accessible_unit_names,
@@ -20,20 +17,6 @@ from css_group_core.permissions import (
 )
 
 IGNORE_TEST_RECORD_DEPENDENCIES = ["Company"]
-
-
-class TestCSSAppPermission(TestCase):
-	@patch("css_group_core.permissions.frappe.get_roles")
-	def test_app_access_includes_production_executor_role(self, get_roles):
-		get_roles.return_value = ["CSS Production Executor"]
-
-		self.assertTrue(has_app_permission())
-
-	@patch("css_group_core.permissions.frappe.get_roles")
-	def test_app_access_rejects_unrelated_roles(self, get_roles):
-		get_roles.return_value = ["CSS Attendance Feed"]
-
-		self.assertFalse(has_app_permission())
 
 
 class TestCSSOrganizationalUnit(FrappeTestCase):

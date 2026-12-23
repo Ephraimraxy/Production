@@ -20,12 +20,14 @@ The audit remediation branch now includes source and focused-test fixes for app-
 - Safety incidents require assigned investigation owner, due date, investigation/corrective evidence and closure evidence for applicable investigations.
 - The original-site remediation suite passed 26/26 focused tests.
 - Live stock safeguards remained unchanged: 7 Stock Ledger Entries, `MAT-STE-2026-00001` remained Draft, and `allow_tests=False`.
+- On 2026-12-23, the quality boundary module passed 15/15 direct `unittest` cases on Frappe 16.66.0. The real-user cross-company permission test passed 1/1 on both local sites, including an allowed same-company create and a denied other-company create.
+- The permission tests left no temporary Company, organizational unit, access assignment or test user; both sites still have 7 Stock Ledger Entries, the protected Stock Entry remains Draft, and `allow_tests=False`.
 
-This did not establish full permission or stock-movement acceptance. The 2026-12-23 isolated permission test now uses real users, two Companies, separate unit trees, `CSS Organizational Unit Access` assignments, Company `User Permission` records, scoped-list and Link-picker queries, document-read checks on `CSS Energy Reading`, and a role-authorized unit-create check through `frappe.has_permission`. It does not cover every scoped DocType or every API/report/export path.
+This did not establish full permission or stock-movement acceptance. The 2026-12-23 isolated permission test now uses real users, two Companies, separate unit trees, `CSS Organizational Unit Access` assignments, Company `User Permission` records, scoped-list and Link-picker queries, document-read checks on `CSS Energy Reading`, role-authorized unit creation through `frappe.has_permission`, and company-scoped operational-record create/deny behavior. It does not cover every scoped DocType or every API/report/export path.
 
 On the latest rerun, 129 app tests reported `OK`, but the `bench run-tests` process then exited with an error while preloading ERPNext Company test records: the site already has an overlapping Fiscal Year (`2026-2027`). Therefore this rerun is not reported as a successful full-suite command; the runner issue and full-suite acceptance remain open. `allow_tests` was restored to `False`.
 
-GitHub Actions run `51353783290` exposed an install-order defect: CI inserted its Company fixture before `after_migrate()` had provisioned the app's scope fields, so Warehouse hooks queried a missing `css_organizational_unit` column. The workflow now runs `bench migrate` after app installation and before creating fixtures, checks whether the Company exists, and runs on candidate-branch pushes. A corrected CI run is pending.
+CI run `51355622284` failed because the workflow did not provide Bench's Redis cache service. Run `51356947128` completed migration but failed while creating the test Company because ERPNext's standard `Warehouse Type: Transit` setup fixture was absent. Run `51358885296` then completed migration and Company setup but failed during test-record preloading because the `Payment Gateway` DocType was missing; the `payments` app had been fetched but not installed. The workflow now installs `payments`, pins Frappe `v16.66.0` and ERPNext `v16.64.0`, verifies both versions, and retains the standard fixture setup. A new run is needed; no clean-install CI pass is claimed.
 
 ## Production routing and approvals (migrated; operational validation pending)
 
@@ -145,10 +147,10 @@ The `release/100-percent-candidate` branch combines the larger operational imple
 - App asset build passed with `bench build --app css_group_core` and exit code 0.
 - The baseline candidate passed **163/163 tests** on `cssgroup.localhost` and **163/163** on `restore-test.localhost`.
 - After the permission changes, app-scoped sync and `after_migrate()` ran on `restore-test.localhost`; the complete app suite passed **163/163 tests** there again.
-- The permission integration test uses real users, two Companies, separate unit trees, unit assignments and Company `User Permission` records. It verifies list, Link-picker and document-read boundaries across unit, company and unscoped users, plus role-authorized unit creation.
+- The permission integration test uses real users, two Companies, separate unit trees, unit assignments and Company `User Permission` records. It verifies list, Link-picker and document-read boundaries across unit, company and unscoped users, role-authorized unit creation, and company-scoped record creation/denial.
 - Legacy unit-permission migration, preservation of DocType-specific legacy permissions, idempotence and duplicate-assignment rejection pass focused tests.
 - App-scoped synchronization and `after_migrate()` now complete on both sites. Each has all 36 scope fields, the access DocType and workspace link; `allow_tests` remains `False`.
-- Permission integration tests have run on `restore-test.localhost`; the latest schema sync on `cssgroup.localhost` has not been followed by a permission test rerun.
+- The updated real-user permission test has passed on both `cssgroup.localhost` and `restore-test.localhost`. Verification confirmed no temporary test Companies, units, access assignments or users remain.
 - The recreated restore site was populated from the verified `20261219_135021-cssgroup_localhost` backup.
 - Both sites retained 7 Stock Ledger Entries.
 - `MAT-STE-2026-00001` remained Draft (`docstatus=0`) on both sites.
@@ -185,7 +187,7 @@ The Frappe desk now uses the [CSS Group badge from CSS-RMS](https://github.com/b
 
 The CSS Group app should present staff with responsive, task-focused pages while retaining ERPNext records, permissions, audit history, and transaction controls as the system of record. Native desk pages remain available for administration and specialist work. Avoid duplicating stock, production, employee, or approval data in a separate store.
 
-The `CSS Operations` Frappe workspace includes entry points for planning, manufacturing, material, quality, food-safety, and equipment records, including the quality overview report. App-scoped synchronization loaded the workspace on both sites. The app entry and workspace are restricted to CSS Core, Quality, and Food Safety roles, plus System Managers.
+The `CSS Operations` Frappe workspace includes entry points for planning, manufacturing, material, quality, food-safety, and equipment records, including the quality overview report. App-scoped synchronization loaded the workspace on both sites. The app-entry allow-list covers CSS Core, Production, Capacity, Reconciliation, Quality, Food Safety, Maintenance, and Safety roles, plus System Managers; the separate attendance-feed integration role is not a desk-app role.
 
 Use Frappe's request, session, and permission handling for errors. Server validation should return clear, translated explanations; unexpected failures should remain in the site's error log rather than exposing stack traces to staff. Do not automatically retry a write: Frappe method calls commonly use POST even when a method reads data, so retry safety must be established per operation. Preserve native connection-loss and permission messages, and add contextual guidance only when it does not duplicate those messages.
 
