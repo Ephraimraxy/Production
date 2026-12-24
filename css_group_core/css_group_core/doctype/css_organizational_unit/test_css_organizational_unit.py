@@ -270,7 +270,7 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		factory.reload()
 		factory.unit_name = "Renamed Factory"
 		factory.change_reason = "Approved name correction"
-		factory.save(ignore_permissions=True)
+		factory.save(ignore_permissions=True, ignore_version=False)
 		self.assertEqual(factory.unit_code, original_code)
 		self.assertTrue(
 			frappe.db.exists(
@@ -284,7 +284,7 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		factory.reload()
 		factory.unit_name = "Renamed Factory Again"
 		factory.change_reason = "Second approved name correction"
-		factory.save(ignore_permissions=True)
+		factory.save(ignore_permissions=True, ignore_version=False)
 
 	def test_active_unit_cannot_be_deactivated_with_active_descendants(self):
 		group = self.create_unit("Group", "INACTIVE-GROUP")
