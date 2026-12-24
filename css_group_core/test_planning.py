@@ -978,6 +978,10 @@ class TestCSSProductionRoutingApproval(TestCase):
 		with (
 			patch.object(frappe, "get_doc", return_value=routing),
 			patch.object(frappe.db, "get_value", return_value=unit),
+			patch(
+				"css_group_core.css_group_core.doctype.css_production_routing_approval.css_production_routing_approval.is_root_unit_type",
+				return_value=False,
+			),
 			self.assertRaises(frappe.ValidationError),
 		):
 			CSSProductionRoutingApproval.validate_routing(approval)
@@ -1007,6 +1011,10 @@ class TestCSSProductionRoutingApproval(TestCase):
 		with (
 			patch.object(frappe, "get_doc", return_value=routing),
 			patch.object(frappe.db, "get_value", return_value=unit),
+			patch(
+				"css_group_core.css_group_core.doctype.css_production_routing_approval.css_production_routing_approval.is_root_unit_type",
+				return_value=False,
+			),
 			self.assertRaises(frappe.ValidationError),
 		):
 			CSSProductionRoutingApproval.validate_routing(approval)
@@ -1056,6 +1064,10 @@ class TestCSSProductionRoutingApproval(TestCase):
 		with (
 			patch.object(frappe, "get_doc", side_effect=get_doc),
 			patch.object(frappe.db, "get_value", return_value=unit),
+			patch(
+				"css_group_core.css_group_core.doctype.css_production_routing_approval.css_production_routing_approval.is_root_unit_type",
+				return_value=False,
+			),
 			self.assertRaises(frappe.ValidationError),
 		):
 			CSSProductionRoutingApproval.validate_routing(approval)

@@ -120,7 +120,9 @@ def migrate_organizational_unit_user_permissions():
 def after_migrate():
 	from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 	from css_group_core.permissions import SCOPED_DOCTYPES, SCOPE_FIELD
+	from css_group_core.organizational_unit_types import ensure_default_unit_types
 
+	ensure_default_unit_types()
 	for role_name in (
 		"CSS Production Planner",
 		"CSS Production Approver",

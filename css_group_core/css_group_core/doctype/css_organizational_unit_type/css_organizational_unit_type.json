@@ -1,0 +1,145 @@
+{
+ "doctype": "DocType",
+ "name": "CSS Organizational Unit Type",
+ "module": "CSS Group Core",
+ "autoname": "field:unit_type_name",
+ "naming_rule": "By fieldname",
+ "title_field": "unit_type_name",
+ "search_fields": "unit_type_name",
+ "sort_field": "unit_type_name",
+ "sort_order": "ASC",
+ "document_type": "Setup",
+ "allow_rename": 0,
+ "track_changes": 1,
+ "field_order": [
+  "unit_type_name",
+  "is_root_type",
+  "is_company_type",
+  "is_active",
+  "allowed_parent_types",
+  "notes",
+  "change_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "unit_type_name",
+   "fieldtype": "Data",
+   "label": "Unit Type Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "Label shown to administrators. The internal type identifier remains stable after creation."
+  },
+  {
+   "fieldname": "is_root_type",
+   "fieldtype": "Check",
+   "label": "Root Type",
+   "default": "0",
+   "description": "Root units have no parent and no legal Company link."
+  },
+  {
+   "fieldname": "is_company_type",
+   "fieldtype": "Check",
+   "label": "Legal Company Node Type",
+   "default": "0",
+   "description": "Exactly one active type may represent a linked ERPNext Company node."
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "allowed_parent_types",
+   "fieldtype": "Table",
+   "label": "Allowed Parent Types",
+   "options": "CSS Organizational Unit Allowed Parent"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "Required when changing type rules or its label. The change is recorded in Version history.",
+   "fieldname": "change_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason for Change"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 0
+  },
+  {
+   "role": "CSS Core Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1,
+   "delete": 0
+  },
+  {
+   "role": "CSS Core User",
+   "read": 1
+  },
+  {
+   "role": "CSS Production Planner",
+   "read": 1
+  },
+  {
+   "role": "CSS Production Approver",
+   "read": 1
+  },
+  {
+   "role": "CSS Capacity Approver",
+   "read": 1
+  },
+  {
+   "role": "CSS Production Executor",
+   "read": 1
+  },
+  {
+   "role": "CSS Reconciliation Approver",
+   "read": 1
+  },
+  {
+   "role": "CSS Quality Inspector",
+   "read": 1
+  },
+  {
+   "role": "CSS Quality Approver",
+   "read": 1
+  },
+  {
+   "role": "CSS Food Safety Manager",
+   "read": 1
+  },
+  {
+   "role": "CSS Food Safety User",
+   "read": 1
+  },
+  {
+   "role": "CSS Maintenance Planner",
+   "read": 1
+  },
+  {
+   "role": "CSS Maintenance Technician",
+   "read": 1
+  },
+  {
+   "role": "CSS Safety Officer",
+   "read": 1
+  },
+  {
+   "role": "CSS Safety Approver",
+   "read": 1
+  }
+ ]
+}

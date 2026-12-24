@@ -1,0 +1,22 @@
+{
+ "doctype": "DocType",
+ "name": "CSS Organizational Unit Allowed Parent",
+ "module": "CSS Group Core",
+ "istable": 1,
+ "editable_grid": 1,
+ "field_order": [
+  "parent_unit_type"
+ ],
+ "fields": [
+  {
+   "fieldname": "parent_unit_type",
+   "fieldtype": "Link",
+   "label": "Allowed Parent Unit Type",
+   "options": "CSS Organizational Unit Type",
+   "reqd": 1,
+   "in_list_view": 1
+  }
+ ],
+ "permissions": [],
+ "track_changes": 1
+}

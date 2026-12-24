@@ -6,6 +6,7 @@ from css_group_core.permissions import (
 	get_accessible_unit_names,
 	is_system_manager,
 )
+from css_group_core.organizational_unit_types import is_root_unit_type
 
 
 def get_warehouse_names_for_unit(unit_name):
@@ -81,7 +82,7 @@ def validate_warehouse_sharing(doc, method=None):
 	warehouse_unit_doc = units_by_name.get(warehouse_unit)
 	if (
 		not warehouse_unit_doc
-		or warehouse_unit_doc.unit_type == "Group"
+		or is_root_unit_type(warehouse_unit_doc.unit_type)
 		or not warehouse_unit_doc.company
 		or warehouse_unit_doc.company != doc.company
 		or not warehouse_unit_doc.is_active
@@ -95,7 +96,7 @@ def validate_warehouse_sharing(doc, method=None):
 		unit = units_by_name.get(unit_name)
 		if (
 			not unit
-			or unit.unit_type == "Group"
+			or is_root_unit_type(unit.unit_type)
 			or not unit.company
 			or unit.company != doc.company
 			or not unit.is_active

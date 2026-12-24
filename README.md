@@ -8,6 +8,14 @@ CSS Group Core adds the organizational hierarchy and scoped access foundation fo
 
 ERPNext `Company`, `Asset`, and `Workstation` records remain the source of truth for legal entities and equipment. This app does not duplicate stock, manufacturing, accounting, or machine records. Workstation job capacity is not treated as an hourly throughput figure.
 
+## Administrative configuration centre
+
+The role-restricted `CSS Administration` workspace provides entry points for the organizational hierarchy, products, BOMs, Routings, Workstations, quality controls, and approval setup. CSS Core Managers can maintain organizational units and the available unit types. Existing Group, Company, Factory, Department, Production Unit, and Production Line types are seeded as editable defaults; administrators can add custom types and configure which parent types are allowed without changing application code. The required Company-node and root semantics remain validated server-side.
+
+Organizational unit display names, type, parent, legal Company, and active state can be changed through the form. Structural changes require a reason and are captured in Frappe Version history. The impact preview counts descendant units, scoped operational records, user grants, and warehouse shares; it warns that inherited access/report scope may change. Existing operational documents remain linked to their stable unit identifiers rather than being rewritten. Active descendants must be deactivated before their parent can be deactivated.
+
+Products, UOMs, BOMs, Routings, Workstations, and Workflow definitions use ERPNext's own configurable masters. The workspace links to native Frappe Workflow, Workflow Action, Assignment Rule, and Notification setup; those permissions remain controlled by ERPNext (normally System Manager). Effective-dated approvals and specifications remain the mechanism for approved, historical production/quality configurations. Custom automatic delegation and escalation behavior, and effective-dated organization-tree snapshots, are not implemented by this first administration slice.
+
 ## Audit remediation and verification (2026-12-23)
 
 The audit remediation branch now includes source and focused-test fixes for app-entry roles, Frappe v16 hook return semantics, stock-boundary quality checks, maintenance lifecycle status and safety investigation lifecycle fields.

@@ -101,3 +101,7 @@ CSS Operations should provide or validate:
 ## Current go-live position
 
 **Not ready for live stock operations.** The earlier site inventory found no organizational-unit tree or warehouse mappings. Current site records and the latest share-field migration could not be rechecked because Docker is unavailable. Operational policy/data has not been supplied or approved. The 100-unit balance is being preserved pending reconciliation. No mappings, stock movements, or costing transactions were created during this inventory.
+
+## Administrative configuration implementation status
+
+The current PR #6 branch is being expanded from a documentation-only proposal into an application change. Its first implementation slice adds administrator-managed organizational-unit types and parent rules, a role-restricted CSS Administration workspace, change reasons and Version-history tracking for structural edits, and a preview of descendant, operational-record, access-grant, and warehouse-share impact. These defaults provide a starting structure, not an asserted CSS organization. Integrated Frappe tests and GitHub CI are still required before this slice is considered verified. Native Workflow configuration is exposed through ERPNext; custom automatic delegation/escalation and effective-dated organization-tree snapshots remain future work.

@@ -1,0 +1,259 @@
+{
+ "doctype": "Workspace",
+ "name": "CSS Administration",
+ "label": "CSS Administration",
+ "title": "CSS Configuration Centre",
+ "module": "CSS Group Core",
+ "type": "Workspace",
+ "standard": 1,
+ "public": 0,
+ "is_hidden": 0,
+ "hide_custom": 0,
+ "icon": "setting-gear",
+ "sequence_id": 2,
+ "content": "[{\"id\":\"css-admin-organization\",\"type\":\"card\",\"data\":{\"card_name\":\"Organization & Access\",\"col\":4}},{\"id\":\"css-admin-production\",\"type\":\"card\",\"data\":{\"card_name\":\"Products & Production\",\"col\":4}},{\"id\":\"css-admin-quality\",\"type\":\"card\",\"data\":{\"card_name\":\"Quality & Safety Rules\",\"col\":4}},{\"id\":\"css-admin-approval\",\"type\":\"card\",\"data\":{\"card_name\":\"Approvals & People\",\"col\":4}}]",
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Organization & Access",
+   "link_count": 4,
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Organizational Units",
+   "link_type": "DocType",
+   "link_to": "CSS Organizational Unit",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Organizational Unit Types",
+   "link_type": "DocType",
+   "link_to": "CSS Organizational Unit Type",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Organizational Access",
+   "link_type": "DocType",
+   "link_to": "CSS Organizational Unit Access",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Warehouses",
+   "link_type": "DocType",
+   "link_to": "Warehouse",
+   "hidden": 0
+  },
+  {
+   "type": "Card Break",
+   "label": "Products & Production",
+   "link_count": 13,
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Companies",
+   "link_type": "DocType",
+   "link_to": "Company",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Products",
+   "link_type": "DocType",
+   "link_to": "Item",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Product Groups",
+   "link_type": "DocType",
+   "link_to": "Item Group",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Units of Measure",
+   "link_type": "DocType",
+   "link_to": "UOM",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Bills of Materials",
+   "link_type": "DocType",
+   "link_to": "BOM",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Operations & Routings",
+   "link_type": "DocType",
+   "link_to": "Routing",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Workstations",
+   "link_type": "DocType",
+   "link_to": "Workstation",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Operations",
+   "link_type": "DocType",
+   "link_to": "Operation",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Workstation Types",
+   "link_type": "DocType",
+   "link_to": "Workstation Type",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Machine Capacity Profiles",
+   "link_type": "DocType",
+   "link_to": "CSS Machine Capacity Profile",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Shift Patterns",
+   "link_type": "DocType",
+   "link_to": "CSS Production Shift Pattern",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Production Calendars",
+   "link_type": "DocType",
+   "link_to": "CSS Production Calendar",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Routing Approvals",
+   "link_type": "DocType",
+   "link_to": "CSS Production Routing Approval",
+   "hidden": 0
+  },
+  {
+   "type": "Card Break",
+   "label": "Quality & Safety Rules",
+   "link_count": 6,
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Quality Specifications",
+   "link_type": "DocType",
+   "link_to": "CSS Quality Specification",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Food Safety Control Points",
+   "link_type": "DocType",
+   "link_to": "CSS Food Safety Control Point",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Loss Tolerances",
+   "link_type": "DocType",
+   "link_to": "CSS Loss Tolerance",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Quality Batch Dispositions",
+   "link_type": "DocType",
+   "link_to": "CSS Quality Batch Disposition",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Food Safety Monitoring",
+   "link_type": "DocType",
+   "link_to": "CSS Food Safety Monitoring",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Safety Checklist Templates",
+   "link_type": "DocType",
+   "link_to": "CSS Safety Checklist Template",
+   "hidden": 0
+  },
+  {
+   "type": "Card Break",
+   "label": "Approvals & People",
+   "link_count": 7,
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Workflows",
+   "link_type": "DocType",
+   "link_to": "Workflow",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Workflow Actions",
+   "link_type": "DocType",
+   "link_to": "Workflow Action",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Roles",
+   "link_type": "DocType",
+   "link_to": "Role",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Users",
+   "link_type": "DocType",
+   "link_to": "User",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Role Profiles",
+   "link_type": "DocType",
+   "link_to": "Role Profile",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Assignment Rules",
+   "link_type": "DocType",
+   "link_to": "Assignment Rule",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Notifications",
+   "link_type": "DocType",
+   "link_to": "Notification",
+   "hidden": 0
+  }
+ ],
+ "roles": [
+  {
+   "role": "CSS Core Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ]
+}
