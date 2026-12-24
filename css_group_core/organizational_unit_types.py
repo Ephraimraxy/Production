@@ -63,6 +63,7 @@ def ensure_default_unit_types():
 		if frappe.db.exists("CSS Organizational Unit Type", unit_type["name"]):
 			continue
 
+		has_self_parent = unit_type["name"] in unit_type["allowed_parent_types"]
 		frappe.get_doc(
 			{
 				"doctype": "CSS Organizational Unit Type",
@@ -75,4 +76,4 @@ def ensure_default_unit_types():
 					for parent_type in unit_type["allowed_parent_types"]
 				],
 			}
-		).insert(ignore_permissions=True)
+		).insert(ignore_permissions=True, ignore_links=has_self_parent)
