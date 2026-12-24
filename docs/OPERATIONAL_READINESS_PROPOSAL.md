@@ -1,9 +1,9 @@
 # CSS Operations: operational-readiness proposal
 
 **Status:** Draft recommendation; not approved CSS policy and not applied to any site  
-**Date:** 2026-12-23
+**Updated:** 2026-12-24
 
-This proposal is based only on records inspected in the local Docker bench sites `cssgroup.localhost` and `restore-test.localhost`. These are not verified as production sites. No external live ERPNext environment was accessed.
+This proposal is based on records previously inspected in the local Docker bench sites `cssgroup.localhost` and `restore-test.localhost`. These are not verified as production sites. No external live ERPNext environment was accessed. The Docker engine is unavailable in the current session, so current site schema and records could not be rechecked today.
 
 The selected target is `cssgroup.localhost` (local development). The actual facility/unit roster and Warehouse ownership/sharing remain unknown, so no organizational units or mappings have been created.
 
@@ -32,7 +32,25 @@ Warehouse records:
 | `TEST Raw Materials - CSS` | Active leaf, separate from the main Warehouse tree; seven item bins total 100 actual quantity | The user says this may be valid stock. Preserve it and reconcile its source/physical location before operational use; the `TEST` name alone is not proof that it is disposable. Do not delete, write off, or reclassify it without an authorized stock reconciliation. |
 | `TEST Work In Progress - CSS` | Active leaf, separate from the main Warehouse tree | Treat as test data; do not map for operations. |
 
-The local `cssgroup.localhost` has the organizational-unit Warehouse field but does not yet have the newer shared-units child-table field. `restore-test.localhost` has both. Do not configure Warehouse sharing on the primary site until its migration is completed and the schema is verified.
+The earlier site inspection reported that `cssgroup.localhost` had the organizational-unit Warehouse field but not the newer shared-units child-table field, while `restore-test.localhost` had both. Later repository notes report app-scoped synchronization on both sites. Since the Docker engine is unavailable for a fresh read-only check, the current `cssgroup.localhost` schema is **unverified**. Do not configure Warehouse sharing until the site is reachable, migrated, and the field is verified.
+
+## Fill-in information needed for real configuration
+
+The following is an intake checklist, **not an ERPNext import file**. Fill it from CSS-approved records; leave unknowns blank. Do not treat warehouse names or `TEST` prefixes as proof of ownership or stock status.
+
+| Existing Warehouse | Physical site/location | Responsible organizational unit | Shared recipient units | Stock verified by / date | Approved for operational use? |
+|---|---|---|---|---|---|
+| `Stores - CSS` |  |  |  |  |  |
+| `Finished Goods - CSS` |  |  |  |  |  |
+| `Work In Progress - CSS` |  |  |  |  |  |
+| `Goods In Transit - CSS` |  |  |  |  |  |
+| `TEST Finished Goods - CSS` |  |  |  |  |  |
+| `TEST Raw Materials - CSS` |  |  |  |  |  |
+| `TEST Work In Progress - CSS` |  |  |  |  |  |
+
+| Unit type (Group / Company / Factory / Department / Production Unit / Production Line) | Exact CSS name | Parent unit | Legal Company | Authoritative source / approving owner |
+|---|---|---|---|---|
+|  |  |  |  |  |
 
 ## Proposed organizational model
 
@@ -52,7 +70,7 @@ Do not create a placeholder such as “Main Factory” or infer factories from W
 - Treat central-store sharing as an explicit grant to named recipient units, not an implicit company-wide rule.
 - Do not map any `TEST ...` Warehouse into operational availability until its contents and physical ownership are verified. Preserve potentially valid balances; the `TEST` prefix is not authorization to delete or ignore stock.
 - Keep Transit, WIP and Finished Goods distinct in reporting. Before enabling their Spare Part Watch contribution, CSS should approve availability rules for each type; the current code only checks unit assignment/sharing and active status.
-- Reconcile the 100-unit test-Warehouse balance through an authorized ERPNext stock process if it is not valid test data. Never “clean up” stock by deleting records or submitting a zero-value movement.
+- Verify the 100-unit balance's physical quantity, source and ownership before operational use; preserve it unless an authorized ERPNext reconciliation establishes a correction. Never “clean up” stock by deleting records or submitting a zero-value movement.
 
 ## Proposed operating gates
 
@@ -82,4 +100,4 @@ CSS Operations should provide or validate:
 
 ## Current go-live position
 
-**Not ready for live stock operations.** The selected local site has no organizational-unit tree or warehouse mappings, its latest share-field migration is not verified, and operational policy/data has not been supplied or approved. The 100-unit balance is being preserved pending reconciliation. No mappings, stock movements, or costing transactions were created during this inventory.
+**Not ready for live stock operations.** The earlier site inventory found no organizational-unit tree or warehouse mappings. Current site records and the latest share-field migration could not be rechecked because Docker is unavailable. Operational policy/data has not been supplied or approved. The 100-unit balance is being preserved pending reconciliation. No mappings, stock movements, or costing transactions were created during this inventory.
