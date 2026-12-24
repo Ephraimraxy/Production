@@ -79,6 +79,7 @@ for doctype in ("Work Order", "Job Card", "Stock Entry"):
 	)
 
 doctype_js = {
+	"CSS Organizational Unit": "public/js/css_organizational_unit.js",
 	"CSS Production Plan": "public/js/css_production_plan.js",
 	"CSS Manufacturing Run": "public/js/css_manufacturing_run.js",
 	"Routing": "public/js/css_routing.js",

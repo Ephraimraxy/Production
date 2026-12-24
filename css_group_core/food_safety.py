@@ -6,6 +6,7 @@ from frappe.model.document import Document
 from frappe.utils import getdate, now_datetime
 
 from css_group_core.quality import get_all_permitted_rows
+from css_group_core.organizational_unit_types import is_root_unit_type
 
 
 def evaluate_food_safety_measurement(value, minimum, maximum):
@@ -73,7 +74,7 @@ class CSSFoodSafetyControlPoint(Document):
 			["company", "unit_type", "is_active"],
 			as_dict=True,
 		)
-		if not unit or unit.unit_type == "Group" or not unit.company or not unit.is_active:
+		if not unit or is_root_unit_type(unit.unit_type) or not unit.company or not unit.is_active:
 			frappe.throw(_("Select an active, company-linked production unit."))
 		if unit.company != self.company:
 			frappe.throw(_("The control point Company must match its organizational unit."))

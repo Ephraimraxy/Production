@@ -5,6 +5,8 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import getdate, now_datetime
 
+from css_group_core.organizational_unit_types import is_root_unit_type
+
 
 class CSSProductionRoutingApproval(Document):
 	def validate(self):
@@ -32,7 +34,7 @@ class CSSProductionRoutingApproval(Document):
 			["company", "unit_type", "is_active"],
 			as_dict=True,
 		)
-		if not unit or unit.unit_type == "Group" or not unit.company:
+		if not unit or is_root_unit_type(unit.unit_type) or not unit.company:
 			frappe.throw(_("Select an active, company-linked production unit."))
 		if unit.company != self.company:
 			frappe.throw(_("The approval Company must match the production unit."))

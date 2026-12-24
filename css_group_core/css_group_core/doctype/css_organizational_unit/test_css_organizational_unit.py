@@ -24,6 +24,7 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 	def setUp(self):
 		self.suffix = uuid.uuid4().hex[:8].upper()
 		self.created_unit_names = []
+		self.created_unit_type_names = []
 		self.created_user_names = []
 		self.created_permission_names = []
 		self.created_access_names = []
@@ -63,6 +64,14 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		for name in reversed(self.created_user_names):
 			if frappe.db.exists("User", name):
 				frappe.delete_doc("User", name, force=True, ignore_permissions=True)
+		for name in reversed(self.created_unit_type_names):
+			if frappe.db.exists("CSS Organizational Unit Type", name):
+				frappe.delete_doc(
+					"CSS Organizational Unit Type",
+					name,
+					force=True,
+					ignore_permissions=True,
+				)
 		super().tearDown()
 
 	def create_unit(self, unit_type, suffix, parent_unit=None, company=None):
@@ -78,6 +87,19 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		).insert(ignore_permissions=True)
 		self.created_unit_names.append(unit.name)
 		return unit
+
+	def create_unit_type(self, name, parent_types):
+		unit_type = frappe.get_doc(
+			{
+				"doctype": "CSS Organizational Unit Type",
+				"unit_type_name": name,
+				"allowed_parent_types": [
+					{"parent_unit_type": parent_type} for parent_type in parent_types
+				],
+			}
+		).insert(ignore_permissions=True)
+		self.created_unit_type_names.append(unit_type.name)
+		return unit_type
 
 	def create_company(self):
 		company_suffix = self.suffix[:4]
@@ -174,6 +196,159 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		self.assertEqual(line.parent_unit, unit.name)
 		self.assertEqual(line.company, self.company)
 
+	def test_custom_unit_type_can_add_an_administrable_hierarchy_level(self):
+		group = self.create_unit("Group", "DYNAMIC-GROUP")
+		company = self.create_unit("Company", "DYNAMIC-COMPANY", group.name, self.company)
+		factory = self.create_unit("Factory", "DYNAMIC-FACTORY", company.name, self.company)
+		custom_type = self.create_unit_type("Regional Office", ["Factory"])
+		region = self.create_unit(
+			custom_type.name,
+			"REGION",
+			factory.name,
+			self.company,
+		)
+
+		self.assertEqual(region.unit_type, custom_type.name)
+		self.assertEqual(region.parent_unit, factory.name)
+
+	def test_default_unit_types_are_admin_managed_records(self):
+		for unit_type in (
+			"Group",
+			"Company",
+			"Factory",
+			"Department",
+			"Production Unit",
+			"Production Line",
+		):
+			self.assertTrue(
+				frappe.db.exists("CSS Organizational Unit Type", unit_type),
+				unit_type,
+			)
+
+		department_parents = frappe.get_all(
+			"CSS Organizational Unit Allowed Parent",
+			filters={
+				"parent": "Department",
+				"parenttype": "CSS Organizational Unit Type",
+				"parentfield": "allowed_parent_types",
+			},
+			pluck="parent_unit_type",
+		)
+		self.assertIn("Department", department_parents)
+
+	def test_unit_type_label_change_requires_reason_and_keeps_stable_identifier(self):
+		unit_type = self.create_unit_type("Regional Office", ["Factory"])
+		stable_type_id = unit_type.name
+		unit_type.unit_type_name = "Regional Division"
+
+		with self.assertRaises(frappe.ValidationError):
+			unit_type.save(ignore_permissions=True)
+
+		unit_type.reload()
+		unit_type.unit_type_name = "Regional Division"
+		unit_type.change_reason = "Approved terminology update"
+		unit_type.save(ignore_permissions=True)
+		self.assertEqual(unit_type.name, stable_type_id)
+		unit_type.unit_type_name = "Regional Area"
+		with self.assertRaises(frappe.ValidationError):
+			unit_type.save(ignore_permissions=True)
+		unit_type.reload()
+		unit_type.unit_type_name = "Regional Area"
+		unit_type.change_reason = "Second approved terminology update"
+		unit_type.save(ignore_permissions=True)
+
+	def test_structural_edit_requires_reason_and_records_version(self):
+		group = self.create_unit("Group", "CHANGE-GROUP")
+		company = self.create_unit("Company", "CHANGE-COMPANY", group.name, self.company)
+		factory = self.create_unit("Factory", "CHANGE-FACTORY", company.name, self.company)
+		original_code = factory.unit_code
+		factory.unit_name = "Renamed Factory"
+
+		with self.assertRaises(frappe.ValidationError):
+			factory.save(ignore_permissions=True)
+
+		factory.reload()
+		factory.unit_name = "Renamed Factory"
+		factory.change_reason = "Approved name correction"
+		factory.save(ignore_permissions=True, ignore_version=False)
+		self.assertEqual(factory.unit_code, original_code)
+		self.assertTrue(
+			frappe.db.exists(
+				"Version",
+				{"ref_doctype": "CSS Organizational Unit", "docname": factory.name},
+			)
+		)
+		factory.unit_name = "Renamed Factory Again"
+		with self.assertRaises(frappe.ValidationError):
+			factory.save(ignore_permissions=True)
+		factory.reload()
+		factory.unit_name = "Renamed Factory Again"
+		factory.change_reason = "Second approved name correction"
+		factory.save(ignore_permissions=True, ignore_version=False)
+
+	def test_active_unit_cannot_be_deactivated_with_active_descendants(self):
+		group = self.create_unit("Group", "INACTIVE-GROUP")
+		company = self.create_unit("Company", "INACTIVE-COMPANY", group.name, self.company)
+		factory = self.create_unit("Factory", "INACTIVE-FACTORY", company.name, self.company)
+		self.create_unit("Department", "INACTIVE-DEPARTMENT", factory.name, self.company)
+		factory.is_active = 0
+		factory.change_reason = "Factory closure review"
+
+		with self.assertRaises(frappe.ValidationError):
+			factory.save(ignore_permissions=True)
+
+	def test_change_impact_preview_counts_scoped_descendant_records(self):
+		from css_group_core.organizational_unit_admin import get_change_impact
+
+		group = self.create_unit("Group", "IMPACT-GROUP")
+		company = self.create_unit("Company", "IMPACT-COMPANY", group.name, self.company)
+		factory = self.create_unit("Factory", "IMPACT-FACTORY", company.name, self.company)
+		department = self.create_unit("Department", "IMPACT-DEPARTMENT", factory.name, self.company)
+		self.create_energy_reading(self.company, department.name)
+
+		impact = get_change_impact(factory.name, proposed_parent=company.name)
+		self.assertEqual(impact["subtree_unit_count"], 2)
+		self.assertEqual(impact["scoped_record_counts"]["CSS Energy Reading"], 1)
+		self.assertTrue(impact["historical_records_unchanged"])
+
+	def test_change_impact_preview_requires_configuration_admin_role(self):
+		from css_group_core.organizational_unit_admin import get_change_impact
+
+		with (
+			patch("css_group_core.organizational_unit_admin.frappe.get_roles", return_value=[]),
+			self.assertRaises(frappe.PermissionError),
+		):
+			get_change_impact("UNIT-DOES-NOT-EXIST")
+
+	def test_admin_workspace_is_restricted_and_has_configuration_entry_points(self):
+		workspace = frappe.get_doc("Workspace", "CSS Administration")
+		roles = {row.role for row in workspace.roles}
+		link_targets = {row.link_to for row in workspace.links if row.link_type == "DocType"}
+
+		self.assertFalse(workspace.public)
+		self.assertEqual(roles, {"CSS Core Manager", "System Manager"})
+		self.assertIn("CSS Organizational Unit Type", link_targets)
+		self.assertIn("Workflow", link_targets)
+		self.assertIn("BOM", link_targets)
+
+	def test_configuration_manager_can_bootstrap_org_tree_without_unit_grant(self):
+		user = self.create_user("CSS Core Manager")
+		frappe.set_user(user)
+		self.assertFalse(get_accessible_unit_names(user))
+		self.assertTrue(frappe.has_permission("CSS Organizational Unit", ptype="create"))
+
+		group = frappe.get_doc(
+			{
+				"doctype": "CSS Organizational Unit",
+				"unit_code": f"CSSCORE-TEST-{self.suffix}-ADMIN-GROUP",
+				"unit_name": "Administrator-created Group",
+				"unit_type": "Group",
+			}
+		).insert()
+		self.created_unit_names.append(group.name)
+		self.assertEqual(group.unit_type, "Group")
+		frappe.set_user("Administrator")
+
 	def test_group_cannot_be_linked_to_a_legal_company(self):
 		with self.assertRaises(frappe.ValidationError):
 			self.create_unit("Group", "BAD-GROUP", company="OTHER-COMPANY")
@@ -255,6 +430,9 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 			self.assertTrue(field, doctype)
 			self.assertEqual(field.options, "CSS Organizational Unit", doctype)
 			self.assertFalse(field.ignore_user_permissions, f"{doctype}.{field.fieldname}")
+		unit_type_field = frappe.get_meta("CSS Organizational Unit").get_field("unit_type")
+		self.assertEqual(unit_type_field.fieldtype, "Link")
+		self.assertEqual(unit_type_field.options, "CSS Organizational Unit Type")
 		shared_warehouses = frappe.get_meta("Warehouse").get_field("css_shared_with_units")
 		self.assertTrue(shared_warehouses)
 		self.assertEqual(shared_warehouses.fieldtype, "Table")

@@ -1,6 +1,8 @@
 import frappe
 from frappe import _
 
+from css_group_core.organizational_unit_types import is_root_unit_type
+
 ORGANIZATION_DOCTYPE = "CSS Organizational Unit"
 SCOPE_FIELD = "css_organizational_unit"
 APP_ACCESS_ROLES = frozenset(
@@ -351,7 +353,7 @@ def workstation_query(user=None):
 
 def organization_unit_query(user=None):
 	user = user or frappe.session.user
-	if is_system_manager(user):
+	if is_system_manager(user) or "CSS Core Manager" in frappe.get_roles(user):
 		return None
 
 	names = get_accessible_unit_names(user)
@@ -364,7 +366,7 @@ def organization_unit_query(user=None):
 
 def organization_unit_has_permission(doc, user=None, ptype=None):
 	user = user or frappe.session.user
-	if is_system_manager(user):
+	if is_system_manager(user) or "CSS Core Manager" in frappe.get_roles(user):
 		return True
 
 	allowed_names = get_accessible_unit_names(user)
@@ -450,7 +452,7 @@ def validate_operational_document(doc, method=None):
 		["company", "unit_type", "is_active"],
 		as_dict=True,
 	)
-	if not unit or unit.unit_type == "Group" or not unit.company:
+	if not unit or is_root_unit_type(unit.unit_type) or not unit.company:
 		frappe.throw(_("Select a valid non-Group CSS Organizational Unit."))
 
 	company = doc.get("company")

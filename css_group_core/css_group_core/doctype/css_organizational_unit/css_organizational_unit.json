@@ -34,28 +34,24 @@
   },
   {
    "fieldname": "unit_type",
-   "fieldtype": "Select",
+   "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Unit Type",
-   "options": "Group\nCompany\nFactory\nDepartment\nProduction Unit\nProduction Line",
+   "options": "CSS Organizational Unit Type",
    "reqd": 1
   },
   {
-   "depends_on": "eval:doc.unit_type != 'Group'",
    "fieldname": "parent_unit",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Parent Organizational Unit",
-   "mandatory_depends_on": "eval:doc.unit_type != 'Group'",
    "options": "CSS Organizational Unit"
   },
   {
-   "depends_on": "eval:doc.unit_type != 'Group'",
    "fieldname": "company",
    "fieldtype": "Link",
    "in_list_view": 1,
    "label": "Legal Company",
-   "mandatory_depends_on": "eval:doc.unit_type != 'Group'",
    "options": "Company"
   },
   {
@@ -69,6 +65,13 @@
    "fieldname": "description",
    "fieldtype": "Small Text",
    "label": "Description"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "description": "Required when changing the name, type, parent, legal Company or active status. The change is recorded in Version history.",
+   "fieldname": "change_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason for Change"
   }
  ],
  "icon": "organization",
