@@ -208,7 +208,7 @@ Use Frappe's request, session, and permission handling for errors. Server valida
 - **Attendance**: CSS Attendance Settings switch (CSS-RMS fingerprint / Production app / Both). RMS pushes rows to `css_group_core.attendance_store.import_rms_attendance`; the app never writes to RMS.
 - **Offline entry**: phone page at `/css-entry` (works after first online open), inbox doctype, supervisor review. Device time is sent in UTC.
 - **Overview report**: average OEE, downtime hours, flagged runs, downtime by category.
-- `.github/workflows/tests.yml` runs the suite on push and pull request. It has not yet been run on GitHub.
+- `.github/workflows/tests.yml` runs on push and pull request. GitHub CI has passed the asset build, baseline upgrade migration, clean-site installation and app test suite (runs `51376248952` and `51378580769`).
 
 - **Offline entries apply themselves**: a supervisor's "Applied" writes downtime onto a draft run (reason, minutes, run code) or attendance onto the attendance records. Incomplete entries stay pending with a plain reason. Output and notes are reviewed by hand.
 - **Unapproved substitutes are blocked** on Stock Entries issued to a Work Order; approved ones are listed on the run (Substitute Materials Used).
