@@ -244,12 +244,16 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			unit_type.save(ignore_permissions=True)
 
+		unit_type.reload()
+		unit_type.unit_type_name = "Regional Division"
 		unit_type.change_reason = "Approved terminology update"
 		unit_type.save(ignore_permissions=True)
 		self.assertEqual(unit_type.name, stable_type_id)
 		unit_type.unit_type_name = "Regional Area"
 		with self.assertRaises(frappe.ValidationError):
 			unit_type.save(ignore_permissions=True)
+		unit_type.reload()
+		unit_type.unit_type_name = "Regional Area"
 		unit_type.change_reason = "Second approved terminology update"
 		unit_type.save(ignore_permissions=True)
 
@@ -263,6 +267,8 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			factory.save(ignore_permissions=True)
 
+		factory.reload()
+		factory.unit_name = "Renamed Factory"
 		factory.change_reason = "Approved name correction"
 		factory.save(ignore_permissions=True)
 		self.assertEqual(factory.unit_code, original_code)
@@ -275,6 +281,8 @@ class TestCSSOrganizationalUnit(FrappeTestCase):
 		factory.unit_name = "Renamed Factory Again"
 		with self.assertRaises(frappe.ValidationError):
 			factory.save(ignore_permissions=True)
+		factory.reload()
+		factory.unit_name = "Renamed Factory Again"
 		factory.change_reason = "Second approved name correction"
 		factory.save(ignore_permissions=True)
 
