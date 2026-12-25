@@ -11,6 +11,10 @@
 	--bg-color: var(--css-brand-background);
 	--heading-color: var(--css-brand-foreground);
 	--text-color: #20232a;
+	--css-brand-radius: 0.75rem;
+	--css-brand-on-primary: #ffffff;
+	--css-brand-on-accent: #1a1d23;
+	--css-brand-border: #dde0e6;
 }
 
 [data-theme="dark"] {
@@ -19,6 +23,12 @@
 	--primary-color: var(--css-brand-primary);
 	--brand-color: var(--css-brand-primary);
 	--primary-light: #203b28;
+	--css-brand-accent: #f97316;
+	--css-brand-background: #14171c;
+	--css-brand-foreground: #f1f3f5;
+	--css-brand-on-primary: #0f1f14;
+	--css-brand-on-accent: #1a1d23;
+	--css-brand-border: #333943;
 }
 
 body {
@@ -32,9 +42,9 @@ body {
 }
 
 .btn-primary {
-	background-color: #206e33;
-	border-color: #206e33;
-	color: #fff;
+	background-color: var(--css-brand-primary);
+	border-color: var(--css-brand-primary);
+	color: var(--css-brand-on-primary);
 }
 
 .btn-primary:hover,
@@ -52,4 +62,127 @@ select:focus-visible,
 textarea:focus-visible {
 	outline: 2px solid var(--css-brand-primary);
 	outline-offset: 2px;
+}
+
+/* ---- Login page (Frappe /login) ---- */
+body[data-path="login"] {
+	background: var(--css-brand-background);
+}
+
+.for-login .page-card,
+.for-forgot .page-card,
+.for-signup .page-card,
+.for-email-login .page-card,
+.for-login-with-email-link .page-card {
+	background: var(--css-brand-background);
+	border: 1px solid var(--css-brand-border);
+	border-radius: var(--css-brand-radius);
+	box-shadow: 0 8px 24px rgba(26, 29, 35, 0.08);
+	padding: 28px 24px;
+	max-width: 420px;
+}
+
+.page-card-head {
+	text-align: center;
+	padding-bottom: 8px;
+}
+
+/* Badge logo above the form; the white badge sits on a green rounded square. */
+.page-card-head .app-logo {
+	display: none;
+}
+
+.page-card-head::before {
+	content: "";
+	display: block;
+	width: 64px;
+	height: 64px;
+	margin: 0 auto 12px;
+	border-radius: var(--css-brand-radius);
+	background: var(--css-brand-primary) url("/assets/css_group_core/images/css-group-badge.svg") center / 44px 44px no-repeat;
+	border-bottom: 4px solid var(--css-brand-accent);
+	box-sizing: border-box;
+}
+
+.page-card-head h4,
+.page-card-head .login-title {
+	font-weight: 600;
+	color: var(--css-brand-foreground);
+}
+
+.for-login .form-control,
+.for-forgot .form-control,
+.for-signup .form-control {
+	min-height: 44px;
+	border-radius: 0.5rem;
+}
+
+.for-login .btn-primary,
+.for-forgot .btn-primary,
+.for-signup .btn-primary,
+.page-card .btn-primary {
+	min-height: 44px;
+	border-radius: 0.5rem;
+	font-weight: 600;
+}
+
+/* ---- Desk polish ---- */
+.navbar {
+	border-bottom: 1px solid var(--css-brand-border);
+}
+
+.btn,
+.form-control,
+.frappe-card,
+.widget,
+.form-section.card-section,
+.modal-content,
+.dropdown-menu {
+	border-radius: var(--css-brand-radius);
+}
+
+.btn-default,
+.btn-secondary {
+	border-radius: var(--css-brand-radius);
+}
+
+.frappe-card,
+.widget,
+.layout-main-section .form-layout .form-page,
+.form-dashboard-section {
+	border-radius: var(--css-brand-radius);
+}
+
+.form-section .section-head,
+.form-section .section-head.collapsible {
+	font-weight: 600;
+	color: var(--css-brand-foreground);
+}
+
+.indicator-pill.green,
+.indicator-pill.blue,
+.list-row-col .indicator-pill {
+	border-radius: 999px;
+}
+
+.indicator-pill.orange,
+.indicator-pill.yellow {
+	color: var(--css-brand-on-accent);
+}
+
+.layout-side-section .sidebar-item-label,
+.standard-sidebar-item {
+	border-radius: 0.5rem;
+}
+
+@media (max-width: 767px) {
+	:root,
+	[data-theme="light"],
+	[data-theme="dark"] {
+		--css-brand-radius: 0.5rem;
+	}
+
+	.btn {
+		min-height: 40px;
+	}
 }
