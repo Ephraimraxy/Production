@@ -410,6 +410,8 @@ def validate_independent_approval(doc, method=None):
 		frappe.throw(_("Name the person who approved this before submitting."))
 	if doc.approved_by == doc.owner or user == doc.owner:
 		frappe.throw(_("The approver must be a different person from the one who prepared it."))
+	if user != doc.approved_by:
+		frappe.throw(_("Only the named approver can submit this record."))
 
 
 def scoped_document_has_permission(doc, user=None, ptype=None):

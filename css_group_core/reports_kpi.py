@@ -224,9 +224,19 @@ def maintenance_due_rows(due_events, history_events, today, within_days):
 	return sorted(rows, key=urgency)
 
 
-def count_overdue_events(events):
-	"""Open events whose hours status is Overdue (used by the dashboard number)."""
-	return sum(1 for e in events or [] if is_open_event(e) and e.get("hours_status") == "Overdue")
+def count_overdue_events(events, today=None):
+	"""Open events overdue by running hours or, when ``today`` is given, by service date (dashboard number).
+	This matches the 'Overdue' reasons shown in the Maintenance Due report."""
+	total = 0
+	for e in events or []:
+		if not is_open_event(e):
+			continue
+		by_hours = e.get("hours_status") == "Overdue"
+		next_date = _to_date(e.get("next_service_date")) if today is not None else None
+		by_date = next_date is not None and next_date < _to_date(today)
+		if by_hours or by_date:
+			total += 1
+	return total
 
 
 # --- Run performance -------------------------------------------------------------------------

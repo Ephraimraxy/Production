@@ -44,15 +44,22 @@
     if (!navigator.onLine) return;
     call("css_group_core.offline_entry.get_entry_choices", {}).then(function (j) { localStorage.setItem(CH, JSON.stringify(j.message)); fillChoices(j.message); }).catch(function () {});
   }
+  var syncing = false;
   function sync() {
     var q = queue(); if (!q.length) return say("Nothing waiting.", "ok");
     if (!navigator.onLine) return say("No connection. Entries are kept on this phone.", "bad");
+    if (syncing) return;
+    syncing = true;
     call("css_group_core.offline_entry.submit_offline_entries", { entries: q }).then(function (j) {
       var by = {}; j.message.forEach(function (r) { by[r.client_id] = r; });
-      var keep = q.filter(function (e) { var r = by[e.client_id]; if (!r) return true;
+      // Re-read the queue now: entries saved or removed while we waited must not be lost or resurrected.
+      var keep = queue().filter(function (e) { var r = by[e.client_id]; if (!r) return true;
         if (r.status === "error") { e.error = r.message; return true; } return false; });
       setQueue(keep); say(keep.length ? "Sent, but " + keep.length + " entry(ies) need fixing. See the list below." : "Sent. All entries were received.", keep.length ? "bad" : "ok");
-    }).catch(function () { say("Could not reach the server. Entries are kept on this phone and will be sent again.", "bad"); });
+      syncing = false;
+      // Something was saved while this request was in flight: send it now (once; no loop on failure).
+      if (keep.some(function (e) { return !e.error && !by[e.client_id]; })) sync();
+    }).catch(function () { syncing = false; say("Could not reach the server. Entries are kept on this phone and will be sent again.", "bad"); });
   }
   $("type").addEventListener("change", toggle);
   $("save").addEventListener("click", function () {

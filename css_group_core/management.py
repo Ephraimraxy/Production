@@ -474,10 +474,10 @@ def _card_runs(fields):
 def get_overdue_maintenance_count(filters=None):
 	events = get_all_permitted_rows(
 		"CSS Maintenance Event",
-		{"docstatus": ["<", 2], "hours_status": "Overdue"},
-		["name", "lifecycle_status", "status", "hours_status"],
+		{"docstatus": ["<", 2]},
+		["name", "lifecycle_status", "status", "hours_status", "next_service_date"],
 	)
-	return {"value": reports_kpi.count_overdue_events(events), "fieldtype": "Int"}
+	return {"value": reports_kpi.count_overdue_events(events, today=getdate()), "fieldtype": "Int"}
 
 
 @frappe.whitelist()

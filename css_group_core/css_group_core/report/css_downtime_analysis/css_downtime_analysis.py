@@ -18,6 +18,7 @@ def execute(filters=None):
 	runs = get_permitted_runs(filters.company, unit_names, filters.from_date, filters.to_date, ["name"])
 	events = get_downtime_events([run.name for run in runs])
 	rows = reports_kpi.downtime_analysis_rows(events, get_reason_categories())
+	chart = reports_kpi.downtime_chart(rows)  # built before the Total row so Total is not charted as a category
 	if rows:
 		rows.append(
 			{
@@ -29,7 +30,7 @@ def execute(filters=None):
 				"indent": 0,
 			}
 		)
-	return get_columns(), rows, None, reports_kpi.downtime_chart(rows)
+	return get_columns(), rows, None, chart
 
 
 def get_columns():
