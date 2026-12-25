@@ -1,0 +1,15 @@
+{
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "CSS Maintenance Event",
+ "filters_json": "[]",
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Open Maintenance Overdue",
+ "method": "css_group_core.management.get_overdue_maintenance_count",
+ "module": "CSS Group Core",
+ "name": "Open Maintenance Overdue",
+ "show_percentage_stats": 0,
+ "type": "Custom",
+ "color": "Red"
+}

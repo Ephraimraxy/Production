@@ -1,0 +1,15 @@
+{
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "CSS Manufacturing Run",
+ "filters_json": "[]",
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Flagged Runs Last 30 Days",
+ "method": "css_group_core.management.get_flagged_runs_count",
+ "module": "CSS Group Core",
+ "name": "Flagged Runs Last 30 Days",
+ "show_percentage_stats": 0,
+ "type": "Custom",
+ "color": "Orange"
+}

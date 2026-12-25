@@ -2,6 +2,7 @@ import frappe
 from frappe import _
 from frappe.utils import getdate
 
+from css_group_core import reports_kpi
 from css_group_core.quality import get_all_permitted_rows
 
 
@@ -367,3 +368,119 @@ def get_columns():
 		{"label": _("Safety Incident"), "fieldname": "safety_incident", "fieldtype": "Link", "options": "CSS Safety Incident", "width": 170},
 		{"label": _("Severity"), "fieldname": "severity", "fieldtype": "Data", "width": 100},
 	]
+
+
+# --- Reports and dashboard numbers built on reports_kpi (calculations live there) -------------
+
+
+def get_permitted_unit_names(company, unit=None):
+	"""Organizational units of a company that the current user may read (optionally just one)."""
+	unit_filter = {"company": company}
+	if unit:
+		unit_filter["name"] = unit
+	return [row.name for row in get_all_permitted_rows("CSS Organizational Unit", unit_filter, ["name"])]
+
+
+def validate_report_dates(filters):
+	if not filters.get("company") or not filters.get("from_date") or not filters.get("to_date"):
+		frappe.throw(_("Company, From Date, and To Date are required."))
+	if getdate(filters.from_date) > getdate(filters.to_date):
+		frappe.throw(_("From Date cannot be after To Date."))
+
+
+def get_permitted_runs(company, unit_names, from_date, to_date, fields):
+	"""Submitted manufacturing runs in the date range, read through the permission rules."""
+	if not unit_names:
+		return []
+	return get_all_permitted_rows(
+		"CSS Manufacturing Run",
+		{
+			"company": company,
+			"css_organizational_unit": ["in", unit_names],
+			"docstatus": 1,
+			"shift_date": ["between", [from_date, to_date]],
+		},
+		fields,
+	)
+
+
+def get_downtime_events(run_names):
+	"""Downtime rows of runs that were already permission-checked by the caller."""
+	if not run_names:
+		return []
+	return frappe.get_all(
+		"CSS Manufacturing Run Downtime",
+		filters={"parent": ["in", run_names], "parenttype": "CSS Manufacturing Run"},
+		fields=["cause", "duration_minutes"],
+		ignore_permissions=True,
+	)
+
+
+def get_reason_categories():
+	return {
+		row.name: row.category
+		for row in frappe.get_all("CSS Downtime Reason", fields=["name", "category"], ignore_permissions=True)
+	}
+
+
+MAINTENANCE_FIELDS = [
+	"name",
+	"asset",
+	"css_organizational_unit",
+	"event_type",
+	"lifecycle_status",
+	"status",
+	"hours_status",
+	"hours_remaining",
+	"next_service_date",
+	"minutes_to_start",
+	"total_repair_minutes",
+]
+
+
+def get_permitted_maintenance_events(company, unit_names):
+	"""Maintenance events that are not cancelled, read through the permission rules."""
+	if not unit_names:
+		return []
+	return get_all_permitted_rows(
+		"CSS Maintenance Event",
+		{
+			"company": company,
+			"css_organizational_unit": ["in", unit_names],
+			"docstatus": ["<", 2],
+		},
+		MAINTENANCE_FIELDS,
+	)
+
+
+def _card_runs(fields):
+	"""Runs of the last 30 days for the dashboard numbers, limited to what the user may read."""
+	today = getdate()
+	rows = get_all_permitted_rows(
+		"CSS Manufacturing Run",
+		{"docstatus": 1, "shift_date": ["between", [reports_kpi.window_start(today, 30), today]]},
+		fields,
+	)
+	return rows
+
+
+@frappe.whitelist()
+def get_overdue_maintenance_count(filters=None):
+	events = get_all_permitted_rows(
+		"CSS Maintenance Event",
+		{"docstatus": ["<", 2], "hours_status": "Overdue"},
+		["name", "lifecycle_status", "status", "hours_status"],
+	)
+	return {"value": reports_kpi.count_overdue_events(events), "fieldtype": "Int"}
+
+
+@frappe.whitelist()
+def get_flagged_runs_count(filters=None):
+	runs = _card_runs(["name", "integrity_flag_count"])
+	return {"value": reports_kpi.count_flagged_runs(runs), "fieldtype": "Int"}
+
+
+@frappe.whitelist()
+def get_downtime_hours_last_30_days(filters=None):
+	runs = _card_runs(["name", "total_downtime_minutes"])
+	return {"value": reports_kpi.total_downtime_hours(runs), "fieldtype": "Float"}
