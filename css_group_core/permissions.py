@@ -378,6 +378,40 @@ def organization_unit_has_permission(doc, user=None, ptype=None):
 	return False
 
 
+def _reviews_offline_entries(user):
+	return is_system_manager(user) or "CSS Core Manager" in frappe.get_roles(user)
+
+
+def offline_entry_query(user=None):
+	"""A phone user sees only the entries they sent; managers see the whole inbox."""
+	user = user or frappe.session.user
+	if _reviews_offline_entries(user):
+		return None
+	return f"`tabCSS Offline Entry`.`owner` = {frappe.db.escape(user)}"
+
+
+def offline_entry_has_permission(doc, user=None, ptype=None):
+	"""Entries arrive only through submit_offline_entries (which checks and cleans them), never by creating
+	the record directly, and a phone user can read only their own."""
+	user = user or frappe.session.user
+	if _reviews_offline_entries(user):
+		return True
+	if ptype == "create":
+		return False
+	return doc.get("owner") == user
+
+
+def validate_independent_approval(doc, method=None):
+	"""The person who prepared a record cannot also approve it. Administrator is the break-glass account."""
+	user = frappe.session.user
+	if user == "Administrator":
+		return
+	if not doc.get("approved_by"):
+		frappe.throw(_("Name the person who approved this before submitting."))
+	if doc.approved_by == doc.owner or user == doc.owner:
+		frappe.throw(_("The approver must be a different person from the one who prepared it."))
+
+
 def scoped_document_has_permission(doc, user=None, ptype=None):
 	if doc is None:
 		return None
