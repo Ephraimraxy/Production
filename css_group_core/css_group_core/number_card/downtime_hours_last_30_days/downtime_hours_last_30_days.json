@@ -1,0 +1,15 @@
+{
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "CSS Manufacturing Run",
+ "filters_json": "[]",
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Downtime Hours Last 30 Days",
+ "method": "css_group_core.management.get_downtime_hours_last_30_days",
+ "module": "CSS Group Core",
+ "name": "Downtime Hours Last 30 Days",
+ "show_percentage_stats": 0,
+ "type": "Custom",
+ "color": "Blue"
+}
