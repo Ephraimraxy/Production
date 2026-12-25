@@ -1,3 +1,5 @@
+import math
+
 import frappe
 from frappe import _
 from frappe.model.document import Document
@@ -12,6 +14,8 @@ class CSSEnergyReading(Document):
 			("Diesel litres", self.generator_litres), ("Operating hours", self.operating_hours),
 			("Good output", self.good_output_qty),
 		):
+			if value is not None and not math.isfinite(float(value)):
+				frappe.throw(_("{0} must be a normal number.").format(label))
 			if value is not None and float(value) < 0:
 				frappe.throw(_("{0} cannot be negative.").format(label))
 		total_kwh = float(self.grid_kwh or 0) + float(self.generator_kwh or 0)

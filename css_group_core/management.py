@@ -41,6 +41,7 @@ def execute(filters=None):
 			"good_output_qty",
 			"damaged_output_qty",
 			"oee_percent",
+			"ideal_rate_per_hour",
 			"total_downtime_minutes",
 			"integrity_flag_count",
 			"css_organizational_unit",
@@ -202,7 +203,12 @@ def build_rows(
 			"attainment_percent": round(good * 100 / planned, 2) if planned else 0,
 		}
 	)
-	oee_values = [float(r.oee_percent) for r in runs if getattr(r, "oee_percent", None)]
+	# A stored 0 means "never calculated" unless a machine rate was known; a real 0% still counts.
+	oee_values = [
+		float(r.oee_percent)
+		for r in runs
+		if getattr(r, "oee_percent", None) or getattr(r, "ideal_rate_per_hour", None)
+	]
 	flagged = [r for r in runs if int(getattr(r, "integrity_flag_count", 0) or 0) > 0]
 	downtime_minutes = sum(float(getattr(r, "total_downtime_minutes", 0) or 0) for r in runs)
 	rows.append(

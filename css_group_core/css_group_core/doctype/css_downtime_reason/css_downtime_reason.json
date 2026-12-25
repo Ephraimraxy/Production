@@ -41,7 +41,7 @@
       "in_list_view": 1,
       "in_standard_filter": 1,
       "label": "Category",
-      "options": "Power\nMachine\nRaw Material\nWorkforce\nSafety\nQuality\nOperations\nExternal",
+      "options": "\nPower\nMachine\nRaw Material\nWorkforce\nSafety\nQuality\nOperations\nExternal",
       "reqd": 1
     },
     {

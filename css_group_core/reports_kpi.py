@@ -232,6 +232,12 @@ def count_overdue_events(events):
 # --- Run performance -------------------------------------------------------------------------
 
 
+def _kpis_known(run):
+	"""The database stores 0 for a figure that was never calculated, so a run without a validated
+	machine rate (ideal_rate_per_hour is 0) has no real OEE. Rows that do not carry the rate are trusted."""
+	return "ideal_rate_per_hour" not in run or bool(run.get("ideal_rate_per_hour"))
+
+
 def run_performance_rows(runs, flagged_only=False):
 	"""One row per run, worst OEE first. A run with no OEE is listed last, not as zero."""
 	rows = []
@@ -239,16 +245,17 @@ def run_performance_rows(runs, flagged_only=False):
 		flag_count = int(_number(run.get("integrity_flag_count")))
 		if flagged_only and flag_count <= 0:
 			continue
+		known = _kpis_known(run)
 		rows.append(
 			{
 				"manufacturing_run": run.get("name"),
 				"shift_date": run.get("shift_date"),
 				"css_organizational_unit": run.get("css_organizational_unit"),
 				"workstation": run.get("workstation"),
-				"availability_percent": _optional_number(run.get("availability_percent")),
-				"performance_percent": _optional_number(run.get("performance_percent")),
-				"quality_percent": _optional_number(run.get("quality_percent")),
-				"oee_percent": _optional_number(run.get("oee_percent")),
+				"availability_percent": _optional_number(run.get("availability_percent")) if known else None,
+				"performance_percent": _optional_number(run.get("performance_percent")) if known else None,
+				"quality_percent": _optional_number(run.get("quality_percent")) if known else None,
+				"oee_percent": _optional_number(run.get("oee_percent")) if known else None,
 				"units_per_operator": _optional_number(run.get("units_per_operator")),
 				"downtime_hours": minutes_to_hours(run.get("total_downtime_minutes")),
 				"integrity_flag_count": flag_count,

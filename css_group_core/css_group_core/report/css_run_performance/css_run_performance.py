@@ -13,6 +13,7 @@ RUN_FIELDS = [
 	"performance_percent",
 	"quality_percent",
 	"oee_percent",
+	"ideal_rate_per_hour",
 	"units_per_operator",
 	"total_downtime_minutes",
 	"integrity_flag_count",

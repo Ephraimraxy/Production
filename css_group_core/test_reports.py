@@ -487,8 +487,8 @@ class TestReportsWithData(FrappeTestCase):
 			css_downtime_analysis.execute({"company": self.company})
 
 	def test_downtime_reason_without_a_category_is_uncategorised(self):
-		reason = frappe.get_doc({"doctype": "CSS Downtime Reason", "reason_name": f"RPT TEST NOCAT {self.suffix}", "is_enabled": 1}).insert(ignore_permissions=True)
-		# the form defaults the category; an older or imported record can still have none
+		reason = frappe.get_doc({"doctype": "CSS Downtime Reason", "reason_name": f"RPT TEST NOCAT {self.suffix}", "category": "Power", "is_enabled": 1}).insert(ignore_permissions=True)
+		# new records must choose a category; an older or imported record can still have none
 		frappe.db.set_value("CSS Downtime Reason", reason.name, "category", None)
 		self.make_run("D5", self.factory_a, downtime=[(reason.name, "09:00:00", "10:00:00", 60)])
 		_c, rows, *_ = css_downtime_analysis.execute(self.filters(css_organizational_unit=self.factory_a))
@@ -609,3 +609,30 @@ class TestReportsWithData(FrappeTestCase):
 			self.assertIn(report, linked)
 			self.assertTrue(frappe.db.exists("Report", report))
 		self.assertEqual(len(frappe.parse_json(workspace.content)), len(set(b["id"] for b in frappe.parse_json(workspace.content))))
+
+
+class TestOeeNeverCalculated(TestCase):
+	"""The database stores 0 for a figure never calculated; only a known machine rate makes 0% real."""
+
+	def test_run_without_rate_has_no_oee_and_sorts_last(self):
+		from css_group_core.reports_kpi import run_performance_rows
+		rows = run_performance_rows([
+			{"name": "NOCALC", "oee_percent": 0, "ideal_rate_per_hour": 0},
+			{"name": "REAL0", "oee_percent": 0, "ideal_rate_per_hour": 60},
+			{"name": "GOOD", "oee_percent": 80, "ideal_rate_per_hour": 60},
+		])
+		self.assertEqual([r["manufacturing_run"] for r in rows], ["REAL0", "GOOD", "NOCALC"])
+		self.assertIsNone(rows[2]["oee_percent"])
+		self.assertEqual(rows[0]["oee_percent"], 0)
+
+	def test_overview_average_counts_real_zero_but_not_uncalculated(self):
+		import frappe
+
+		from css_group_core.management import build_rows
+		runs = [
+			frappe._dict(name="A", planned_qty=1, actual_completed_qty=1, good_output_qty=1, damaged_output_qty=0, oee_percent=0, ideal_rate_per_hour=60),
+			frappe._dict(name="B", planned_qty=1, actual_completed_qty=1, good_output_qty=1, damaged_output_qty=0, oee_percent=80, ideal_rate_per_hour=60),
+			frappe._dict(name="C", planned_qty=1, actual_completed_qty=1, good_output_qty=1, damaged_output_qty=0, oee_percent=0, ideal_rate_per_hour=0),
+		]
+		perf = next(r for r in build_rows(runs, [], [], [], [], []) if r["metric"] == "Performance Summary")
+		self.assertEqual((perf["total"], perf["average_oee_percent"]), (2, 40))
