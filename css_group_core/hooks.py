@@ -360,3 +360,10 @@ add_to_apps_screen = [
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
+
+
+# Security review additions (appended; see permissions.py)
+permission_query_conditions["CSS Offline Entry"] = "css_group_core.permissions.offline_entry_query"
+has_permission["CSS Offline Entry"] = "css_group_core.permissions.offline_entry_has_permission"
+doc_events["CSS Substitution Approval"] = {"before_submit": "css_group_core.permissions.validate_independent_approval"}
+doc_events["CSS Loss Tolerance"] = {"before_submit": "css_group_core.permissions.validate_independent_approval"}

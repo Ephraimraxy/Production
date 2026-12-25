@@ -5,20 +5,46 @@ production run directly: a supervisor checks and applies them. The device
 time is kept next to the receipt time so late entries are visible.
 """
 import json
+import re
 
 import frappe
 from frappe.utils import get_datetime, now_datetime
 
 ENTRY_TYPES = ("Downtime", "Output", "Attendance", "Note")
 MAX_BATCH = 200
+MAX_PAYLOAD_CHARS = 20000
+MAX_PAYLOAD_DEPTH = 5
+# What the phone page makes (a UUID, or a timestamp-and-random fallback). Nothing that could carry markup.
+CLIENT_ID_PATTERN = re.compile(r"^[A-Za-z0-9._:-]{1,100}$")
+
+
+def payload_depth(value, limit=MAX_PAYLOAD_DEPTH + 2):
+	"""How deeply lists and objects are nested, counted without recursion and stopping past ``limit``."""
+	deepest = 0
+	stack = [(value, 0)]
+	while stack:
+		item, depth = stack.pop()
+		if isinstance(item, dict):
+			children = item.values()
+		elif isinstance(item, list):
+			children = item
+		else:
+			continue
+		depth += 1
+		deepest = max(deepest, depth)
+		if deepest > limit:
+			return deepest
+		stack.extend((child, depth) for child in children)
+	return deepest
 
 
 def validate_entry(entry):
 	"""Return a cleaned dict or raise ValueError with a plain message."""
 	if not isinstance(entry, dict):
 		raise ValueError("Entry must be an object.")
-	client_id = str(entry.get("client_id") or "").strip()
-	if not client_id or len(client_id) > 100:
+	raw_id = entry.get("client_id")
+	client_id = raw_id.strip() if isinstance(raw_id, str) else ""
+	if not CLIENT_ID_PATTERN.match(client_id):
 		raise ValueError("Entry has no valid device ID.")
 	if entry.get("entry_type") not in ENTRY_TYPES:
 		raise ValueError("Entry type must be one of: " + ", ".join(ENTRY_TYPES) + ".")
@@ -38,6 +64,14 @@ def validate_entry(entry):
 	payload = entry.get("payload")
 	if not isinstance(payload, dict) or not payload:
 		raise ValueError("Entry details are empty.")
+	if payload_depth(payload) > MAX_PAYLOAD_DEPTH:
+		raise ValueError("Entry details are too deeply nested.")
+	try:
+		size = len(json.dumps(payload))
+	except (TypeError, ValueError, RecursionError):
+		raise ValueError("Entry details could not be read.") from None
+	if size > MAX_PAYLOAD_CHARS:
+		raise ValueError("Entry details are too long.")
 	return {"client_id": client_id, "entry_type": entry["entry_type"],
 		"entered_at": entered_at, "payload": payload}
 
@@ -52,7 +86,10 @@ def submit_offline_entries(entries):
 	as 'duplicate' and not stored twice. One bad entry does not stop others."""
 	frappe.only_for(("CSS Core User", "CSS Core Manager", "System Manager"))
 	if isinstance(entries, str):
-		entries = json.loads(entries)
+		try:
+			entries = json.loads(entries)
+		except (ValueError, RecursionError):
+			frappe.throw("The entries could not be read. Send a list of entries.")
 	if not isinstance(entries, list) or len(entries) > MAX_BATCH:
 		frappe.throw(f"Send a list of at most {MAX_BATCH} entries.")
 	results = []
@@ -67,12 +104,19 @@ def submit_offline_entries(entries):
 			results.append({"client_id": cid, "status": "duplicate"})
 			continue
 		received = now_datetime()
-		frappe.get_doc({
+		doc = frappe.get_doc({
 			"doctype": "CSS Offline Entry", "client_id": clean["client_id"],
 			"entry_type": clean["entry_type"], "entered_at": clean["entered_at"],
 			"received_at": received, "late_minutes": minutes_late(clean["entered_at"], received),
 			"payload": json.dumps(clean["payload"]),
-		}).insert()
+		})
+		try:
+			# Created here only (see has_offline_entry_permission): a phone user cannot create entries directly.
+			doc.insert(ignore_permissions=True)
+		except (frappe.UniqueValidationError, frappe.DuplicateEntryError):
+			# The same entry arrived on another request between our check and our insert.
+			results.append({"client_id": cid, "status": "duplicate"})
+			continue
 		results.append({"client_id": cid, "status": "saved"})
 	return results
 
