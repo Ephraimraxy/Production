@@ -7,11 +7,18 @@
   function uid() { return (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2)); }
   function stamp(d) { var p = function (n) { return String(n).padStart(2, "0"); };
     return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds()); }
-  function say(t) { $("msg").textContent = t; }
+  function say(t, kind) { $("msg").textContent = t; $("msg").className = kind || ""; }
+  function removeEntry(id) { setQueue(queue().filter(function (e) { return e.client_id !== id; })); say("Entry removed from this phone.", "ok"); }
   function render() {
     var q = queue(); $("count").textContent = q.length;
-    $("queue").innerHTML = ""; q.forEach(function (e) { var li = document.createElement("li");
-      li.textContent = e.entry_type + " · " + new Date(e.entered_at).toLocaleString() + (e.error ? " · " + e.error : ""); $("queue").appendChild(li); });
+    $("queue").innerHTML = "";
+    if (!q.length) { var none = document.createElement("li"); none.className = "empty"; none.textContent = "Nothing waiting."; $("queue").appendChild(none); }
+    q.forEach(function (e) { var li = document.createElement("li"), w = document.createElement("span"); w.className = "what";
+      w.textContent = e.entry_type + " · " + new Date(e.entered_at).toLocaleString(); li.appendChild(w);
+      if (e.error) { var er = document.createElement("span"); er.className = "err"; er.textContent = "Not accepted: " + e.error; w.appendChild(er);
+        var b = document.createElement("button"); b.type = "button"; b.className = "remove"; b.textContent = "Remove";
+        b.setAttribute("aria-label", "Remove this entry from the phone"); b.addEventListener("click", function () { removeEntry(e.client_id); }); li.appendChild(b); }
+      $("queue").appendChild(li); });
     var on = navigator.onLine; $("net").textContent = on ? "online" : "offline"; $("net").className = "pill" + (on ? "" : " off");
   }
   function fillChoices(c) {
@@ -37,24 +44,31 @@
     if (!navigator.onLine) return;
     call("css_group_core.offline_entry.get_entry_choices", {}).then(function (j) { localStorage.setItem(CH, JSON.stringify(j.message)); fillChoices(j.message); }).catch(function () {});
   }
+  var syncing = false;
   function sync() {
-    var q = queue(); if (!q.length) return say("Nothing waiting.");
-    if (!navigator.onLine) return say("No connection. Entries are kept on this phone.");
+    var q = queue(); if (!q.length) return say("Nothing waiting.", "ok");
+    if (!navigator.onLine) return say("No connection. Entries are kept on this phone.", "bad");
+    if (syncing) return;
+    syncing = true;
     call("css_group_core.offline_entry.submit_offline_entries", { entries: q }).then(function (j) {
       var by = {}; j.message.forEach(function (r) { by[r.client_id] = r; });
-      var keep = q.filter(function (e) { var r = by[e.client_id]; if (!r) return true;
+      // Re-read the queue now: entries saved or removed while we waited must not be lost or resurrected.
+      var keep = queue().filter(function (e) { var r = by[e.client_id]; if (!r) return true;
         if (r.status === "error") { e.error = r.message; return true; } return false; });
-      setQueue(keep); say(keep.length ? "Some entries need fixing." : "All sent.");
-    }).catch(function () { say("Could not reach the server. Will retry."); });
+      setQueue(keep); say(keep.length ? "Sent, but " + keep.length + " entry(ies) need fixing. See the list below." : "Sent. All entries were received.", keep.length ? "bad" : "ok");
+      syncing = false;
+      // Something was saved while this request was in flight: send it now (once; no loop on failure).
+      if (keep.some(function (e) { return !e.error && !by[e.client_id]; })) sync();
+    }).catch(function () { syncing = false; say("Could not reach the server. Entries are kept on this phone and will be sent again.", "bad"); });
   }
   $("type").addEventListener("change", toggle);
   $("save").addEventListener("click", function () {
-    var details = $("details").value.trim(); if (!details) return say("Write the details first.");
+    var details = $("details").value.trim(); if (!details) return say("Write the details first.", "bad");
     var t = $("type").value, p = { details: details };
     if (t === "Downtime") { p.reason = $("reason").value; p.run = $("run").value.trim(); p.minutes = $("minutes").value; }
     if (t === "Attendance") { p.employee = $("employee").value.trim(); p.minutes = $("minutes").value; }
-    if (t === "Downtime" && (!p.run || !p.minutes)) return say("Enter the run code and the minutes lost.");
-    if (t === "Attendance" && (!p.employee || !p.minutes)) return say("Enter the employee and the minutes present.");
+    if (t === "Downtime" && (!p.run || !p.minutes)) return say("Enter the run code and the minutes lost.", "bad");
+    if (t === "Attendance" && (!p.employee || !p.minutes)) return say("Enter the employee and the minutes present.", "bad");
     var q = queue(); q.push({ client_id: uid(), entry_type: $("type").value, entered_at: new Date().toISOString(), payload: p });
     setQueue(q); $("details").value = $("run").value = $("minutes").value = $("employee").value = ""; say(navigator.onLine ? "Saved. Sending…" : "Saved on this phone. Will send when online."); sync();
   });

@@ -57,9 +57,9 @@ def validate_stock_entry_substitutes(doc, method=None):
 			"Work Order Item", filters={"parent": doc.work_order}, fields=["item_code"], ignore_permissions=True
 		)
 	}
-	if not planned:
-		return
-	extra = unplanned_items([row.item_code for row in doc.items if row.get("s_warehouse")], planned)
+	# A Work Order with no listed materials is not a blank cheque: anything issued to it needs an approval.
+	issued = [row.item_code for row in doc.items if not (row.get("is_finished_item") or row.get("is_scrap_item"))]
+	extra = unplanned_items(issued, planned)
 	if not extra:
 		return
 	approvals = frappe.get_all(
