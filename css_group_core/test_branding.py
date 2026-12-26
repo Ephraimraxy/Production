@@ -23,16 +23,18 @@ class TestBranding(unittest.TestCase):
 		dark = _block(css, '[data-theme="dark"]')
 		for var in ("--css-brand-primary", "--css-brand-accent", "--css-brand-background", "--css-brand-foreground"):
 			self.assertIn(var + ":", light, var + " missing in light theme")
-		self.assertIn("--css-brand-primary: #206e33", light)
+		self.assertIn("--css-brand-primary: #14357a", light)
 		self.assertIn("--css-brand-accent: #f97316", light)
-		self.assertIn("--css-brand-primary: #72b783", dark)
+		self.assertIn("--css-brand-primary: #7aa2e8", dark)
 		self.assertIn("--css-brand-background:", dark)
 		self.assertIn("--css-brand-foreground:", dark)
 
 	def test_login_page_is_styled(self):
 		css = _read("public", "css", "css_group_core.css")
 		self.assertIn(".page-card-head::before", css)
-		self.assertIn("css-group-badge.svg", css)
+		self.assertIn("css-group-logo.png", css)
+		self.assertIn("login-poster.webp", css)
+		self.assertNotIn("#206e33", css)  # the green belongs to the other site
 
 	def test_entry_page_assets_exist(self):
 		html = _read("www", "css-entry.html")

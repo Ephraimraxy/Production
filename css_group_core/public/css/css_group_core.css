@@ -1,57 +1,89 @@
+/*
+ * CSS Group Operations theme.
+ * Same design as CSS-RMS (Inter, rounded cards, tinted page, solid coloured sidebar, orange only as a small
+ * accent). Only the main colour differs: dark blue and white here, so staff can tell the two sites apart.
+ * Change --css-brand-primary below to recolour everything.
+ */
 :root,
 [data-theme="light"] {
-	--css-brand-primary: #206e33;
+	--css-brand-primary: #14357a;
+	--css-brand-primary-hover: #0e2a63;
+	--css-brand-primary-light: #e8eefb;
 	--css-brand-accent: #f97316;
-	--css-brand-background: #fcfcfc;
+	--css-brand-background: #fcfcfd;
 	--css-brand-foreground: #1a1d23;
-	--primary: var(--css-brand-primary);
-	--primary-color: var(--css-brand-primary);
-	--brand-color: var(--css-brand-primary);
-	--primary-light: #e9f4eb;
-	--bg-color: var(--css-brand-background);
-	--heading-color: var(--css-brand-foreground);
-	--text-color: #20232a;
 	--css-brand-radius: 0.75rem;
 	--css-brand-on-primary: #ffffff;
 	--css-brand-on-accent: #1a1d23;
-	--css-brand-border: #dde0e6;
-}
-
-[data-theme="dark"] {
-	--css-brand-primary: #72b783;
+	--css-brand-border: #dde2ee;
+	--css-brand-glass: rgba(255, 255, 255, 0.72);
 	--primary: var(--css-brand-primary);
 	--primary-color: var(--css-brand-primary);
 	--brand-color: var(--css-brand-primary);
-	--primary-light: #203b28;
+	--primary-light: var(--css-brand-primary-light);
+	--bg-color: var(--css-brand-background);
+	--heading-color: var(--css-brand-foreground);
+	--text-color: #20232a;
+	/* Frappe v16 design tokens */
+	--btn-primary: var(--css-brand-primary);
+	--desk-sidebar-bg: var(--css-brand-primary);
+	--sidebar-select-color: rgba(255, 255, 255, 0.14);
+	--ink-blue-3: var(--css-brand-primary);
+}
+
+[data-theme="dark"] {
+	--css-brand-primary: #7aa2e8;
+	--css-brand-primary-hover: #a3bff0;
+	--css-brand-primary-light: #1b2a4d;
 	--css-brand-accent: #f97316;
-	--css-brand-background: #14171c;
+	--css-brand-background: #12161d;
 	--css-brand-foreground: #f1f3f5;
-	--css-brand-on-primary: #0f1f14;
+	--css-brand-on-primary: #0b1633;
 	--css-brand-on-accent: #1a1d23;
-	--css-brand-border: #333943;
+	--css-brand-border: #2f3849;
+	--css-brand-glass: rgba(28, 32, 40, 0.72);
+	--primary: var(--css-brand-primary);
+	--primary-color: var(--css-brand-primary);
+	--brand-color: var(--css-brand-primary);
+	--primary-light: var(--css-brand-primary-light);
+	--bg-color: var(--css-brand-background);
+	--btn-primary: var(--css-brand-primary);
+	--desk-sidebar-bg: #0f1c3a;
+	--sidebar-select-color: rgba(255, 255, 255, 0.12);
 }
 
 body {
 	font-family: Inter, "Segoe UI", sans-serif;
+	-webkit-tap-highlight-color: transparent;
 }
 
-.navbar-home img[src*="css-group-badge.svg"] {
-	padding: 3px;
-	background-color: #206e33;
-	border-radius: 8px;
+/* Page tint, like RMS: a faint orange glow top-left, a faint brand glow top-right. */
+[data-theme="light"] body:not([data-path="login"]),
+:root body:not([data-path="login"]) {
+	background-image:
+		radial-gradient(at 0% 0%, hsla(24, 80%, 97%, 1) 0, transparent 50%),
+		radial-gradient(at 100% 0%, hsla(222, 70%, 96%, 0.8) 0, transparent 50%);
+	background-attachment: fixed;
 }
 
-.btn-primary {
+[data-theme="dark"] body {
+	background-image: none;
+}
+
+/* ---- Buttons and focus ---- */
+.btn-primary,
+.btn-primary-dark {
 	background-color: var(--css-brand-primary);
 	border-color: var(--css-brand-primary);
 	color: var(--css-brand-on-primary);
 }
 
 .btn-primary:hover,
-.btn-primary:active {
-	background-color: #185a2a;
-	border-color: #185a2a;
-	color: #fff;
+.btn-primary:active,
+.btn-primary:focus {
+	background-color: var(--css-brand-primary-hover);
+	border-color: var(--css-brand-primary-hover);
+	color: var(--css-brand-on-primary);
 }
 
 .btn:focus-visible,
@@ -64,9 +96,149 @@ textarea:focus-visible {
 	outline-offset: 2px;
 }
 
-/* ---- Login page (Frappe /login) ---- */
+/* Frappe colours sidebar text through these tokens; re-point them to light values inside the sidebar */
+.body-sidebar {
+	--text-color: rgba(255, 255, 255, 0.9);
+	--text-muted: rgba(255, 255, 255, 0.7);
+	--text-light: rgba(255, 255, 255, 0.7);
+	--ink-gray-9: rgba(255, 255, 255, 0.92);
+	--ink-gray-8: rgba(255, 255, 255, 0.88);
+	--ink-gray-7: rgba(255, 255, 255, 0.82);
+	--ink-gray-6: rgba(255, 255, 255, 0.74);
+	--ink-gray-5: rgba(255, 255, 255, 0.66);
+	--heading-color: #ffffff;
+	--surface-gray-2: rgba(255, 255, 255, 0.14);
+}
+
+/* ---- Solid coloured sidebar (RMS style): white text, orange bar on the active item ---- */
+.body-sidebar {
+	background: var(--desk-sidebar-bg);
+	border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.body-sidebar,
+.body-sidebar .sidebar-item-label,
+.body-sidebar .sidebar-item-icon,
+.body-sidebar .sidebar-header .header-title,
+.body-sidebar .sidebar-notification,
+.body-sidebar .standard-sidebar-item,
+.body-sidebar .sidebar-child-item,
+.body-sidebar a,
+.body-sidebar svg {
+	color: rgba(255, 255, 255, 0.86);
+	--icon-stroke: rgba(255, 255, 255, 0.86);
+}
+
+.body-sidebar .standard-sidebar-item {
+	border-radius: 0.5rem;
+	position: relative;
+}
+
+.body-sidebar .standard-sidebar-item:hover {
+	background: rgba(255, 255, 255, 0.08);
+}
+
+.body-sidebar .standard-sidebar-item.selected,
+.body-sidebar .standard-sidebar-item.active-sidebar {
+	background: var(--sidebar-select-color) !important;
+}
+
+.body-sidebar .standard-sidebar-item.selected .sidebar-item-label,
+.body-sidebar .standard-sidebar-item.selected .sidebar-item-icon,
+.body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-label,
+.body-sidebar .standard-sidebar-item.active-sidebar .sidebar-item-icon {
+	color: #ffffff;
+	font-weight: 600;
+}
+
+.body-sidebar .standard-sidebar-item.selected::before,
+.body-sidebar .standard-sidebar-item.active-sidebar::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 22%;
+	bottom: 22%;
+	width: 3px;
+	border-radius: 0 3px 3px 0;
+	background: var(--css-brand-accent);
+}
+
+.body-sidebar .sidebar-header .app-logo,
+.body-sidebar .sidebar-header img {
+	background: #ffffff;
+	border-radius: 0.5rem;
+	padding: 2px;
+	object-fit: contain;
+}
+
+/* ---- Top header and cards (frosted, thin brand border, soft orange glow) ---- */
+.navbar,
+.page-head {
+	border-bottom: 1px solid var(--css-brand-border);
+}
+
+.page-head {
+	background: var(--css-brand-glass);
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+}
+
+.frappe-card,
+.widget,
+.form-dashboard-section,
+.layout-main-section .form-layout .form-page,
+.number-widget-box,
+.form-section.card-section {
+	background: var(--css-brand-glass);
+	-webkit-backdrop-filter: blur(16px);
+	backdrop-filter: blur(16px);
+	border: 1px solid rgba(20, 53, 122, 0.1);
+	border-radius: var(--css-brand-radius);
+	box-shadow: 0 8px 32px rgba(249, 115, 22, 0.05);
+}
+
+.btn,
+.form-control,
+.modal-content,
+.dropdown-menu,
+.btn-default,
+.btn-secondary {
+	border-radius: var(--css-brand-radius);
+}
+
+.form-section .section-head,
+.form-section .section-head.collapsible {
+	font-weight: 600;
+	color: var(--css-brand-foreground);
+}
+
+.indicator-pill {
+	border-radius: 999px;
+}
+
+.indicator-pill.orange,
+.indicator-pill.yellow {
+	color: var(--css-brand-on-accent);
+}
+
+/* ---- Login page: brand hero on the left, white card on the right (RMS layout) ---- */
 body[data-path="login"] {
-	background: var(--css-brand-background);
+	min-height: 100vh;
+	background:
+		linear-gradient(135deg, rgba(14, 42, 99, 0.82), rgba(20, 53, 122, 0.55)),
+		url("/assets/css_group_core/images/login-poster.webp") center / cover no-repeat fixed;
+}
+
+body[data-path="login"] .navbar,
+body[data-path="login"] footer,
+body[data-path="login"] .web-footer {
+	display: none;
+}
+
+body[data-path="login"] main.container,
+body[data-path="login"] .page-content-wrapper,
+body[data-path="login"] .page_content {
+	background: transparent;
 }
 
 .for-login .page-card,
@@ -74,12 +246,12 @@ body[data-path="login"] {
 .for-signup .page-card,
 .for-email-login .page-card,
 .for-login-with-email-link .page-card {
-	background: var(--css-brand-background);
-	border: 1px solid var(--css-brand-border);
-	border-radius: var(--css-brand-radius);
-	box-shadow: 0 8px 24px rgba(26, 29, 35, 0.08);
-	padding: 28px 24px;
-	max-width: 420px;
+	background: #ffffff;
+	border: 0;
+	border-radius: 1.75rem;
+	box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
+	padding: 28px 26px;
+	max-width: 400px;
 }
 
 .page-card-head {
@@ -87,7 +259,7 @@ body[data-path="login"] {
 	padding-bottom: 8px;
 }
 
-/* Badge logo above the form; the white badge sits on a green rounded square. */
+/* Company logo plate above the form (the logo has its own colours, so it sits on white) */
 .page-card-head .app-logo {
 	display: none;
 }
@@ -95,19 +267,19 @@ body[data-path="login"] {
 .page-card-head::before {
 	content: "";
 	display: block;
-	width: 64px;
+	width: 112px;
 	height: 64px;
 	margin: 0 auto 12px;
 	border-radius: var(--css-brand-radius);
-	background: var(--css-brand-primary) url("/assets/css_group_core/images/css-group-badge.svg") center / 44px 44px no-repeat;
+	background: #ffffff url("/assets/css_group_core/images/css-group-logo.png") center / contain no-repeat;
 	border-bottom: 4px solid var(--css-brand-accent);
 	box-sizing: border-box;
 }
 
 .page-card-head h4,
 .page-card-head .login-title {
-	font-weight: 600;
-	color: var(--css-brand-foreground);
+	font-weight: 700;
+	color: #1a1d23;
 }
 
 .for-login .form-control,
@@ -120,59 +292,58 @@ body[data-path="login"] {
 .for-login .btn-primary,
 .for-forgot .btn-primary,
 .for-signup .btn-primary,
-.page-card .btn-primary {
+.page-card .btn-primary,
+.page-card .btn-login,
+.page-card button[type="submit"] {
 	min-height: 44px;
 	border-radius: 0.5rem;
 	font-weight: 600;
+	background: #14357a !important;
+	border-color: #14357a !important;
+	color: #ffffff !important;
 }
 
-/* ---- Desk polish ---- */
-.navbar {
-	border-bottom: 1px solid var(--css-brand-border);
-}
-
-.btn,
-.form-control,
-.frappe-card,
-.widget,
-.form-section.card-section,
-.modal-content,
-.dropdown-menu {
-	border-radius: var(--css-brand-radius);
-}
-
-.btn-default,
-.btn-secondary {
-	border-radius: var(--css-brand-radius);
-}
-
-.frappe-card,
-.widget,
-.layout-main-section .form-layout .form-page,
-.form-dashboard-section {
-	border-radius: var(--css-brand-radius);
-}
-
-.form-section .section-head,
-.form-section .section-head.collapsible {
-	font-weight: 600;
-	color: var(--css-brand-foreground);
-}
-
-.indicator-pill.green,
-.indicator-pill.blue,
-.list-row-col .indicator-pill {
-	border-radius: 999px;
-}
-
-.indicator-pill.orange,
-.indicator-pill.yellow {
-	color: var(--css-brand-on-accent);
-}
-
-.layout-side-section .sidebar-item-label,
-.standard-sidebar-item {
+.page-card .btn-login-option {
+	min-height: 40px;
 	border-radius: 0.5rem;
+	background: #e8eefb;
+	color: #14357a;
+}
+
+/* Hero text on wide screens only */
+@media (min-width: 992px) {
+	body[data-path="login"]::before {
+		content: "CSS Group of Companies";
+		position: fixed;
+		left: 6vw;
+		top: 24vh;
+		width: 40vw;
+		font-size: 3rem;
+		font-weight: 700;
+		line-height: 1.1;
+		color: #ffffff;
+		text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+		pointer-events: none;
+	}
+
+	body[data-path="login"]::after {
+		content: "Production and Operations Management";
+		position: fixed;
+		left: 6vw;
+		top: calc(24vh + 7.5rem);
+		width: 36vw;
+		font-size: 1.5rem;
+		font-weight: 400;
+		color: rgba(255, 255, 255, 0.92);
+		pointer-events: none;
+	}
+
+	body[data-path="login"] main.container,
+	body[data-path="login"] .page-content-wrapper {
+		display: flex;
+		justify-content: flex-end;
+		padding-right: 8vw;
+	}
 }
 
 @media (max-width: 767px) {
@@ -184,5 +355,29 @@ body[data-path="login"] {
 
 	.btn {
 		min-height: 40px;
+	}
+}
+
+/* ---- Phone bottom bar (RMS style): solid brand colour, white labels, orange active tab ---- */
+@media (max-width: 767.98px) {
+	.dock {
+		background: var(--desk-sidebar-bg);
+		border-top: 1px solid rgba(255, 255, 255, 0.12);
+		box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.18);
+	}
+
+	.dock .dock-item,
+	.dock .dock-item svg,
+	.dock .dock-item span {
+		color: rgba(255, 255, 255, 0.82);
+		--icon-stroke: rgba(255, 255, 255, 0.82);
+		min-height: 48px;
+	}
+
+	.dock .dock-item.active,
+	.dock .dock-item.active svg,
+	.dock .dock-item.active span {
+		color: var(--css-brand-accent);
+		--icon-stroke: var(--css-brand-accent);
 	}
 }
