@@ -44,10 +44,12 @@ def unplanned_items(used_items, planned_items):
 
 def validate_stock_entry_substitutes(doc, method=None):
 	"""Stock Entry hook: materials issued to a Work Order that are not on its list must be an approved
-	substitute for something that is. Finished/by-product rows and returns are not checked."""
+	substitute for something that is. Finished/by-product rows and returns are not checked.
+	Manufacture entries (which consume materials too) are checked on their source rows."""
 	import frappe
 
-	if doc.get("purpose") not in ("Material Transfer for Manufacture", "Material Consumption for Manufacture"):
+	purpose = doc.get("purpose")
+	if purpose not in ("Material Transfer for Manufacture", "Material Consumption for Manufacture", "Manufacture"):
 		return
 	if not doc.get("work_order") or doc.get("is_return"):
 		return
@@ -58,7 +60,13 @@ def validate_stock_entry_substitutes(doc, method=None):
 		)
 	}
 	# A Work Order with no listed materials is not a blank cheque: anything issued to it needs an approval.
-	issued = [row.item_code for row in doc.items if not (row.get("is_finished_item") or row.get("is_scrap_item"))]
+	# A Manufacture entry also lists what it makes: only the rows that take stock out are materials used.
+	issued = [
+		row.item_code
+		for row in doc.items
+		if not (row.get("is_finished_item") or row.get("is_scrap_item"))
+		and (purpose != "Manufacture" or row.get("s_warehouse"))
+	]
 	extra = unplanned_items(issued, planned)
 	if not extra:
 		return

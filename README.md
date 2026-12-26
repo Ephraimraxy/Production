@@ -196,7 +196,7 @@ No sample organizational records are created automatically. A System Manager sho
 
 ## CSS Group experience
 
-The Frappe desk now uses the [CSS Group badge from CSS-RMS](https://github.com/burstbrainconcepts/CSS-RMS/blob/11035cf672f9e613d663dc66f3a44b57177e0df5/rms_frontend/public/CSS_Badge.svg) and its visual palette as a brand reference: dark green `#206e33`, orange accent `#f97316`, light backgrounds, dark text, and an Inter-first system font stack. The CSS-RMS application is a design reference, not a replacement for ERPNext or a second source of operational data.
+The Frappe desk follows the CSS-RMS design (Inter, rounded frosted cards, tinted page, a solid coloured sidebar with an orange active marker, a coloured phone bottom bar, a split login page with the company logo and hero picture) but in **dark blue (`#14357a`) and white**, so staff can tell the two sites apart at a glance. The orange accent `#f97316` is kept. To recolour everything, change `--css-brand-primary` in `css_group_core/public/css/css_group_core.css` (and `--g` in `entry.css` for the phone page). The CSS-RMS application is a design reference, not a replacement for ERPNext or a second source of operational data.
 
 The CSS Group app should present staff with responsive, task-focused pages while retaining ERPNext records, permissions, audit history, and transaction controls as the system of record. Native desk pages remain available for administration and specialist work. Avoid duplicating stock, production, employee, or approval data in a separate store.
 
@@ -227,3 +227,9 @@ Use Frappe's request, session, and permission handling for errors. Server valida
 - **RMS attendance feed**: `integrations/rms_attendance_push.js` (read-only on RMS, token-authenticated, least-privilege `CSS Attendance Feed` role, idempotent). Tested against a running site with made-up rows; it has not been pointed at the real RMS database or run on the RMS host.
 
 Still to do: connect and schedule the feed on the RMS host, the real contact email (placeholder remains), a real staging server, and a full run with CSS's own workstations, recipes and capacity figures.
+
+## Starter data, editing and reset
+
+Units, warehouse owners, quality limits, machine rates, approvers and recipes are not supplied yet, so the app ships editable
+`STARTER` placeholders plus a practice run through the real chain. Admin can change or replace any of them at any time and can
+remove the unused ones with one button. See [docs/STARTER_DATA_AND_RESET.md](docs/STARTER_DATA_AND_RESET.md).
