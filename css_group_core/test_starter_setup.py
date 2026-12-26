@@ -70,7 +70,7 @@ class TestStarterSetup(FrappeTestCase):
 			"transaction_date": frappe.utils.nowdate(), "schedule_date": frappe.utils.nowdate(),
 			"items": [{"item_code": "STARTER Raw Material Feed", "qty": 1, "uom": "Kg", "stock_uom": "Kg",
 				"conversion_factor": 1, "schedule_date": frappe.utils.nowdate(),
-				"warehouse": "Raw Materials FM - CSSG"}]}).insert(ignore_permissions=True)
+				"warehouse": "Raw Materials FM - " + frappe.db.get_value("Company", COMPANY, "abbr")}]}).insert(ignore_permissions=True)
 		out = s.remove_starter_data(commit=False)
 		self.assertGreater(out["removed"], 0)
 		kept = [r["name"] for r in out["results"] if r["status"].startswith("kept")]
