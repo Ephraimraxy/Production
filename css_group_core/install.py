@@ -28,6 +28,24 @@ INSERT_AFTER = {
 }
 
 
+CSS_ROLES = (
+	"CSS Production Planner",
+	"CSS Production Approver",
+	"CSS Capacity Approver",
+	"CSS Production Executor",
+	"CSS Reconciliation Approver",
+	"CSS Quality Inspector",
+	"CSS Quality Approver",
+	"CSS Food Safety Manager",
+	"CSS Food Safety User",
+	"CSS Maintenance Planner",
+	"CSS Maintenance Technician",
+	"CSS Safety Officer",
+	"CSS Safety Approver",
+	"CSS Attendance Feed",
+)
+
+
 def before_install():
 	for role_name in ("CSS Core Manager", "CSS Core User"):
 		if not frappe.db.exists("Role", role_name):
@@ -123,22 +141,7 @@ def after_migrate():
 	from css_group_core.organizational_unit_types import ensure_default_unit_types
 
 	ensure_default_unit_types()
-	for role_name in (
-		"CSS Production Planner",
-		"CSS Production Approver",
-		"CSS Capacity Approver",
-		"CSS Production Executor",
-		"CSS Reconciliation Approver",
-		"CSS Quality Inspector",
-		"CSS Quality Approver",
-		"CSS Food Safety Manager",
-		"CSS Food Safety User",
-		"CSS Maintenance Planner",
-		"CSS Maintenance Technician",
-		"CSS Safety Officer",
-		"CSS Safety Approver",
-		"CSS Attendance Feed",
-	):
+	for role_name in CSS_ROLES:
 		if not frappe.db.exists("Role", role_name):
 			frappe.get_doc(
 				{
@@ -150,6 +153,14 @@ def after_migrate():
 
 	ensure_quality_role_permissions()
 	from css_group_core.downtime_reasons import ensure_downtime_reasons
+
+	if frappe.conf.get("css_load_starter_data"):
+		# optional: set "css_load_starter_data": 1 in site_config.json to load the starter pack on every migrate
+		from css_group_core.starter_setup import _default_company, load_starter_data
+
+		# a migrate must never fail because the Company is not created yet; it is simply skipped until it is
+		if _default_company():
+			load_starter_data(commit=False)
 
 	ensure_downtime_reasons()
 	migrate_organizational_unit_user_permissions()

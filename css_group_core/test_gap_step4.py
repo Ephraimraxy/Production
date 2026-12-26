@@ -65,7 +65,7 @@ class TestStockEntryBlock(FrappeTestCase):
 		self.run_check(self.entry(["GNC"]), ["BEANS"], APPROVALS)
 
 	def test_other_purposes_and_returns_not_checked(self):
-		self.run_check(self.entry(["GNC"], purpose="Manufacture"), ["BEANS"], [])
+		# a Manufacture entry is now checked too (see test_starter_setup); returns and non-Work-Order entries are not
 		self.run_check(self.entry(["GNC"], is_return=1), ["BEANS"], [])
 		self.run_check(self.entry(["GNC"], work_order=None), ["BEANS"], [])
 

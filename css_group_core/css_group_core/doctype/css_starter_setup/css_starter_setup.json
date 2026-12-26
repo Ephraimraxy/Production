@@ -1,0 +1,21 @@
+{
+  "actions": [],
+  "doctype": "DocType",
+  "document_type": "Setup",
+  "engine": "InnoDB",
+  "icon": "setting",
+  "issingle": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Starter Setup",
+  "field_order": ["company", "help", "last_result"],
+  "fields": [
+    {"fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company", "description": "Leave empty when the site has one Company."},
+    {"fieldname": "help", "fieldtype": "HTML", "label": "How this works"},
+    {"fieldname": "last_result", "fieldtype": "Small Text", "label": "Last Result", "read_only": 1}
+  ],
+  "permissions": [
+    {"role": "System Manager", "read": 1, "write": 1, "create": 1},
+    {"role": "CSS Core Manager", "read": 1, "write": 1, "create": 1}
+  ],
+  "track_changes": 1
+}
