@@ -1,8 +1,8 @@
 :root {
 	--css-blue: #14357a;
 	--css-blue-dark: #0e2a63;
-	--css-purple: #5458c8;
-	--css-purple-dark: #4145a8;
+	--css-brand: #14357a;
+	--css-brand-dark: #0e2a63;
 	--css-orange: #f97316;
 	--css-border: #dfe3ee;
 	--css-text: #1a1d23;
@@ -15,7 +15,7 @@
 	margin: 0;
 	font-family: Inter, "Segoe UI", sans-serif;
 	color: var(--css-text);
-	background: linear-gradient(135deg, #6263d7 0%, #4b4fc2 100%);
+	background: linear-gradient(135deg, #2b5cb8 0%, #14357a 100%);
 }
 
 /* Dedicated administrator login */
@@ -89,14 +89,14 @@
 	border: 9px solid rgba(255,255,255,.92);
 	border-radius: 10px;
 	background: #fff;
-	box-shadow: 0 32px 85px rgba(28,29,91,.24);
+	box-shadow: 0 32px 85px rgba(14,42,99,.24);
 }
 .css-auth-panel {
 	position: relative;
 	min-width: 0;
 	overflow: hidden;
 	color: #fff;
-	background: linear-gradient(145deg, #5a5ad1 0%, #454bb7 100%);
+	background: linear-gradient(145deg, #1b4aa3 0%, #0e2a63 100%);
 }
 .css-auth-head {
 	position: relative;
@@ -167,14 +167,14 @@
 .board-level {
 	position: absolute;
 	border-radius: 9px;
-	box-shadow: 0 18px 28px rgba(20,22,112,.28);
+	box-shadow: 0 18px 28px rgba(14,42,99,.28);
 }
 .level-top {
 	left: 96px;
 	bottom: 176px;
 	width: 230px;
 	height: 92px;
-	background: #7073db;
+	background: #7aa2e8;
 	transform: skewY(-12deg);
 }
 .level-top span {
@@ -182,17 +182,17 @@
 	width: 26px;
 	height: 26px;
 	border-radius: 50%;
-	background: #f2f3ff;
+	background: #eef3fc;
 }
 .level-top span:nth-child(1) { left: 32px; top: 18px; }
 .level-top span:nth-child(2) { right: 32px; top: 34px; }
-.level-top span:nth-child(3) { right: 74px; bottom: 8px; background: #aab0ef; }
+.level-top span:nth-child(3) { right: 74px; bottom: 8px; background: #9db8ee; }
 .level-main {
 	left: 20px;
 	bottom: 66px;
 	width: 350px;
 	height: 135px;
-	background: linear-gradient(135deg, #242d82 0%, #3c49a7 100%);
+	background: linear-gradient(135deg, #12296b 0%, #1f4aa0 100%);
 	transform: skewY(5deg);
 }
 .board-base {
@@ -202,7 +202,7 @@
 	width: 220px;
 	height: 70px;
 	border-radius: 50%;
-	background: #c7caf3;
+	background: #c9d8f5;
 }
 .operator {
 	position: absolute;
@@ -218,7 +218,7 @@
 	width: 28px;
 	height: 28px;
 	border-radius: 50%;
-	background: #1d235f;
+	background: #0c1d4a;
 }
 .operator-body {
 	position: absolute;
@@ -227,7 +227,7 @@
 	width: 44px;
 	height: 64px;
 	border-radius: 18px 18px 8px 8px;
-	background: #fafbff;
+	background: #f8faff;
 }
 .machine {
 	position: absolute;
@@ -242,7 +242,7 @@
 	position: absolute;
 	width: 16px;
 	height: 16px;
-	border: 4px solid #aeb4ef;
+	border: 4px solid #9db8ee;
 	border-radius: 50%;
 }
 .machine span:nth-child(1) { left: 12px; top: 14px; }
@@ -252,7 +252,7 @@
 	position: absolute;
 	width: 54px;
 	height: 54px;
-	border: 11px solid #aeb2ef;
+	border: 11px solid #9db8ee;
 	border-radius: 50%;
 	box-shadow: 0 0 0 8px rgba(255,255,255,.12);
 }
@@ -281,7 +281,7 @@
 	font-size: 13px;
 	cursor: pointer;
 }
-.auth-tab.active { color: var(--css-purple); font-weight: 800; }
+.auth-tab.active { color: var(--css-brand); font-weight: 800; }
 .role-label {
 	margin: 0 0 8px;
 	color: var(--css-orange);
@@ -328,8 +328,8 @@
 }
 .input-wrap input:focus,
 .input-wrap select:focus {
-	border-color: #777de0;
-	box-shadow: 0 0 0 3px rgba(84,88,200,.11);
+	border-color: #7aa2e8;
+	box-shadow: 0 0 0 3px rgba(20,53,122,.12);
 }
 .input-icon {
 	position: absolute;
@@ -352,14 +352,14 @@
 	margin-top: 4px;
 	border: 0;
 	border-radius: 8px;
-	background: var(--css-purple);
+	background: var(--css-brand);
 	color: #fff;
 	font: inherit;
 	font-size: 13px;
 	font-weight: 800;
 	cursor: pointer;
 }
-.css-auth-form button:hover { background: var(--css-purple-dark); }
+.css-auth-form button:hover { background: var(--css-brand-dark); }
 .css-auth-form button:disabled { cursor: wait; opacity: .65; }
 .login-message { min-height: 18px; margin: 8px 0 0; color: #b42318; font-size: 11px; text-align: center; }
 .auth-footer {
@@ -373,7 +373,7 @@
 	padding: 0;
 	border: 0;
 	background: transparent;
-	color: var(--css-purple);
+	color: var(--css-brand);
 	font: inherit;
 	font-weight: 800;
 	cursor: pointer;
