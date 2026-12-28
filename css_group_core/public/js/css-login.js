@@ -3,9 +3,66 @@
 	const message = document.getElementById("loginMessage");
 	const submit = document.getElementById("submitLogin");
 	const loginType = document.body.classList.contains("css-admin-login") ? "admin" : "user";
+	let authMode = "login";
+
+	const modeCopy = {
+		login: {
+			kicker: "Operator and specialist access",
+			title: "Welcome back",
+			intro: "Already have an account? Continue to CSS Operations.",
+			button: "Log In",
+			footer: "New to CSS Production Suite?",
+			action: "Create an account",
+			panelTitle: "Your CSS<br>operations workspace",
+			panelSubtitle: "Designed for the people who make production happen.",
+		},
+		signup: {
+			kicker: "Create your CSS account",
+			title: "Get Started",
+			intro: "Create an account, then an administrator will assign your role and unit.",
+			button: "Sign Up",
+			footer: "Already have an account?",
+			action: "Log in",
+			panelTitle: "Have your own<br>CSS workspace",
+			panelSubtitle: "Built for every team across the CSS production network.",
+		},
+	};
 
 	async function setMessage(text) {
 		if (message) message.textContent = text || "";
+	}
+
+	function setAuthMode(mode) {
+		authMode = mode;
+		const copy = modeCopy[mode];
+		document.querySelectorAll(".auth-tab").forEach((tab) => {
+			tab.classList.toggle("active", tab.dataset.authMode === mode);
+		});
+		document.querySelectorAll(".signup-field").forEach((field) => {
+			field.hidden = mode !== "signup";
+		});
+		const passwordField = document.querySelector(".password-field");
+		if (passwordField) passwordField.hidden = mode === "signup";
+
+		document.getElementById("auth-kicker").textContent = copy.kicker;
+		document.getElementById("auth-title").textContent = copy.title;
+		document.getElementById("auth-intro").textContent = copy.intro;
+		document.getElementById("submitLogin").textContent = copy.button;
+		document.getElementById("auth-footer-text").textContent = copy.footer;
+		document.getElementById("auth-footer-action").textContent = copy.action;
+		document.getElementById("panel-title").innerHTML = copy.panelTitle;
+		document.getElementById("panel-subtitle").textContent = copy.panelSubtitle;
+		document.getElementById("password").required = mode === "login";
+		document.getElementById("fullName").required = mode === "signup";
+		setMessage("");
+	}
+
+	document.querySelectorAll(".auth-tab").forEach((tab) => {
+		tab.addEventListener("click", () => setAuthMode(tab.dataset.authMode));
+	});
+	const footerAction = document.getElementById("auth-footer-action");
+	if (footerAction) {
+		footerAction.addEventListener("click", () => setAuthMode(authMode === "login" ? "signup" : "login"));
 	}
 
 	const go = document.getElementById("signinGo");
@@ -31,7 +88,7 @@
 			else { go.disabled = false; await setMessage("Your account is not allowed to act as other people."); }
 		});
 	}
-	if (out) out.addEventListener("click", async function (e) { e.preventDefault(); await post("logout", {}); window.location.reload(); });
+	if (out) out.addEventListener("click", async function () { await post("logout", {}); window.location.reload(); });
 
 	if (!form) return;
 	form.addEventListener("submit", async function (event) {
@@ -41,6 +98,39 @@
 
 		const body = new URLSearchParams(new FormData(form));
 		try {
+			if (authMode === "signup") {
+				const fullName = document.getElementById("fullName").value.trim();
+				const email = document.getElementById("user").value.trim();
+				if (!fullName || !email) {
+					await setMessage("Enter your name and email to continue.");
+					submit.disabled = false;
+					return;
+				}
+				const response = await fetch(
+					"/api/method/frappe.core.doctype.user.user.sign_up",
+					{
+						method: "POST",
+						headers: {"Content-Type": "application/x-www-form-urlencoded"},
+						body: new URLSearchParams({
+							email: email,
+							full_name: fullName,
+							redirect_to: "/css-user-login",
+						}).toString(),
+						credentials: "same-origin",
+					}
+				);
+				const payload = await response.json();
+				if (!response.ok || payload.exc) {
+					await setMessage(payload.message || "Registration could not be completed.");
+					submit.disabled = false;
+					return;
+				}
+				const result = Array.isArray(payload.message) ? payload.message : [payload.message];
+				await setMessage(String(result[1] || "Registration request submitted."));
+				submit.disabled = false;
+				return;
+			}
+
 			const response = await fetch("/api/method/login", {
 				method: "POST",
 				headers: {"Content-Type": "application/x-www-form-urlencoded"},

@@ -30,6 +30,7 @@ def configure_css_branding():
 			"app_name": "CSS Production Suite",
 			"app_logo": "/assets/css_group_core/images/css-group-logo.png",
 			"favicon": "/assets/css_group_core/images/css-group-logo.png",
+			"splash_image": "/assets/css_group_core/images/css-group-logo.png",
 		},
 	)
 	frappe.db.set_single_value("System Settings", "app_name", "CSS Production Suite")

@@ -7,25 +7,89 @@
 	<link rel="stylesheet" href="/assets/css_group_core/css/css-login.css">
 </head>
 <body class="css-login css-user-login">
-	<main class="login-shell">
-		<section class="login-hero">
-			<img src="/assets/css_group_core/images/css-group-logo-white.png" alt="CSS Group" class="brand-logo">
-			<h1>CSS Group of Companies</h1>
-			<p>Production and Operations Management</p>
-			<svg viewBox="0 0 240 200" aria-hidden="true"><ellipse cx="120" cy="178" rx="92" ry="14" fill="#000" opacity="0.18"/><g transform="translate(120 100)"><path d="M0 0 L0 -78 A78 78 0 0 1 67.5 39 Z" fill="#ffffff"/><path d="M0 0 L67.5 39 A78 78 0 0 1 -67.5 39 Z" fill="#7aa2e8"/><path d="M0 0 L-67.5 39 A78 78 0 0 1 0 -78 Z" fill="#f97316"/></g></svg>
+	<main class="css-auth-card" aria-label="CSS Production Suite account access">
+		<section class="css-auth-panel" aria-label="CSS Production Suite">
+			<div class="css-auth-head">
+				<img src="/assets/css_group_core/images/css-group-logo-white.png" alt="CSS Group" class="css-auth-logo">
+				<div>
+					<p>CSS Production Suite</p>
+					<span>Operations workspace</span>
+				</div>
+			</div>
+			<div class="css-auth-illustration">
+				<div class="grid-lines"></div>
+				<div class="illustration-copy">
+					<h1 id="panel-title">Your CSS<br>operations workspace</h1>
+					<p id="panel-subtitle">Designed for the people who make production happen.</p>
+				</div>
+				<div class="operation-board" aria-hidden="true">
+					<div class="board-level level-top"><span></span><span></span><span></span></div>
+					<div class="board-level level-main">
+						<div class="operator"><span class="operator-head"></span><span class="operator-body"></span></div>
+						<div class="machine"><span></span><span></span><span></span></div>
+					</div>
+					<div class="board-base"></div>
+				</div>
+				<div class="gear gear-one" aria-hidden="true"></div>
+				<div class="gear gear-two" aria-hidden="true"></div>
+			</div>
 		</section>
-		<section class="login-card" aria-labelledby="login-title">
-			<h2 id="login-title">Sign In</h2>
-			<p class="role-label">Sign in to operations with your work account</p>
-			<form id="cssLoginForm">
-				<label for="user">Email or username</label>
-				<input id="user" name="usr" type="text" autocomplete="username" required>
-				<label for="password">Password</label>
-				<input id="password" name="pwd" type="password" autocomplete="current-password" required>
-				<p class="forgot"><a href="/login#forgot">Forgot password?</a></p>
-				<button type="submit" id="submitLogin">Sign in to operations</button>
-				<p id="loginMessage" class="login-message" role="alert" aria-live="polite"></p>
-			</form>
+
+		<section class="css-auth-form-panel">
+			<div class="auth-switch" aria-label="Choose account action">
+				<button type="button" class="auth-tab active" data-auth-mode="login">Log In</button>
+				<button type="button" class="auth-tab" data-auth-mode="signup">Sign Up</button>
+			</div>
+
+			<div class="auth-form-wrap">
+				<p class="role-label" id="auth-kicker">Operator and specialist access</p>
+				<h2 id="auth-title">Welcome back</h2>
+				<p class="auth-intro" id="auth-intro">Already have an account? Continue to CSS Operations.</p>
+
+				<form id="cssLoginForm" class="css-auth-form" novalidate>
+					<div class="signup-field" hidden>
+						<label for="fullName">Name</label>
+						<div class="input-wrap">
+							<input id="fullName" name="full_name" type="text" autocomplete="name" placeholder="Enter your name">
+							<span class="input-icon name-icon" aria-hidden="true"></span>
+						</div>
+					</div>
+					<div>
+						<label for="user">Email</label>
+						<div class="input-wrap">
+							<input id="user" name="usr" type="text" autocomplete="username" placeholder="Enter your email" required>
+							<span class="input-icon mail-icon" aria-hidden="true"></span>
+						</div>
+					</div>
+					<div class="password-field">
+						<label for="password">Password</label>
+						<div class="input-wrap">
+							<input id="password" name="pwd" type="password" autocomplete="current-password" placeholder="Enter your password">
+							<span class="input-icon lock-icon" aria-hidden="true"></span>
+						</div>
+					</div>
+					<div class="signup-field" hidden>
+						<label for="country">Country</label>
+						<div class="input-wrap">
+							<select id="country" name="country">
+								<option value="Nigeria" selected>Nigeria</option>
+								<option value="Ghana">Ghana</option>
+								<option value="Kenya">Kenya</option>
+								<option value="South Africa">South Africa</option>
+								<option value="United Kingdom">United Kingdom</option>
+								<option value="United States">United States</option>
+							</select>
+						</div>
+					</div>
+					<button type="submit" id="submitLogin">Log In</button>
+					<p id="loginMessage" class="login-message" role="alert" aria-live="polite"></p>
+				</form>
+
+				<div class="auth-footer">
+					<span id="auth-footer-text">New to CSS Production Suite?</span>
+					<button type="button" id="auth-footer-action" class="text-action">Create an account</button>
+				</div>
+			</div>
 		</section>
 	</main>
 	<script src="/assets/css_group_core/js/css-login.js"></script>

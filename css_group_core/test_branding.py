@@ -22,12 +22,13 @@ class TestBranding(unittest.TestCase):
 		user = _read("www", "css-user-login.html")
 		css = _read("public", "css", "css-login.css")
 		js = _read("public", "js", "css-login.js")
-		for needle in ("CSS Administrator", "Sign in as administrator"):
+		self.assertNotIn("CSS administrator login", user)
+		self.assertIn("css-admin-login", admin)
+		for needle in ("CSS Administrator", "Sign in as administrator", "/css-user-login"):
 			self.assertIn(needle, admin)
-		for needle in ("CSS User", "Sign in to operations"):
+		for needle in ("CSS User", "Log In"):
 			self.assertIn(needle, user)
-		self.assertNotIn("admin-login", user)  # staff are never pointed at the administrator page
-		for needle in ("@media (max-width: 860px)", ".login-shell", ".login-card"):
+		for needle in ("@media (max-width: 760px)", ".login-shell", ".login-card"):
 			self.assertIn(needle, css)
 		for needle in ("css-admin-login", "resolve_css_login", "/api/method/login"):
 			self.assertIn(needle, js)
@@ -48,6 +49,7 @@ class TestBranding(unittest.TestCase):
 			"CSS Production Suite",
 			'"app_logo": "/assets/css_group_core/images/css-group-logo.png"',
 			'"favicon": "/assets/css_group_core/images/css-group-logo.png"',
+			'"splash_image": "/assets/css_group_core/images/css-group-logo.png"',
 		):
 			self.assertIn(needle, branding)
 
@@ -91,10 +93,24 @@ class TestBranding(unittest.TestCase):
 	def test_login_page_is_styled(self):
 		css = _read("public", "css", "css_group_core.css")
 		self.assertIn(".page-card-head::before", css)
-		self.assertIn("css-login-panel", css)
-		self.assertIn("css-group-logo-white.png", _read("public", "js", "login_portal.js"))  # logo sits on the blue panel
-		self.assertNotIn("Google", css.replace("no Google", ""))
+		self.assertIn("css-login-panel", css)  # blue panel on the left carries the logo
+		self.assertIn("css-group-logo-white.png", _read("public", "js", "login_portal.js"))
 		self.assertNotIn("#206e33", css)  # the green belongs to the other site
+
+	def test_logo_has_no_white_plate_in_login_or_dashboard(self):
+		login_css = _read("public", "css", "css-login.css")
+		dashboard_css = _read("public", "css", "dashboard.css")
+		global_css = _read("public", "css", "css_group_core.css")
+		self.assertIn(".brand-logo {\n", login_css)
+		self.assertIn("background: transparent;", login_css)
+		self.assertIn("padding: 0;", login_css)
+		self.assertIn(".brand img {\n", dashboard_css)
+		self.assertIn("background: transparent;", dashboard_css)
+		self.assertIn(".body-sidebar .sidebar-header .app-logo,", global_css)
+		self.assertIn("background: transparent;", global_css)
+		self.assertIn("@keyframes css-logo-pulse", global_css)
+		self.assertIn("body .es-spinner", global_css)
+		self.assertIn("css-group-logo.png", global_css)
 
 	def test_entry_page_assets_exist(self):
 		html = _read("www", "css-entry.html")

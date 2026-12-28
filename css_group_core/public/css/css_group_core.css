@@ -57,6 +57,42 @@ body {
 	-webkit-tap-highlight-color: transparent;
 }
 
+@keyframes css-logo-spin {
+	0% { transform: rotate(0deg) scale(1); }
+	50% { transform: rotate(180deg) scale(.92); }
+	100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes css-logo-pulse {
+	0%, 100% { filter: drop-shadow(0 4px 10px rgba(20,53,122,.12)); transform: scale(1); }
+	50% { filter: drop-shadow(0 8px 18px rgba(20,53,122,.28)); transform: scale(.96); }
+}
+
+body .es-spinner {
+	width: 42px !important;
+	height: 42px !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent url("/assets/css_group_core/images/css-group-logo.png") center / contain no-repeat !important;
+	box-shadow: none !important;
+	animation: css-logo-pulse 1.1s ease-in-out infinite !important;
+}
+
+.centered.splash,
+body .centered.splash {
+	min-height: 180px;
+}
+
+.centered.splash img,
+.centered.splash .app-logo,
+body .centered.splash img {
+	max-width: 96px !important;
+	width: 96px !important;
+	height: 96px !important;
+	object-fit: contain;
+	animation: css-logo-pulse 1.1s ease-in-out infinite;
+}
+
 /* Page tint, like RMS: a faint orange glow top-left, a faint brand glow top-right. */
 [data-theme="light"] body:not([data-path="login"]):not([data-path="admin-login"]),
 :root body:not([data-path="login"]):not([data-path="admin-login"]) {
@@ -165,9 +201,10 @@ textarea:focus-visible {
 
 .body-sidebar .sidebar-header .app-logo,
 .body-sidebar .sidebar-header img {
-	background: #ffffff;
-	border-radius: 0.5rem;
-	padding: 2px;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	padding: 0;
 	object-fit: contain;
 }
 
