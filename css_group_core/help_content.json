@@ -265,6 +265,36 @@
         "route": "/app/css-operations"
       },
       {
+        "id": "rules",
+        "title": "Approval rules",
+        "body": "Approval Workflow Rules say who must approve each kind of record, for which company or unit, and for which dates. Nothing is switched on until you create a rule. You can also set an escalation role and how many hours to wait.",
+        "target": {
+          "text": "Approval Workflow Rules",
+          "scope": "page"
+        },
+        "route": "/app/css-administration"
+      },
+      {
+        "id": "delegation",
+        "title": "Covering for an absent approver",
+        "body": "Approval Delegations name a replacement for an approver for a set period, with a reason. The replacement can then decide in their place, and the record shows who covered for whom.",
+        "target": {
+          "text": "Approval Delegations",
+          "scope": "page"
+        },
+        "route": "/app/css-administration"
+      },
+      {
+        "id": "requests",
+        "title": "Approval requests",
+        "body": "Approval Requests lists every request with its status: pending, escalated, approved or rejected, and who is responsible now. Overdue ones move up automatically.",
+        "target": {
+          "text": "Approval Requests",
+          "scope": "page"
+        },
+        "route": "/app/css-administration"
+      },
+      {
         "id": "assistant",
         "title": "The assistant",
         "body": "Assistant Settings switches the assistant and its AI mode on or off, sets the hourly limit and lets you add notes about how your company works. Jobs it proposes always wait for your Confirm.",
@@ -305,7 +335,7 @@
     "admin": [
       "How do I add a new user?",
       "Load the starter data",
-      "Switch attendance to both sources"
+      "How do I set up approvals?"
     ]
   },
   "glossary": [
@@ -633,7 +663,8 @@
         "Create each approver as a User and give them the matching CSS approver role.",
         "On the record, set Approved By to that person. Only they can submit it.",
         "The preparer cannot approve their own record. Administrator is the exception, as a break-glass account.",
-        "Once real approvers exist, remove the CSS roles from the Administrator account."
+        "Once real approvers exist, remove the CSS roles from the Administrator account.",
+        "Then create an Approval Workflow Rule so the system asks for those approvals. See Setting up approval rules."
       ]
     },
     {
@@ -863,6 +894,107 @@
         "Machine rates and shift patterns, then loss tolerance.",
         "Quality limits and the safety checklist wording.",
         "Remove the starter data nothing uses any more."
+      ]
+    },
+    {
+      "id": "approval-request",
+      "title": "Asking for approval and deciding a request",
+      "audience": "everyone",
+      "keywords": [
+        "approval",
+        "approve",
+        "request approval",
+        "reject",
+        "approver",
+        "sign off",
+        "decision",
+        "pending",
+        "todo"
+      ],
+      "route": "/app/css-approval-request",
+      "summary": "Some records, such as a production plan or a loss tolerance, need a named approver before they are final. You ask from the record, and the approver is told through a To Do.",
+      "steps": [
+        "Prepare the record and save it as a draft.",
+        "If an approval rule applies, a Request Approval button appears on the form. Press it and choose the approver (and an escalation approver if asked).",
+        "The approver gets a To Do and opens the Approval Request. They press Approve or Reject and must give a short reason.",
+        "The approver must be someone other than you and the record's owner. The system will not let you choose yourself.",
+        "If the approver does not act in time, the request is escalated to the next person. Its status shows where it is.",
+        "No Request Approval button? Then no rule applies to this record yet. Ask your administrator."
+      ]
+    },
+    {
+      "id": "approval-rules",
+      "title": "Setting up approval rules",
+      "audience": "admin",
+      "keywords": [
+        "approval rule",
+        "workflow rule",
+        "approver role",
+        "escalation",
+        "escalate",
+        "who approves",
+        "rule",
+        "approval policy"
+      ],
+      "route": "/app/css-approval-workflow-rule",
+      "summary": "A rule says which role must approve a type of record, for which company or unit, between which dates. No rules exist until you create them.",
+      "steps": [
+        "Open Approval Workflow Rules and create a new one.",
+        "Choose the document type, for example Production Plan or Loss Tolerance, and the role that must approve it.",
+        "Leave Company and Unit blank to cover everyone, or fill them in to narrow it. The most specific rule wins. Two equally specific rules at the same time are refused.",
+        "Set Valid From and Valid To. Optionally set an Escalation Role and the hours to wait before escalating.",
+        "Submit the rule. To change it later, cancel and amend it.",
+        "Make sure real people hold the approver role, or nobody can be chosen."
+      ]
+    },
+    {
+      "id": "approval-delegation",
+      "title": "Covering for an absent approver",
+      "audience": "admin",
+      "keywords": [
+        "delegation",
+        "delegate",
+        "absent",
+        "leave",
+        "holiday",
+        "replacement",
+        "cover",
+        "stand in",
+        "on behalf"
+      ],
+      "route": "/app/css-approval-delegation",
+      "summary": "A delegation lets a named person approve in place of another for a set period. It is recorded with a reason and who authorised it.",
+      "steps": [
+        "Open Approval Delegations and create a new one.",
+        "Choose the approver who is away, the replacement, the role and, if needed, the company and unit.",
+        "Set the dates and write the reason. Add who authorised it.",
+        "Submit it. While it is valid, the replacement can decide requests for that role and scope.",
+        "When the approver is back, let it expire or cancel it."
+      ]
+    },
+    {
+      "id": "plan-snapshot",
+      "title": "Frozen plans and older plans",
+      "audience": "admin",
+      "keywords": [
+        "snapshot",
+        "frozen",
+        "freeze",
+        "plan approval",
+        "hash",
+        "sha",
+        "legacy",
+        "old plan",
+        "amend",
+        "approved plan"
+      ],
+      "route": "/app/css-production-plan",
+      "summary": "When a Production Plan is approved, the settings it used are frozen in a verified snapshot, and each run links to it. A later change to a rate or limit cannot silently change old records.",
+      "steps": [
+        "Approve a plan as usual. The snapshot is created automatically and checked with a fingerprint.",
+        "Each manufacturing run records which approved snapshot it follows.",
+        "Plans approved before this feature are not reconstructed. Cancel and amend them before using them for new runs.",
+        "To change a plan, cancel and amend it. The old snapshot stays as history."
       ]
     }
   ]

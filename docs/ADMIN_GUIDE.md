@@ -30,9 +30,12 @@ This file is generated from `css_group_core/help_content.json`; edit that file, 
 12. **Attendance source**. Attendance Settings chooses where attendance comes from: the RMS fingerprint feed, this app, or both compared. You can switch it at any time.
 13. **Maintenance**. Maintenance Schedule sets how often each machine is serviced, by date or running hours. Overdue items show on the home page.
 14. **Reports**. Reports answer the common questions: downtime by reason, maintenance due, and how each run performed. You see all units.
-15. **The assistant**. Assistant Settings switches the assistant and its AI mode on or off, sets the hourly limit and lets you add notes about how your company works. Jobs it proposes always wait for your Confirm.
-16. **The written guide**. Guide holds the full administrator guide in plain words, searchable, with a Show me button on every topic.
-17. **Help is always here**. Press Help at the bottom of any page to ask the assistant a question, read the full administrator guide or take this tour again.
+15. **Approval rules**. Approval Workflow Rules say who must approve each kind of record, for which company or unit, and for which dates. Nothing is switched on until you create a rule. You can also set an escalation role and how many hours to wait.
+16. **Covering for an absent approver**. Approval Delegations name a replacement for an approver for a set period, with a reason. The replacement can then decide in their place, and the record shows who covered for whom.
+17. **Approval requests**. Approval Requests lists every request with its status: pending, escalated, approved or rejected, and who is responsible now. Overdue ones move up automatically.
+18. **The assistant**. Assistant Settings switches the assistant and its AI mode on or off, sets the hourly limit and lets you add notes about how your company works. Jobs it proposes always wait for your Confirm.
+19. **The written guide**. Guide holds the full administrator guide in plain words, searchable, with a Show me button on every topic.
+20. **Help is always here**. Press Help at the bottom of any page to ask the assistant a question, read the full administrator guide or take this tour again.
 
 ## How to do things
 
@@ -171,6 +174,7 @@ Limits, rates and substitutions need a named approver who is a different person 
 2. On the record, set Approved By to that person. Only they can submit it.
 3. The preparer cannot approve their own record. Administrator is the exception, as a break-glass account.
 4. Once real approvers exist, remove the CSS roles from the Administrator account.
+5. Then create an Approval Workflow Rule so the system asks for those approvals. See Setting up approval rules.
 
 Where: `/app/css-loss-tolerance`
 
@@ -288,3 +292,52 @@ Replace the starter placeholders with real figures in a sensible order. The syst
 6. Remove the starter data nothing uses any more.
 
 Where: `/app/css-starter-setup`
+
+### Asking for approval and deciding a request
+
+Some records, such as a production plan or a loss tolerance, need a named approver before they are final. You ask from the record, and the approver is told through a To Do.
+
+1. Prepare the record and save it as a draft.
+2. If an approval rule applies, a Request Approval button appears on the form. Press it and choose the approver (and an escalation approver if asked).
+3. The approver gets a To Do and opens the Approval Request. They press Approve or Reject and must give a short reason.
+4. The approver must be someone other than you and the record's owner. The system will not let you choose yourself.
+5. If the approver does not act in time, the request is escalated to the next person. Its status shows where it is.
+6. No Request Approval button? Then no rule applies to this record yet. Ask your administrator.
+
+Where: `/app/css-approval-request`
+
+### Setting up approval rules
+
+A rule says which role must approve a type of record, for which company or unit, between which dates. No rules exist until you create them.
+
+1. Open Approval Workflow Rules and create a new one.
+2. Choose the document type, for example Production Plan or Loss Tolerance, and the role that must approve it.
+3. Leave Company and Unit blank to cover everyone, or fill them in to narrow it. The most specific rule wins. Two equally specific rules at the same time are refused.
+4. Set Valid From and Valid To. Optionally set an Escalation Role and the hours to wait before escalating.
+5. Submit the rule. To change it later, cancel and amend it.
+6. Make sure real people hold the approver role, or nobody can be chosen.
+
+Where: `/app/css-approval-workflow-rule`
+
+### Covering for an absent approver
+
+A delegation lets a named person approve in place of another for a set period. It is recorded with a reason and who authorised it.
+
+1. Open Approval Delegations and create a new one.
+2. Choose the approver who is away, the replacement, the role and, if needed, the company and unit.
+3. Set the dates and write the reason. Add who authorised it.
+4. Submit it. While it is valid, the replacement can decide requests for that role and scope.
+5. When the approver is back, let it expire or cancel it.
+
+Where: `/app/css-approval-delegation`
+
+### Frozen plans and older plans
+
+When a Production Plan is approved, the settings it used are frozen in a verified snapshot, and each run links to it. A later change to a rate or limit cannot silently change old records.
+
+1. Approve a plan as usual. The snapshot is created automatically and checked with a fingerprint.
+2. Each manufacturing run records which approved snapshot it follows.
+3. Plans approved before this feature are not reconstructed. Cancel and amend them before using them for new runs.
+4. To change a plan, cancel and amend it. The old snapshot stays as history.
+
+Where: `/app/css-production-plan`
