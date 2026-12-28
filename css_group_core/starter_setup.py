@@ -517,6 +517,10 @@ def load_demo_run(company=None, commit=True):
 		_step(results, "Production calendar", cal_code)
 
 	plan_code = "STARTER-PLAN-FPP"
+	wip = frappe.db.get_value("Company", company, "default_wip_warehouse")
+	if not wip:
+		frappe.db.set_value("Company", company, "default_wip_warehouse", f"Work In Progress - {abbr}")
+
 	plan_name = frappe.db.get_value("CSS Production Plan", {"plan_code": plan_code}, "name")
 	if not plan_name:
 		plan = frappe.get_doc({"doctype": "CSS Production Plan", "plan_code": plan_code, "plan_name": "Starter practice plan (FPP)",
@@ -543,9 +547,6 @@ def load_demo_run(company=None, commit=True):
 	if erp_plan.docstatus == 0:
 		erp_plan.submit()
 	if not plan.erpnext_work_order:
-		wip = frappe.db.get_value("Company", company, "default_wip_warehouse")
-		if not wip:
-			frappe.db.set_value("Company", company, "default_wip_warehouse", f"Work In Progress - {abbr}")
 		plan_mod.create_draft_work_order(plan_name)
 		plan.reload()
 		_step(results, "Work Order", plan.erpnext_work_order)

@@ -23,6 +23,7 @@
   "approval_section",
   "approved_by",
   "approved_on",
+  "css_approval_request",
   "status",
   "amended_from"
  ],
@@ -147,6 +148,14 @@
    "fieldtype": "Datetime",
    "label": "Approved On",
    "read_only": 1
+  },
+  {
+   "fieldname": "css_approval_request",
+   "fieldtype": "Link",
+   "label": "CSS Approval Request",
+   "options": "CSS Approval Request",
+   "read_only": 1,
+   "no_copy": 1
   },
   {
    "default": "Draft",

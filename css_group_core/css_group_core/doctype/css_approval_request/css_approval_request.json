@@ -1,0 +1,309 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "autoname": "format:ARQ-{#####}",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "reference_section",
+    "reference_doctype",
+    "reference_name",
+    "workflow_rule",
+    "company",
+    "css_organizational_unit",
+    "source_owner",
+    "source_modified",
+    "request_section",
+    "requester",
+    "requested_on",
+    "due_on",
+    "approval_role",
+    "primary_approver",
+    "current_principal",
+    "current_approver",
+    "delegation",
+    "escalation_section",
+    "escalation_role",
+    "escalation_approver",
+    "current_approval_role",
+    "escalated_on",
+    "status",
+    "decision_section",
+    "decision_by",
+    "decision_on",
+    "delegated_from",
+    "decision_note"
+  ],
+  "fields": [
+    {
+      "fieldname": "reference_section",
+      "fieldtype": "Section Break",
+      "label": "Source Document"
+    },
+    {
+      "fieldname": "reference_doctype",
+      "fieldtype": "Link",
+      "label": "Document Type",
+      "options": "DocType",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "reference_name",
+      "fieldtype": "Dynamic Link",
+      "label": "Document",
+      "options": "reference_doctype",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "workflow_rule",
+      "fieldtype": "Link",
+      "label": "Workflow Rule",
+      "options": "CSS Approval Workflow Rule",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "Company",
+      "options": "Company",
+      "read_only": 1
+    },
+    {
+      "fieldname": "css_organizational_unit",
+      "fieldtype": "Link",
+      "label": "Organizational Unit",
+      "options": "CSS Organizational Unit",
+      "read_only": 1
+    },
+    {
+      "fieldname": "source_owner",
+      "fieldtype": "Link",
+      "label": "Source Document Owner",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "source_modified",
+      "fieldtype": "Data",
+      "label": "Source Modified Timestamp",
+      "read_only": 1
+    },
+    {
+      "fieldname": "request_section",
+      "fieldtype": "Section Break",
+      "label": "Approval Assignment"
+    },
+    {
+      "fieldname": "requester",
+      "fieldtype": "Link",
+      "label": "Requested By",
+      "options": "User",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "requested_on",
+      "fieldtype": "Datetime",
+      "label": "Requested On",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "due_on",
+      "fieldtype": "Datetime",
+      "label": "Escalation Due On",
+      "read_only": 1
+    },
+    {
+      "fieldname": "approval_role",
+      "fieldtype": "Link",
+      "label": "Required Approval Role",
+      "options": "Role",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "primary_approver",
+      "fieldtype": "Link",
+      "label": "Primary Approver",
+      "options": "User",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "current_principal",
+      "fieldtype": "Link",
+      "label": "Current Responsible Approver",
+      "options": "User",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "current_approver",
+      "fieldtype": "Link",
+      "label": "Current Assigned User",
+      "options": "User",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "delegation",
+      "fieldtype": "Link",
+      "label": "Active Delegation",
+      "options": "CSS Approval Delegation",
+      "read_only": 1
+    },
+    {
+      "fieldname": "escalation_section",
+      "fieldtype": "Section Break",
+      "label": "Escalation"
+    },
+    {
+      "fieldname": "escalation_role",
+      "fieldtype": "Link",
+      "label": "Escalation Role",
+      "options": "Role",
+      "read_only": 1
+    },
+    {
+      "fieldname": "escalation_approver",
+      "fieldtype": "Link",
+      "label": "Escalation Approver",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "current_approval_role",
+      "fieldtype": "Link",
+      "label": "Current Required Role",
+      "options": "Role",
+      "read_only": 1
+    },
+    {
+      "fieldname": "escalated_on",
+      "fieldtype": "Datetime",
+      "label": "Escalated On",
+      "read_only": 1
+    },
+    {
+      "default": "Pending",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Pending\nEscalated\nApproved\nRejected",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "decision_section",
+      "fieldtype": "Section Break",
+      "label": "Decision Audit"
+    },
+    {
+      "fieldname": "decision_by",
+      "fieldtype": "Link",
+      "label": "Decision By",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "decision_on",
+      "fieldtype": "Datetime",
+      "label": "Decision On",
+      "read_only": 1
+    },
+    {
+      "fieldname": "delegated_from",
+      "fieldtype": "Link",
+      "label": "Delegated From",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "decision_note",
+      "fieldtype": "Small Text",
+      "label": "Decision Reason",
+      "read_only": 1
+    }
+  ],
+  "icon": "check-square",
+  "module": "CSS Group Core",
+  "name": "CSS Approval Request",
+  "permissions": [
+    {
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "All"
+    },
+    {
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager"
+    },
+    {
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Core Manager"
+    },
+    {
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Production Planner"
+    },
+    {
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Production Approver"
+    },
+    {
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Capacity Approver"
+    },
+    {
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Reconciliation Approver"
+    },
+    {
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Quality Inspector"
+    },
+    {
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Quality Approver"
+    },
+    {
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Food Safety Manager"
+    },
+    {
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Safety Approver"
+    }
+  ],
+  "search_fields": "reference_doctype,reference_name,requester,primary_approver,current_approver,status",
+  "sort_field": "requested_on",
+  "sort_order": "DESC",
+  "title_field": "reference_name",
+  "track_changes": 1
+}

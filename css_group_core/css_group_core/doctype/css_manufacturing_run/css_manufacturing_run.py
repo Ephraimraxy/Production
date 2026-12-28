@@ -12,6 +12,7 @@ from css_group_core.manufacturing import OUTPUT_CATEGORIES
 from css_group_core.operations import build_run_kpis
 from css_group_core.substitution import unplanned_items
 from css_group_core.routing import get_approved_routing_for_plan
+from css_group_core.configuration_snapshot import parse_and_verify_snapshot
 
 
 SOURCE_PURPOSES = {
@@ -75,6 +76,13 @@ class CSSManufacturingRun(Document):
 		plan.check_permission("read")
 		if plan.docstatus != 1:
 			frappe.throw(_("Select an approved CSS Production Plan."))
+		try:
+			parse_and_verify_snapshot(
+				plan.configuration_snapshot, plan.configuration_snapshot_hash
+			)
+		except ValueError as error:
+			frappe.throw(_(str(error)))
+		self.configuration_snapshot_hash = plan.configuration_snapshot_hash
 		if not plan.erpnext_production_plan:
 			frappe.throw(_("Generate the linked ERPNext Production Plan before recording a run."))
 		production_plan = frappe.get_doc("Production Plan", plan.erpnext_production_plan)

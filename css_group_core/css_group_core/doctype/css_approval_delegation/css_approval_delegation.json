@@ -1,0 +1,169 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "autoname": "field:delegation_code",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "delegation_code",
+    "delegator",
+    "delegate",
+    "approval_role",
+    "scope_section",
+    "company",
+    "css_organizational_unit",
+    "effective_section",
+    "valid_from",
+    "valid_to",
+    "reason",
+    "approval_section",
+    "authorized_by",
+    "authorized_on",
+    "status",
+    "amended_from"
+  ],
+  "fields": [
+    {
+      "fieldname": "delegation_code",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Delegation Code",
+      "read_only_depends_on": "eval:!doc.__islocal",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "delegator",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Delegating Approver",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "delegate",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Replacement Approver",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "approval_role",
+      "fieldtype": "Link",
+      "label": "Approval Role",
+      "options": "Role",
+      "reqd": 1
+    },
+    {
+      "fieldname": "scope_section",
+      "fieldtype": "Section Break",
+      "label": "Delegation Scope"
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "label": "Company",
+      "options": "Company"
+    },
+    {
+      "fieldname": "css_organizational_unit",
+      "fieldtype": "Link",
+      "label": "Organizational Unit",
+      "options": "CSS Organizational Unit"
+    },
+    {
+      "fieldname": "effective_section",
+      "fieldtype": "Section Break",
+      "label": "Effective Period and Reason"
+    },
+    {
+      "fieldname": "valid_from",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Valid From",
+      "reqd": 1
+    },
+    {
+      "fieldname": "valid_to",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Valid To",
+      "reqd": 1
+    },
+    {
+      "fieldname": "reason",
+      "fieldtype": "Small Text",
+      "label": "Delegation Reason",
+      "reqd": 1
+    },
+    {
+      "fieldname": "approval_section",
+      "fieldtype": "Section Break",
+      "label": "Authorization Audit"
+    },
+    {
+      "fieldname": "authorized_by",
+      "fieldtype": "Link",
+      "label": "Authorized By",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "authorized_on",
+      "fieldtype": "Datetime",
+      "label": "Authorized On",
+      "read_only": 1
+    },
+    {
+      "default": "Draft",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Draft\nActive\nCancelled",
+      "read_only": 1
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "no_copy": 1,
+      "options": "CSS Approval Delegation",
+      "read_only": 1
+    }
+  ],
+  "icon": "user-check",
+  "is_submittable": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Approval Delegation",
+  "permissions": [
+    {
+      "amend": 1,
+      "cancel": 1,
+      "create": 1,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "submit": 1,
+      "write": 1
+    },
+    {
+      "amend": 1,
+      "cancel": 1,
+      "create": 1,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Core Manager",
+      "submit": 1,
+      "write": 1
+    }
+  ],
+  "search_fields": "delegation_code,delegator,delegate,approval_role,company,css_organizational_unit",
+  "sort_field": "valid_from",
+  "sort_order": "DESC",
+  "title_field": "delegation_code",
+  "track_changes": 1
+}

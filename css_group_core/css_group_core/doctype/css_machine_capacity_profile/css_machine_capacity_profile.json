@@ -21,6 +21,7 @@
     "required_operators_per_shift",
     "source_evidence",
     "is_active",
+    "css_approval_request",
     "amended_from",
     "ladder_section",
     "nameplate_rate_per_hour",
@@ -130,6 +131,14 @@
       "fieldtype": "Check",
       "in_list_view": 1,
       "label": "Active"
+    },
+    {
+      "fieldname": "css_approval_request",
+      "fieldtype": "Link",
+      "label": "CSS Approval Request",
+      "options": "CSS Approval Request",
+      "read_only": 1,
+      "no_copy": 1
     },
     {
       "fieldname": "amended_from",

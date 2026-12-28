@@ -1,0 +1,160 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "autoname": "field:rule_code",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "rule_code",
+    "reference_doctype",
+    "scope_section",
+    "company",
+    "css_organizational_unit",
+    "approval_role",
+    "effective_section",
+    "valid_from",
+    "valid_to",
+    "escalation_section",
+    "escalation_role",
+    "escalation_after_hours",
+    "approval_section",
+    "status",
+    "amended_from"
+  ],
+  "fields": [
+    {
+      "fieldname": "rule_code",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Rule Code",
+      "read_only_depends_on": "eval:!doc.__islocal",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "reference_doctype",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Approval Document Type",
+      "options": "CSS Food Safety Control Point\nCSS Loss Tolerance\nCSS Machine Capacity Profile\nCSS Production Plan\nCSS Production Routing Approval\nCSS Quality Batch Disposition\nCSS Quality Specification\nCSS Substitution Approval",
+      "reqd": 1
+    },
+    {
+      "fieldname": "scope_section",
+      "fieldtype": "Section Break",
+      "label": "Rule Scope"
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Company (blank means all)",
+      "options": "Company"
+    },
+    {
+      "fieldname": "css_organizational_unit",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Organizational Unit (blank means all)",
+      "options": "CSS Organizational Unit"
+    },
+    {
+      "fieldname": "approval_role",
+      "fieldtype": "Link",
+      "label": "Required Approver Role",
+      "options": "Role",
+      "reqd": 1
+    },
+    {
+      "fieldname": "effective_section",
+      "fieldtype": "Section Break",
+      "label": "Effective Period"
+    },
+    {
+      "fieldname": "valid_from",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Valid From",
+      "reqd": 1
+    },
+    {
+      "fieldname": "valid_to",
+      "fieldtype": "Date",
+      "in_list_view": 1,
+      "label": "Valid To",
+      "reqd": 1
+    },
+    {
+      "fieldname": "escalation_section",
+      "fieldtype": "Section Break",
+      "label": "Optional Escalation"
+    },
+    {
+      "fieldname": "escalation_role",
+      "fieldtype": "Link",
+      "label": "Escalation Role",
+      "options": "Role"
+    },
+    {
+      "fieldname": "escalation_after_hours",
+      "fieldtype": "Int",
+      "label": "Escalate After (hours)",
+      "description": "Leave both escalation fields blank to disable automatic escalation."
+    },
+    {
+      "fieldname": "approval_section",
+      "fieldtype": "Section Break",
+      "label": "Rule Status"
+    },
+    {
+      "default": "Draft",
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "in_list_view": 1,
+      "label": "Status",
+      "options": "Draft\nActive\nCancelled",
+      "read_only": 1
+    },
+    {
+      "fieldname": "amended_from",
+      "fieldtype": "Link",
+      "label": "Amended From",
+      "no_copy": 1,
+      "options": "CSS Approval Workflow Rule",
+      "read_only": 1
+    }
+  ],
+  "icon": "workflow",
+  "is_submittable": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Approval Workflow Rule",
+  "permissions": [
+    {
+      "amend": 1,
+      "cancel": 1,
+      "create": 1,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "System Manager",
+      "submit": 1,
+      "write": 1
+    },
+    {
+      "amend": 1,
+      "cancel": 1,
+      "create": 1,
+      "delete": 0,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Core Manager",
+      "submit": 1,
+      "write": 1
+    }
+  ],
+  "search_fields": "rule_code,reference_doctype,company,css_organizational_unit,approval_role",
+  "sort_field": "valid_from",
+  "sort_order": "DESC",
+  "title_field": "rule_code",
+  "track_changes": 1
+}

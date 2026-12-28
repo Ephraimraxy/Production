@@ -4,7 +4,7 @@
 **Update (2026-12-28):** later work added a labelled starter-data pack so the system can run before CSS supplies real figures (see `docs/STARTER_DATA_AND_RESET.md`). The inventory below is an earlier snapshot of the test site and the gaps it lists for real CSS data (unit and warehouse ownership, approvers, quality limits, machine rates, recipes) are still open  
 **Updated:** 2026-12-24
 
-This proposal is based on records previously inspected in the local Docker bench sites `cssgroup.localhost` and `restore-test.localhost`. These are not verified as production sites. No external live ERPNext environment was accessed. The Docker engine is unavailable in the current session, so current site schema and records could not be rechecked today.
+This proposal is based on records previously inspected in the local Docker bench sites `cssgroup.localhost` and `restore-test.localhost`. These are not verified as production sites. No external live ERPNext environment was accessed. The local Docker bench is available in this development session, but this implementation work did not revalidate the operational inventory or confirm the schema state on `cssgroup.localhost`.
 
 The selected target is `cssgroup.localhost` (local development). The actual facility/unit roster and Warehouse ownership/sharing remain unknown, so no organizational units or mappings have been created.
 
@@ -101,8 +101,12 @@ CSS Operations should provide or validate:
 
 ## Current go-live position
 
-**Not ready for live stock operations.** The earlier site inventory found no organizational-unit tree or warehouse mappings. Current site records and the latest share-field migration could not be rechecked because Docker is unavailable. Operational policy/data has not been supplied or approved. The 100-unit balance is being preserved pending reconciliation. No mappings, stock movements, or costing transactions were created during this inventory.
+**Not ready for live stock operations.** The earlier site inventory found no organizational-unit tree or warehouse mappings. Current site records and the latest share-field migration were not rechecked during this implementation. Operational policy/data has not been supplied or approved. The 100-unit balance is being preserved pending reconciliation. No mappings, stock movements, or costing transactions were created during this inventory.
 
-## Administrative configuration implementation status
+## Operational-readiness implementation status
 
-The current PR #6 branch is being expanded from a documentation-only proposal into an application change. Its first implementation slice adds administrator-managed organizational-unit types and parent rules, a role-restricted CSS Administration workspace, change reasons and Version-history tracking for structural edits, and a preview of descendant, operational-record, access-grant, and warehouse-share impact. These defaults provide a starting structure, not an asserted CSS organization. Integrated Frappe tests and GitHub CI are still required before this slice is considered verified. Native Workflow configuration is exposed through ERPNext; custom automatic delegation/escalation and effective-dated organization-tree snapshots remain future work.
+The local feature branch adds an integrity-checked configuration snapshot to each newly approved CSS Production Plan and ties manufacturing runs and linked ERPNext production documents to that snapshot. Older submitted plans are deliberately not reconstructed from current settings: they must be cancelled and amended before they can be used for new production runs.
+
+The branch also adds configurable approval rules, scoped delegations, approval requests, reasoned decisions, and hourly escalation. No rules or delegations are seeded or activated; CSS must configure approver roles, users, scopes, and escalation policy. Eleven focused Frappe tests pass, targeted DocType reload verified the new tables and source links, and GitHub CI passed asset build, fresh-site setup, previous-release upgrade migration, and the full app test suite. The local `bench migrate` on `css-test.localhost` did not finish because it stalled in orphan-DocType cleanup. A configured approver click-through and CSS policy/data acceptance are still required before use. This is not a production approval policy or external staging acceptance.
+
+Earlier administrative configuration work adds managed organizational-unit types and parent rules, a role-restricted CSS Administration workspace, change reasons and Version-history tracking for structural edits, and a preview of descendant, operational-record, access-grant, and warehouse-share impact. These are configuration tools, not an asserted CSS organization. Effective-dated organizational-tree snapshots remain future work.
