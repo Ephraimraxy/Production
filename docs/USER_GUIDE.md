@@ -120,3 +120,16 @@ The Help button at the bottom right opens the assistant, the written guide and t
 4. Choose Read the guide for the full written guide.
 
 Where: `/app/css-guide`
+
+### Asking for approval and deciding a request
+
+Some records, such as a production plan or a loss tolerance, need a named approver before they are final. You ask from the record, and the approver is told through a To Do.
+
+1. Prepare the record and save it as a draft.
+2. If an approval rule applies, a Request Approval button appears on the form. Press it and choose the approver (and an escalation approver if asked).
+3. The approver gets a To Do and opens the Approval Request. They press Approve or Reject and must give a short reason.
+4. The approver must be someone other than you and the record's owner. The system will not let you choose yourself.
+5. If the approver does not act in time, the request is escalated to the next person. Its status shows where it is.
+6. No Request Approval button? Then no rule applies to this record yet. Ask your administrator.
+
+Where: `/app/css-approval-request`

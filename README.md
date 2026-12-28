@@ -256,7 +256,8 @@ remove the unused ones with one button. See [docs/STARTER_DATA_AND_RESET.md](doc
 organizational units and access scoping; production calendar, shift patterns, capacity profiles and plans; manufacturing runs and
 reconciliation; downtime and offline phone entry with supervisor review; quality, food safety, maintenance and safety records;
 loss tolerance and substitution approval; reports and home-page KPI cards; the RMS attendance feed (push) with an admin source switch;
-labelled starter data with a practice run through the real ERPNext chain; guided tour, written guides, Help assistant; role-based sign-in pages.
+labelled starter data with a practice run through the real ERPNext chain; guided tour, written guides, Help assistant; role-based sign-in pages;
+configurable approval rules with delegation, escalation and frozen (fingerprinted) plan snapshots (no rules are preconfigured; CSS must supply its approval policy).
 
 **Placeholder, not real CSS data:** everything loaded by Starter Setup is labelled STARTER. The practice run proves the chain works;
 it is not a real CSS production run.
@@ -264,7 +265,7 @@ it is not a real CSS production run.
 **Not done:**
 * No live deployment and no staging server; the RMS attendance link has not been run against the real RMS database.
 * Real CSS data: units and warehouse owners, approvers, quality limits, machine rates and recipes.
-* Approval delegation and automatic escalation; effective-dated configuration revisions (today a locked record is changed by cancel and amend).
+* Real approval policy (who approves what) is not configured; clean-install and upgrade acceptance of the approvals feature is still outstanding. Other configuration (rates, limits) is still changed by cancel and amend, not by effective-dated revisions.
 * A richer management dashboard (trend charts, drill-downs, group-wide view); KPI definitions still need CSS sign-off.
 * Printed-form layouts; the contact email is still a placeholder.
 
