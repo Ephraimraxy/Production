@@ -5,7 +5,9 @@
 **Scope:** source-level review of permissions, management reporting, quality release controls, maintenance/safety events, batch genealogy, installation hooks and test coverage.
 **Method:** GitHub source inspection plus the local runtime verification recorded below. This is not a penetration test or production acceptance.
 
-**Release state update (2026-12-24):** PR #5 merged to `main` at `0c52b31`. Its CI run `51376248952` and post-merge `main` run `51378580769` passed, resolving the Spare Part Watch legacy-fixture failure described below. PR #6 is a separate open draft containing an unapproved operational-readiness proposal; it does not change application code.
+**Release state update (2026-12-24):** PR #5 merged to `main` at `0c52b31`. Its CI run `51376248952` and post-merge `main` run `51378580769` passed, resolving the Spare Part Watch legacy-fixture failure described below.
+
+**Status update (2026-12-28):** PR #6 (the dynamic administration centre) has since merged, and so have PRs #7 to #12: security hardening and KPI reports and cards (#7), the dark-blue restyle and labelled starter data with a practice run (#8), role-based and CSS-branded login pages (#9, #10), and the guided tour, plain-language guides, Help assistant and administrator "sign in as" (#11, #12). Every merged pull request had a passing `tests` check. The sections below describe the code at the time of each review and are kept as history. See "Current status" in `README.md` for what is done, what is placeholder data and what is still open.
 
 ## Release-candidate verification update — 2026-12-23
 
