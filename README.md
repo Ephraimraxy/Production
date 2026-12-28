@@ -233,3 +233,19 @@ Still to do: connect and schedule the feed on the RMS host, the real contact ema
 Units, warehouse owners, quality limits, machine rates, approvers and recipes are not supplied yet, so the app ships editable
 `STARTER` placeholders plus a practice run through the real chain. Admin can change or replace any of them at any time and can
 remove the unused ones with one button. See [docs/STARTER_DATA_AND_RESET.md](docs/STARTER_DATA_AND_RESET.md).
+
+## Guided tour, written guides and the Help assistant
+
+* **First-time tour.** Everyone who signs in sees a short spotlight tour once. Administrators get an administrator tour,
+  everyone else a user tour. It can be repeated any time from the **Help** button (bottom right).
+* **Written guides in plain words.** [Administrator guide](docs/ADMIN_GUIDE.md) and [User guide](docs/USER_GUIDE.md), also inside the app
+  (**CSS Guide**). Both are generated from `css_group_core/help_content.json`, which also feeds the tour and the assistant, so they cannot
+  disagree. After editing that file run `bench --site <site> execute css_group_core.help_center.render_guides`; a test fails if the
+  guides are out of date.
+* **Assistant.** Works with no setup from the built-in guide. An administrator can switch on AI mode in **CSS Assistant Settings**
+  (API key stored encrypted). Whether someone is an administrator is decided on the server. Jobs (load or remove starter data,
+  change the attendance source, add or switch off a downtime reason) are only proposed; they run after a Confirm click and the server
+  checks the role again.
+* **Sign in pages.** `/css-user-login` for staff (never links to the administrator page) and `/css-admin-login` for administrators.
+  After the administrator signs in they choose "Myself" or any enrolled person to act as (Frappe's recorded impersonation: a reason is logged
+  and the person is notified). The list of people is only built for a signed-in administrator, never on a public page.

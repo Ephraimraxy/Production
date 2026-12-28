@@ -7,27 +7,88 @@
 	<link rel="stylesheet" href="/assets/css_group_core/css/css-login.css">
 </head>
 <body class="css-login css-admin-login">
-	<main class="login-shell">
-		<section class="login-hero">
-			<img src="/assets/css_group_core/images/css-group-logo.png" alt="CSS" class="brand-logo">
-			<div>
-				<p class="eyebrow">CSS Production Suite</p>
-				<h1>Administrator Control</h1>
-				<p>Manage users, organizational structure, production configuration and company-wide approvals.</p>
+	<main class="css-auth-card" aria-label="CSS Production Suite account access">
+		<section class="css-auth-panel" aria-label="CSS Production Suite">
+			<div class="css-auth-head">
+				<img src="/assets/css_group_core/images/css-group-logo-white.png" alt="CSS Group" class="css-auth-logo">
+				<div>
+					<p>CSS Production Suite</p>
+					<span>Administrator access</span>
+				</div>
+			</div>
+			<div class="css-auth-illustration">
+				<div class="grid-lines"></div>
+				<div class="illustration-copy">
+					<h1 id="panel-title">Run the system,<br>your way</h1>
+					<p id="panel-subtitle">Structure, people, limits and approvals in one place.</p>
+				</div>
+				<div class="operation-board" aria-hidden="true">
+					<div class="board-level level-top"><span></span><span></span><span></span></div>
+					<div class="board-level level-main">
+						<div class="operator"><span class="operator-head"></span><span class="operator-body"></span></div>
+						<div class="machine"><span></span><span></span><span></span></div>
+					</div>
+					<div class="board-base"></div>
+				</div>
+				<div class="gear gear-one" aria-hidden="true"></div>
+				<div class="gear gear-two" aria-hidden="true"></div>
 			</div>
 		</section>
-		<section class="login-card" aria-labelledby="login-title">
-			<p class="role-label">Administrator access</p>
-			<h2 id="login-title">Sign in to CSS Administration</h2>
-			<form id="cssLoginForm">
-				<label for="user">Username or email</label>
-				<input id="user" name="usr" type="text" autocomplete="username" required>
-				<label for="password">Password</label>
-				<input id="password" name="pwd" type="password" autocomplete="current-password" required>
-				<button type="submit" id="submitLogin">Sign in as administrator</button>
-				<p id="loginMessage" class="login-message" role="alert" aria-live="polite"></p>
-			</form>
-			<a class="user-link" href="/css-user-login">Need the operator or specialist login?</a>
+
+		<section class="css-auth-form-panel">
+			<div class="auth-form-wrap">
+				{% if step == "choose" %}
+				<p class="role-label">Administrator access</p>
+				<h2>Welcome, {{ me }}</h2>
+				<p class="auth-intro">Choose who to sign in as.</p>
+				<div class="css-auth-form">
+					<div>
+						<label for="signinAs">Sign in as</label>
+						<div class="input-wrap">
+							<select id="signinAs" data-csrf="{{ csrf_token }}">
+								<option value="">Myself (administrator)</option>
+								{% for u in users %}
+								<option value="{{ u.name }}">{{ u.full_name or u.name }} ({{ u.name }})</option>
+								{% endfor %}
+							</select>
+						</div>
+					</div>
+					<p class="auth-intro">Choosing a person shows you the system exactly as they see it, with their access. It is recorded and they are told.</p>
+					<button type="button" id="signinGo">Continue</button>
+					<p id="loginMessage" class="login-message" role="alert" aria-live="polite"></p>
+				</div>
+				<div class="auth-footer"><button type="button" id="signinOut" class="text-action">Sign out</button></div>
+				{% elif step == "denied" %}
+				<p class="role-label">Administrator access</p>
+				<h2>Not an administrator</h2>
+				<p class="auth-intro">This account cannot use the administrator page. Please use the staff sign in.</p>
+				<div class="css-auth-form"><button type="button" id="signinOut">Sign out</button></div>
+				<div class="auth-footer"><a class="text-action" href="/css-user-login">Staff sign in</a></div>
+				{% else %}
+				<p class="role-label">Administrator access</p>
+				<h2>Administrator</h2>
+				<p class="auth-intro">Sign in with your administrator account.</p>
+				<form id="cssLoginForm" class="css-auth-form" novalidate>
+					<div>
+						<label for="user">Email</label>
+						<div class="input-wrap">
+							<input id="user" name="usr" type="text" autocomplete="username" placeholder="Enter your email" required>
+							<span class="input-icon mail-icon" aria-hidden="true"></span>
+						</div>
+					</div>
+					<div>
+						<label for="password">Password</label>
+						<div class="input-wrap">
+							<input id="password" name="pwd" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+							<span class="input-icon lock-icon" aria-hidden="true"></span>
+						</div>
+					</div>
+					<button type="submit" id="submitLogin">Sign in as administrator</button>
+					<p id="loginMessage" class="login-message" role="alert" aria-live="polite"></p>
+				</form>
+				<div class="auth-footer"><a class="text-action" href="/css-user-login">Staff sign in</a></div>
+				{% endif %}
+			</div>
 		</section>
 	</main>
 	<script src="/assets/css_group_core/js/css-login.js"></script>

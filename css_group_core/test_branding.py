@@ -93,10 +93,9 @@ class TestBranding(unittest.TestCase):
 	def test_login_page_is_styled(self):
 		css = _read("public", "css", "css_group_core.css")
 		self.assertIn(".page-card-head::before", css)
-		self.assertIn("css-group-logo.png", css)
-		self.assertIn("login-poster.webp", css)
+		self.assertIn("css-login-panel", css)  # blue panel on the left carries the logo
+		self.assertIn("css-group-logo-white.png", _read("public", "js", "login_portal.js"))
 		self.assertNotIn("#206e33", css)  # the green belongs to the other site
-		self.assertIn("background: transparent url", css)
 
 	def test_logo_has_no_white_plate_in_login_or_dashboard(self):
 		login_css = _read("public", "css", "css-login.css")
