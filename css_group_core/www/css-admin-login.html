@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>CSS Administrator Login</title>
+	<link rel="stylesheet" href="/assets/css_group_core/css/css-login.css">
+</head>
+<body class="css-login css-admin-login">
+	<main class="login-shell">
+		<section class="login-hero">
+			<img src="/assets/css_group_core/images/css-group-logo.png" alt="CSS" class="brand-logo">
+			<div>
+				<p class="eyebrow">CSS Production Suite</p>
+				<h1>Administrator Control</h1>
+				<p>Manage users, organizational structure, production configuration and company-wide approvals.</p>
+			</div>
+		</section>
+		<section class="login-card" aria-labelledby="login-title">
+			<p class="role-label">Administrator access</p>
+			<h2 id="login-title">Sign in to CSS Administration</h2>
+			<form id="cssLoginForm">
+				<label for="user">Username or email</label>
+				<input id="user" name="usr" type="text" autocomplete="username" required>
+				<label for="password">Password</label>
+				<input id="password" name="pwd" type="password" autocomplete="current-password" required>
+				<button type="submit" id="submitLogin">Sign in as administrator</button>
+				<p id="loginMessage" class="login-message" role="alert" aria-live="polite"></p>
+			</form>
+			<a class="user-link" href="/css-user-login">Need the operator or specialist login?</a>
+		</section>
+	</main>
+	<script src="/assets/css_group_core/js/css-login.js"></script>
+</body>
+</html>

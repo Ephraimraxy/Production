@@ -17,6 +17,20 @@ def _block(css, selector_start):
 
 
 class TestBranding(unittest.TestCase):
+	def test_separate_admin_and_user_login_routes_exist(self):
+		admin = _read("www", "css-admin-login.html")
+		user = _read("www", "css-user-login.html")
+		css = _read("public", "css", "css-login.css")
+		js = _read("public", "js", "css-login.js")
+		for needle in ("CSS Administrator", "Sign in as administrator", "/css-user-login"):
+			self.assertIn(needle, admin)
+		for needle in ("CSS User", "Sign in to operations", "/css-admin-login"):
+			self.assertIn(needle, user)
+		for needle in ("@media (max-width: 760px)", ".login-shell", ".login-card"):
+			self.assertIn(needle, css)
+		for needle in ("css-admin-login", "resolve_css_login", "/api/method/login"):
+			self.assertIn(needle, js)
+
 	def test_role_landing_pages_and_suite_branding_are_configured(self):
 		hooks = _read("hooks.py")
 		for needle in (
