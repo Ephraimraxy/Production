@@ -1,5 +1,6 @@
 (function () {
 	const CSS_LOGO = "/assets/css_group_core/images/css-group-logo.png";
+	const CSS_LOGO_ON_BLUE = "/assets/css_group_core/images/css-group-logo-white.png"; /* inside the blue sidebar */
 	const CSS_TITLE = "CSS Production Suite";
 
 	function isAdmin() {
@@ -31,9 +32,11 @@
 				src.includes("erpnext") ||
 				src.includes("frappe") ||
 				src.includes("splash") ||
-				img.classList.contains("app-logo")
+				img.classList.contains("app-logo") ||
+				img.closest(".sidebar-header")
 			) {
-				if (src !== CSS_LOGO) img.setAttribute("src", CSS_LOGO); /* only when different, or the observer re-triggers itself forever */
+				const wanted = img.closest(".body-sidebar") ? CSS_LOGO_ON_BLUE : CSS_LOGO;
+				if (src !== wanted) img.setAttribute("src", wanted); /* only when different, or the observer re-triggers itself forever */
 			}
 		});
 	}

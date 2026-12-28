@@ -503,3 +503,29 @@ body:is([data-path="login"], [data-path="admin-login"]) .for-login .page-card {
 .css-admin-btn { width: 100%; min-height: 44px; border: 0; border-radius: 0.5rem; background: #14357a; color: #fff; font-weight: 600; cursor: pointer; }
 .css-admin-btn:disabled { opacity: 0.6; }
 .css-admin-link { display: block; text-align: center; margin-top: 14px; font-size: 0.85rem; }
+
+/* Sidebar logo: no white box, the white logo sits straight on the blue */
+.body-sidebar .header-logo,
+.body-sidebar .header-logo img,
+.body-sidebar .sidebar-header img {
+	background: transparent !important;
+	border-radius: 0 !important;
+	padding: 0 !important;
+	box-shadow: none !important;
+}
+
+.body-sidebar .header-logo img,
+.body-sidebar .sidebar-header img {
+	width: auto !important;
+	height: 24px !important;
+	max-width: 46px;
+	object-fit: contain;
+}
+
+.body-sidebar .header-logo {
+	width: auto !important;
+	min-width: 0;
+	overflow: visible !important;
+	display: flex;
+	align-items: center;
+}
