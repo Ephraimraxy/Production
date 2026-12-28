@@ -15,43 +15,111 @@
       {
         "id": "home",
         "title": "Your home page",
-        "body": "CSS Operations is your home page. Every tool you need is listed here in groups: planning, production, materials and quality, equipment, and safety.",
-        "target": {"text": "CSS Operations", "scope": "sidebar"},
+        "body": "Operations is your home page. Every tool you can use is listed in groups on the right, and in the menu on the left. If you cannot see something, you have not been given access to it yet.",
+        "target": {
+          "text": "Operations",
+          "scope": "sidebar"
+        },
+        "route": "/app/css-operations"
+      },
+      {
+        "id": "numbers",
+        "title": "The numbers at a glance",
+        "body": "The cards at the bottom of the home page show what needs attention: maintenance that is overdue, runs with warnings, and hours lost to downtime in the last 30 days.",
+        "target": {
+          "text": "Open Maintenance Overdue",
+          "scope": "page"
+        },
         "route": "/app/css-operations"
       },
       {
         "id": "runs",
         "title": "Production runs",
-        "body": "A run is one shift on one machine. Open CSS Manufacturing Run to see what was planned, what was made and how much time was lost.",
-        "target": {"text": "CSS Manufacturing Run", "scope": "page"},
+        "body": "A run is one shift on one machine. Open Manufacturing Run to see what was planned, what was made, the downtime and the efficiency score.",
+        "target": {
+          "text": "Manufacturing Run",
+          "scope": "page"
+        },
         "route": "/app/css-operations"
       },
       {
         "id": "phone",
         "title": "Entering data from the floor",
-        "body": "On a phone, open the Phone Entry page. It works with no signal: entries are saved on the phone and sent when the network returns.",
-        "target": {"text": "CSS Offline Entry", "scope": "page"},
+        "body": "On a phone, open the Phone Entry page (your address followed by /css-entry). It works with no signal: entries wait on the phone and are sent when the network returns.",
+        "target": {
+          "text": "Offline Entry",
+          "scope": "page"
+        },
         "route": "/app/css-operations"
       },
       {
-        "id": "reports",
-        "title": "Reports",
-        "body": "Reports turn the entries into answers: downtime by reason, maintenance that is due, and how each run performed. Open the Reports list in the sidebar.",
-        "target": {"text": "Reports", "scope": "sidebar"},
+        "id": "attendance",
+        "title": "Attendance",
+        "body": "Attendance Record shows who worked and for how long. Supervisors add anything that is missing from the phone page.",
+        "target": {
+          "text": "Attendance Record",
+          "scope": "page"
+        },
+        "route": "/app/css-operations"
+      },
+      {
+        "id": "recon",
+        "title": "Reconciliation",
+        "body": "Production Reconciliation checks that what went in equals what came out plus what is explained as waste. Anything above the allowed loss is flagged.",
+        "target": {
+          "text": "Production Reconciliation",
+          "scope": "page"
+        },
+        "route": "/app/css-operations"
+      },
+      {
+        "id": "quality",
+        "title": "Quality checks",
+        "body": "Quality Inspection records the checks on a product against its limits. Quality Action tracks what is done about a failure.",
+        "target": {
+          "text": "Quality Inspection",
+          "scope": "page"
+        },
+        "route": "/app/css-operations"
+      },
+      {
+        "id": "maintenance",
+        "title": "Equipment and maintenance",
+        "body": "Maintenance Event shows service work and what is due. Report a breakdown here so it is planned and not forgotten.",
+        "target": {
+          "text": "Maintenance Event",
+          "scope": "page"
+        },
         "route": "/app/css-operations"
       },
       {
         "id": "safety",
         "title": "Safety",
-        "body": "Safety inspections and incidents are recorded here. Report any accident or near miss straight away so the safety officer can follow up.",
-        "target": {"text": "CSS Safety Inspection", "scope": "page"},
+        "body": "Safety Inspection follows a checklist and flags failed items for the safety officer. Report any accident or near miss straight away.",
+        "target": {
+          "text": "Safety Inspection",
+          "scope": "page"
+        },
+        "route": "/app/css-operations"
+      },
+      {
+        "id": "reports",
+        "title": "Reports",
+        "body": "Reports turn the entries into answers: where time is lost, what maintenance is due, and how each run performed. Open Reports in the left menu.",
+        "target": {
+          "text": "Reports",
+          "scope": "sidebar"
+        },
         "route": "/app/css-operations"
       },
       {
         "id": "help",
         "title": "Help is always here",
-        "body": "Press Help at the bottom of any page to ask the assistant a question, read the guide or take this tour again.",
-        "target": {"selector": ".css-help-fab", "scope": "help"},
+        "body": "Press Help at the bottom of any page to ask the assistant a question, read the written guide or take this tour again.",
+        "target": {
+          "selector": ".css-help-fab",
+          "scope": "help"
+        },
         "route": null
       }
     ],
@@ -59,50 +127,171 @@
       {
         "id": "home",
         "title": "Your home page",
-        "body": "CSS Operations is the home page for everyone. As administrator you can open every group on it, and change what each person sees.",
-        "target": {"text": "CSS Operations", "scope": "sidebar"},
+        "body": "Operations is the home page for everyone. As administrator you can open every group on it and decide what each person sees.",
+        "target": {
+          "text": "Operations",
+          "scope": "sidebar"
+        },
+        "route": "/app/css-operations"
+      },
+      {
+        "id": "numbers",
+        "title": "The numbers at a glance",
+        "body": "These cards show overdue maintenance, runs with warnings and downtime hours. Click one to see the records behind it.",
+        "target": {
+          "text": "Open Maintenance Overdue",
+          "scope": "page"
+        },
         "route": "/app/css-operations"
       },
       {
         "id": "starter",
         "title": "Starter data",
-        "body": "Start here on a new site. CSS Starter Setup fills in placeholder units, machines, limits and a practice run so the system works today. Every placeholder can be edited or removed.",
-        "target": {"text": "CSS Starter Setup", "scope": "page"},
+        "body": "Start here on a new site. Starter Setup fills in placeholder units, machines, limits and a practice run so the system works today. Every placeholder can be edited or removed.",
+        "target": {
+          "text": "Starter Setup",
+          "scope": "page"
+        },
         "route": "/app/css-operations"
       },
       {
         "id": "structure",
-        "title": "Company structure",
-        "body": "CSS Organizational Unit is your company tree: group, company, factory, production unit. It decides who sees which records, and which warehouse belongs to which unit.",
-        "target": {"text": "CSS Organizational Unit Access", "scope": "page"},
+        "title": "Company structure and who sees what",
+        "body": "Organizational Unit Access gives each person the units they work in. Units form your company tree: group, company, factory, production unit. People only see records from their units.",
+        "target": {
+          "text": "Organizational Unit Access",
+          "scope": "page"
+        },
         "route": "/app/css-operations"
       },
       {
         "id": "limits",
-        "title": "Limits and rates",
-        "body": "Loss tolerance, machine rates, shift patterns and quality limits live in the Planning and Quality groups. Change a locked record by cancelling and amending it.",
-        "target": {"text": "CSS Loss Tolerance", "scope": "page"},
+        "title": "Loss tolerance",
+        "body": "Loss Tolerance is the percentage of material the factory accepts losing. Losses above it are flagged. Only administrators set it. To change a locked record, cancel and amend it.",
+        "target": {
+          "text": "Loss Tolerance",
+          "scope": "page"
+        },
+        "route": "/app/css-operations"
+      },
+      {
+        "id": "rates",
+        "title": "Machine rates",
+        "body": "Machine Capacity Profile says how fast each machine runs, how available it is and how many operators it needs. Plans and efficiency scores use it.",
+        "target": {
+          "text": "Machine Capacity Profile",
+          "scope": "page"
+        },
+        "route": "/app/css-operations"
+      },
+      {
+        "id": "shifts",
+        "title": "Shift patterns",
+        "body": "Production Shift Pattern sets the start and end of each shift for a unit. Plans use these to build the schedule.",
+        "target": {
+          "text": "Production Shift Pattern",
+          "scope": "page"
+        },
+        "route": "/app/css-operations"
+      },
+      {
+        "id": "plan",
+        "title": "Planning",
+        "body": "Production Plan turns demand into scheduled runs on the shifts and machines you set up above.",
+        "target": {
+          "text": "Production Plan",
+          "scope": "page"
+        },
+        "route": "/app/css-operations"
+      },
+      {
+        "id": "reasons",
+        "title": "Downtime reasons",
+        "body": "Downtime Reason is the drop-down people pick from when a machine stops. Add reasons, or switch one off without losing its history.",
+        "target": {
+          "text": "Downtime Reason",
+          "scope": "page"
+        },
+        "route": "/app/css-operations"
+      },
+      {
+        "id": "quality",
+        "title": "Quality limits",
+        "body": "Quality Specification lists the inspections each product must pass, using inspection templates that hold the limits.",
+        "target": {
+          "text": "Quality Specification",
+          "scope": "page"
+        },
+        "route": "/app/css-operations"
+      },
+      {
+        "id": "phone",
+        "title": "Reviewing phone entries",
+        "body": "Entries from the phone page land in Offline Entry. Review them, apply the good ones to the run or attendance, and reject wrong ones with a reason.",
+        "target": {
+          "text": "Offline Entry",
+          "scope": "page"
+        },
         "route": "/app/css-operations"
       },
       {
         "id": "attendance",
         "title": "Attendance source",
-        "body": "CSS Attendance Settings chooses where attendance comes from: the RMS fingerprint feed, this app, or both compared. You can switch it at any time.",
-        "target": {"text": "CSS Attendance Settings", "scope": "page"},
+        "body": "Attendance Settings chooses where attendance comes from: the RMS fingerprint feed, this app, or both compared. You can switch it at any time.",
+        "target": {
+          "text": "Attendance Settings",
+          "scope": "page"
+        },
+        "route": "/app/css-operations"
+      },
+      {
+        "id": "maintenance",
+        "title": "Maintenance",
+        "body": "Maintenance Schedule sets how often each machine is serviced, by date or running hours. Overdue items show on the home page.",
+        "target": {
+          "text": "Maintenance Schedule",
+          "scope": "page"
+        },
+        "route": "/app/css-operations"
+      },
+      {
+        "id": "reports",
+        "title": "Reports",
+        "body": "Reports answer the common questions: downtime by reason, maintenance due, and how each run performed. You see all units.",
+        "target": {
+          "text": "Reports",
+          "scope": "sidebar"
+        },
         "route": "/app/css-operations"
       },
       {
         "id": "assistant",
         "title": "The assistant",
-        "body": "The assistant answers questions and can do some admin jobs for you, always asking first. Switch on its AI mode and set its limits under CSS Assistant Settings.",
-        "target": {"text": "CSS Assistant Settings", "scope": "page"},
+        "body": "Assistant Settings switches the assistant and its AI mode on or off, sets the hourly limit and lets you add notes about how your company works. Jobs it proposes always wait for your Confirm.",
+        "target": {
+          "text": "Assistant Settings",
+          "scope": "page"
+        },
+        "route": "/app/css-operations"
+      },
+      {
+        "id": "guide",
+        "title": "The written guide",
+        "body": "Guide holds the full administrator guide in plain words, searchable, with a Show me button on every topic.",
+        "target": {
+          "text": "Guide",
+          "scope": "page"
+        },
         "route": "/app/css-operations"
       },
       {
         "id": "help",
         "title": "Help is always here",
-        "body": "Press Help at the bottom of any page to ask the assistant, read the full administrator guide or take this tour again.",
-        "target": {"selector": ".css-help-fab", "scope": "help"},
+        "body": "Press Help at the bottom of any page to ask the assistant a question, read the full administrator guide or take this tour again.",
+        "target": {
+          "selector": ".css-help-fab",
+          "scope": "help"
+        },
         "route": null
       }
     ]
@@ -120,21 +309,55 @@
     ]
   },
   "glossary": [
-    {"term": "Run", "meaning": "One shift on one machine, with what was planned, made, lost and why."},
-    {"term": "Downtime", "meaning": "Time a machine was stopped when it should have been working. Always recorded with a reason from a drop-down."},
-    {"term": "OEE", "meaning": "A single score for how well a machine was used: how long it ran, how fast it ran, and how much of what it made was good. 100 percent is perfect."},
-    {"term": "Loss tolerance", "meaning": "How much material the factory accepts losing in normal work, as a percentage. Losses above it are flagged."},
-    {"term": "Reconciliation", "meaning": "Checking that what went in equals what came out plus what is explained as waste."},
-    {"term": "Unit", "meaning": "A place in the company tree, such as a factory or a production line. People only see the units they have been given."},
-    {"term": "Approver", "meaning": "The named person who signs off a limit, a rate or a substitution. They must be someone other than the person who prepared it."},
-    {"term": "Starter data", "meaning": "Placeholder records that make the system work before the real figures are known. Everything is labelled STARTER and can be edited or removed."}
+    {
+      "term": "Run",
+      "meaning": "One shift on one machine, with what was planned, made, lost and why."
+    },
+    {
+      "term": "Downtime",
+      "meaning": "Time a machine was stopped when it should have been working. Always recorded with a reason from a drop-down."
+    },
+    {
+      "term": "OEE",
+      "meaning": "A single score for how well a machine was used: how long it ran, how fast it ran, and how much of what it made was good. 100 percent is perfect."
+    },
+    {
+      "term": "Loss tolerance",
+      "meaning": "How much material the factory accepts losing in normal work, as a percentage. Losses above it are flagged."
+    },
+    {
+      "term": "Reconciliation",
+      "meaning": "Checking that what went in equals what came out plus what is explained as waste."
+    },
+    {
+      "term": "Unit",
+      "meaning": "A place in the company tree, such as a factory or a production line. People only see the units they have been given."
+    },
+    {
+      "term": "Approver",
+      "meaning": "The named person who signs off a limit, a rate or a substitution. They must be someone other than the person who prepared it."
+    },
+    {
+      "term": "Starter data",
+      "meaning": "Placeholder records that make the system work before the real figures are known. Everything is labelled STARTER and can be edited or removed."
+    }
   ],
   "topics": [
     {
       "id": "home",
       "title": "Finding your way around",
       "audience": "everyone",
-      "keywords": ["home", "menu", "sidebar", "navigate", "find", "where", "start", "workspace", "operations"],
+      "keywords": [
+        "home",
+        "menu",
+        "sidebar",
+        "navigate",
+        "find",
+        "where",
+        "start",
+        "workspace",
+        "operations"
+      ],
       "route": "/app/css-operations",
       "summary": "CSS Operations is the home page. The left menu lists everything you can open; the cards on the home page group the same tools by job.",
       "steps": [
@@ -148,7 +371,17 @@
       "id": "phone-entry",
       "title": "Entering data from a phone, even with no signal",
       "audience": "everyone",
-      "keywords": ["phone", "mobile", "offline", "entry", "signal", "network", "floor", "supervisor", "css-entry"],
+      "keywords": [
+        "phone",
+        "mobile",
+        "offline",
+        "entry",
+        "signal",
+        "network",
+        "floor",
+        "supervisor",
+        "css-entry"
+      ],
       "route": "/css-entry",
       "summary": "The Phone Entry page lets supervisors record downtime and attendance on a phone. Entries are saved on the phone and sent automatically when there is signal.",
       "steps": [
@@ -163,7 +396,17 @@
       "id": "log-downtime",
       "title": "Recording downtime",
       "audience": "everyone",
-      "keywords": ["downtime", "stop", "stopped", "breakdown", "power", "reason", "minutes", "machine stopped", "record"],
+      "keywords": [
+        "downtime",
+        "stop",
+        "stopped",
+        "breakdown",
+        "power",
+        "reason",
+        "minutes",
+        "machine stopped",
+        "record"
+      ],
       "route": "/css-entry",
       "summary": "Every machine stop is recorded with a reason from a fixed list, the minutes lost, and a short note. The list is set by the administrator.",
       "steps": [
@@ -178,7 +421,17 @@
       "id": "production-run",
       "title": "Reading a production run",
       "audience": "everyone",
-      "keywords": ["run", "shift", "production run", "output", "oee", "availability", "performance", "quality", "manufacturing"],
+      "keywords": [
+        "run",
+        "shift",
+        "production run",
+        "output",
+        "oee",
+        "availability",
+        "performance",
+        "quality",
+        "manufacturing"
+      ],
       "route": "/app/css-manufacturing-run",
       "summary": "A run shows one shift on one machine: planned versus made, good versus damaged, downtime and the OEE score.",
       "steps": [
@@ -193,7 +446,17 @@
       "id": "reports",
       "title": "Reports and the numbers on the home page",
       "audience": "everyone",
-      "keywords": ["report", "reports", "kpi", "chart", "downtime analysis", "maintenance due", "performance", "overdue", "number card"],
+      "keywords": [
+        "report",
+        "reports",
+        "kpi",
+        "chart",
+        "downtime analysis",
+        "maintenance due",
+        "performance",
+        "overdue",
+        "number card"
+      ],
       "route": "/app/query-report/CSS Downtime Analysis",
       "summary": "Three reports answer the common questions: where time is being lost, what maintenance is due, and how each run performed.",
       "steps": [
@@ -208,7 +471,16 @@
       "id": "safety-check",
       "title": "Safety inspections and incidents",
       "audience": "everyone",
-      "keywords": ["safety", "ppe", "inspection", "incident", "accident", "near miss", "checklist", "hazard"],
+      "keywords": [
+        "safety",
+        "ppe",
+        "inspection",
+        "incident",
+        "accident",
+        "near miss",
+        "checklist",
+        "hazard"
+      ],
       "route": "/app/css-safety-inspection",
       "summary": "Safety inspections follow a checklist. Failed items are flagged for the safety officer, and accidents or near misses are reported as incidents.",
       "steps": [
@@ -222,7 +494,15 @@
       "id": "attendance",
       "title": "Attendance",
       "audience": "everyone",
-      "keywords": ["attendance", "clock", "fingerprint", "present", "hours worked", "staff", "roster"],
+      "keywords": [
+        "attendance",
+        "clock",
+        "fingerprint",
+        "present",
+        "hours worked",
+        "staff",
+        "roster"
+      ],
       "route": "/app/css-attendance-record",
       "summary": "Attendance comes from the fingerprint feed, from supervisors on the phone page, or both compared, depending on the administrator's setting.",
       "steps": [
@@ -235,7 +515,15 @@
       "id": "help",
       "title": "Using Help, the tour and the assistant",
       "audience": "everyone",
-      "keywords": ["help", "tour", "assistant", "guide", "ask", "how to", "support"],
+      "keywords": [
+        "help",
+        "tour",
+        "assistant",
+        "guide",
+        "ask",
+        "how to",
+        "support"
+      ],
       "route": "/app/css-guide",
       "summary": "The Help button at the bottom right opens the assistant, the written guide and the tour.",
       "steps": [
@@ -249,7 +537,18 @@
       "id": "starter-data",
       "title": "Starter data: load, edit and remove",
       "audience": "admin",
-      "keywords": ["starter", "placeholder", "sample", "demo", "mock", "load", "reset", "remove", "practice run", "setup"],
+      "keywords": [
+        "starter",
+        "placeholder",
+        "sample",
+        "demo",
+        "mock",
+        "load",
+        "reset",
+        "remove",
+        "practice run",
+        "setup"
+      ],
       "route": "/app/css-starter-setup",
       "summary": "Starter data fills the system with labelled placeholders so it works before the real figures are known. You can replace or remove any of it.",
       "steps": [
@@ -264,7 +563,18 @@
       "id": "units",
       "title": "Company structure and who owns which warehouse",
       "audience": "admin",
-      "keywords": ["unit", "units", "structure", "factory", "department", "warehouse", "owner", "tree", "hierarchy", "organization"],
+      "keywords": [
+        "unit",
+        "units",
+        "structure",
+        "factory",
+        "department",
+        "warehouse",
+        "owner",
+        "tree",
+        "hierarchy",
+        "organization"
+      ],
       "route": "/app/css-organizational-unit",
       "summary": "Units form the company tree. Each warehouse, machine and record belongs to a unit, and people only see the units they are given.",
       "steps": [
@@ -279,7 +589,20 @@
       "id": "users-access",
       "title": "Adding people and giving them access",
       "audience": "admin",
-      "keywords": ["user", "users", "add user", "new user", "access", "permission", "role", "roles", "staff", "login", "password", "invite"],
+      "keywords": [
+        "user",
+        "users",
+        "add user",
+        "new user",
+        "access",
+        "permission",
+        "role",
+        "roles",
+        "staff",
+        "login",
+        "password",
+        "invite"
+      ],
       "route": "/app/user",
       "summary": "A person needs a user account, one or more roles for what they may do, and a unit for where they may do it.",
       "steps": [
@@ -294,7 +617,16 @@
       "id": "approvers",
       "title": "Naming approvers",
       "audience": "admin",
-      "keywords": ["approver", "approvers", "approve", "approval", "sign off", "submit", "named approver", "independent"],
+      "keywords": [
+        "approver",
+        "approvers",
+        "approve",
+        "approval",
+        "sign off",
+        "submit",
+        "named approver",
+        "independent"
+      ],
       "route": "/app/css-loss-tolerance",
       "summary": "Limits, rates and substitutions need a named approver who is a different person from whoever prepared the record.",
       "steps": [
@@ -308,7 +640,17 @@
       "id": "machine-rates",
       "title": "Machine rates and capacity",
       "audience": "admin",
-      "keywords": ["machine", "rate", "capacity", "speed", "per hour", "workstation", "operators", "availability", "profile"],
+      "keywords": [
+        "machine",
+        "rate",
+        "capacity",
+        "speed",
+        "per hour",
+        "workstation",
+        "operators",
+        "availability",
+        "profile"
+      ],
       "route": "/app/css-machine-capacity-profile",
       "summary": "A capacity profile says how fast a machine runs, how available it is and how many operators it needs. Plans and OEE use it.",
       "steps": [
@@ -323,7 +665,15 @@
       "id": "loss-tolerance",
       "title": "Loss tolerance",
       "audience": "admin",
-      "keywords": ["tolerance", "loss", "waste", "reconciliation", "allowed loss", "percent", "shrinkage"],
+      "keywords": [
+        "tolerance",
+        "loss",
+        "waste",
+        "reconciliation",
+        "allowed loss",
+        "percent",
+        "shrinkage"
+      ],
       "route": "/app/css-loss-tolerance",
       "summary": "Loss tolerance is the percentage of material the factory accepts losing. Losses above it are flagged. Only administrators set it.",
       "steps": [
@@ -338,7 +688,16 @@
       "id": "quality-limits",
       "title": "Quality limits",
       "audience": "admin",
-      "keywords": ["quality", "limits", "specification", "inspection", "template", "moisture", "check list", "standard"],
+      "keywords": [
+        "quality",
+        "limits",
+        "specification",
+        "inspection",
+        "template",
+        "moisture",
+        "check list",
+        "standard"
+      ],
       "route": "/app/css-quality-specification",
       "summary": "A quality specification lists the inspections a product must pass, using inspection templates that hold the individual limits.",
       "steps": [
@@ -352,7 +711,16 @@
       "id": "shifts",
       "title": "Shift patterns",
       "audience": "admin",
-      "keywords": ["shift", "shifts", "pattern", "day", "night", "roster", "hours", "calendar"],
+      "keywords": [
+        "shift",
+        "shifts",
+        "pattern",
+        "day",
+        "night",
+        "roster",
+        "hours",
+        "calendar"
+      ],
       "route": "/app/css-production-shift-pattern",
       "summary": "A shift pattern defines the start and end times for a unit and how many operators are normally available.",
       "steps": [
@@ -366,7 +734,15 @@
       "id": "downtime-reasons",
       "title": "Downtime reasons list",
       "audience": "admin",
-      "keywords": ["reason", "reasons", "downtime reason", "category", "drop-down", "dropdown", "add reason"],
+      "keywords": [
+        "reason",
+        "reasons",
+        "downtime reason",
+        "category",
+        "drop-down",
+        "dropdown",
+        "add reason"
+      ],
       "route": "/app/css-downtime-reason",
       "summary": "The drop-down of reasons for machine stops is yours to manage. Every reason needs a category.",
       "steps": [
@@ -380,7 +756,14 @@
       "id": "attendance-source",
       "title": "Choosing the attendance source",
       "audience": "admin",
-      "keywords": ["attendance source", "fingerprint", "rms", "both", "switch", "compare"],
+      "keywords": [
+        "attendance source",
+        "fingerprint",
+        "rms",
+        "both",
+        "switch",
+        "compare"
+      ],
       "route": "/app/css-attendance-settings",
       "summary": "Choose whether production reports use the RMS fingerprint feed, this app's own records, or both compared.",
       "steps": [
@@ -394,7 +777,15 @@
       "id": "review-offline",
       "title": "Reviewing phone entries",
       "audience": "admin",
-      "keywords": ["review", "offline entry", "pending", "apply", "reject", "inbox", "supervisor entries"],
+      "keywords": [
+        "review",
+        "offline entry",
+        "pending",
+        "apply",
+        "reject",
+        "inbox",
+        "supervisor entries"
+      ],
       "route": "/app/css-offline-entry",
       "summary": "Entries from the phone page land in an inbox. A reviewer applies them to the run or attendance, or rejects them with a reason.",
       "steps": [
@@ -408,7 +799,15 @@
       "id": "backups-reset",
       "title": "Backups and reset",
       "audience": "admin",
-      "keywords": ["backup", "restore", "reset", "wipe", "recover", "disaster", "safe"],
+      "keywords": [
+        "backup",
+        "restore",
+        "reset",
+        "wipe",
+        "recover",
+        "disaster",
+        "safe"
+      ],
       "route": "/app/css-starter-setup",
       "summary": "Back up every night to a different place. Reset starter data from the Starter Setup page; reset a whole test site only with a backup in hand.",
       "steps": [
@@ -422,7 +821,16 @@
       "id": "assistant-setup",
       "title": "Setting up the assistant",
       "audience": "admin",
-      "keywords": ["assistant", "ai", "api key", "claude", "settings", "limit", "automation", "automate"],
+      "keywords": [
+        "assistant",
+        "ai",
+        "api key",
+        "claude",
+        "settings",
+        "limit",
+        "automation",
+        "automate"
+      ],
       "route": "/app/css-assistant-settings",
       "summary": "The assistant works out of the box from the built-in guide. Add an API key to switch on the AI mode, which understands free-form questions.",
       "steps": [
@@ -437,7 +845,15 @@
       "id": "go-live",
       "title": "Going live: replace placeholders in order",
       "audience": "admin",
-      "keywords": ["go live", "launch", "checklist", "production", "ready", "real data", "replace"],
+      "keywords": [
+        "go live",
+        "launch",
+        "checklist",
+        "production",
+        "ready",
+        "real data",
+        "replace"
+      ],
       "route": "/app/css-starter-setup",
       "summary": "Replace the starter placeholders with real figures in a sensible order. The system keeps working all the way through.",
       "steps": [
