@@ -1,13 +1,14 @@
 from css_group_core.permissions import SCOPED_DOCTYPES, SCOPED_QUERY_HOOKS
 
 app_name = "css_group_core"
-app_title = "CSS Group Operations"
+app_title = "CSS Production Suite"
 app_publisher = "CSS Group"
 app_description = "CSS Group production and operations management"
 app_email = "css-core@example.invalid"
 app_license = "mit"
 app_logo_url = "/assets/css_group_core/images/css-group-logo.png"
 app_include_css = "/assets/css_group_core/css/css_group_core.css"
+app_include_js = "/assets/css_group_core/js/css_branding.js"
 web_include_css = "/assets/css_group_core/css/css_group_core.css"
 app_home = "/app/css-operations"
 
@@ -102,6 +103,26 @@ add_to_apps_screen = [
 		"has_permission": "css_group_core.permissions.has_app_permission",
 	}
 ]
+
+role_home_page = {
+	"System Manager": "/app/css-administration",
+	"CSS Core Manager": "/app/css-administration",
+	"CSS Core User": "/css-entry",
+	"CSS Attendance Feed": "/css-entry",
+	"CSS Production Planner": "/css-dashboard",
+	"CSS Production Approver": "/css-dashboard",
+	"CSS Capacity Approver": "/css-dashboard",
+	"CSS Production Executor": "/css-dashboard",
+	"CSS Reconciliation Approver": "/css-dashboard",
+	"CSS Quality Inspector": "/css-dashboard",
+	"CSS Quality Approver": "/css-dashboard",
+	"CSS Food Safety Manager": "/css-dashboard",
+	"CSS Food Safety User": "/css-dashboard",
+	"CSS Maintenance Planner": "/css-dashboard",
+	"CSS Maintenance Technician": "/css-dashboard",
+	"CSS Safety Officer": "/css-dashboard",
+	"CSS Safety Approver": "/css-dashboard",
+}
 
 # The dock, the rail down the left of the desk, is a document rather than a hook. Author it in
 # Manage Dock on a developer-mode site and press Export to App, and it is written to

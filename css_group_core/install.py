@@ -139,6 +139,9 @@ def after_migrate():
 	from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 	from css_group_core.permissions import SCOPED_DOCTYPES, SCOPE_FIELD
 	from css_group_core.organizational_unit_types import ensure_default_unit_types
+	from css_group_core.branding import configure_css_branding
+
+	configure_css_branding()
 
 	ensure_default_unit_types()
 	for role_name in CSS_ROLES:

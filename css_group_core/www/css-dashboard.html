@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>CSS Production Suite</title>
+	<link rel="stylesheet" href="/assets/css_group_core/css/dashboard.css">
+</head>
+<body>
+	<div class="shell">
+		<header class="topbar">
+			<div class="brand">
+				<img src="/assets/css_group_core/images/css-group-logo.png" alt="CSS">
+				<div>
+					<strong>CSS Production Suite</strong>
+					<span>{{ primary_role }}</span>
+				</div>
+			</div>
+			<a class="offline-link" href="/css-entry">Production Entry</a>
+		</header>
+
+		<main>
+			<section class="welcome">
+				<div>
+					<p class="eyebrow">CSS Group Operations</p>
+					<h1>Welcome, {{ full_name }}</h1>
+					<p>Only the tasks assigned to your role and organizational access are available.</p>
+				</div>
+				<div class="status" id="connectionStatus">
+					<span class="status-dot"></span>
+					<span>Checking connection</span>
+				</div>
+			</section>
+
+			<section class="quick-grid" id="roleCards">
+				<a class="card" data-role="core" href="/css-entry">
+					<span class="card-icon">E</span>
+					<div><strong>Enter Production Data</strong><p>Offline-ready phone entry for notes, downtime, attendance and energy.</p></div>
+				</a>
+
+				<a class="card" data-role="planner,approver,capacity,executor,reconciliation,admin" href="/app/css-operations">
+					<span class="card-icon">P</span>
+					<div><strong>Operations Workspace</strong><p>Plans, shifts, capacity, manufacturing runs and reconciliation.</p></div>
+				</a>
+
+				<a class="card" data-role="quality,food,admin" href="/app/css-operations">
+					<span class="card-icon">Q</span>
+					<div><strong>Quality and Food Safety</strong><p>Specifications, inspections, dispositions and food-safety controls.</p></div>
+				</a>
+
+				<a class="card" data-role="maintenance,admin" href="/app/css-operations">
+					<span class="card-icon">M</span>
+					<div><strong>Maintenance</strong><p>Equipment checks, maintenance events, repairs and spare-part watches.</p></div>
+				</a>
+
+				<a class="card" data-role="safety,admin" href="/app/css-operations">
+					<span class="card-icon">S</span>
+					<div><strong>Safety</strong><p>Fitness checks, inspections, incidents and safety controls.</p></div>
+				</a>
+
+				<a class="card" data-role="admin" href="/app/css-administration">
+					<span class="card-icon">A</span>
+					<div><strong>Administration</strong><p>Users, organizational structure, production masters and approval configuration.</p></div>
+				</a>
+			</section>
+		</main>
+	</div>
+	<script src="/assets/css_group_core/js/dashboard.js"></script>
+</body>
+</html>

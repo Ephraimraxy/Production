@@ -17,6 +17,64 @@ def _block(css, selector_start):
 
 
 class TestBranding(unittest.TestCase):
+	def test_separate_admin_and_user_login_routes_exist(self):
+		admin = _read("www", "css-admin-login.html")
+		user = _read("www", "css-user-login.html")
+		css = _read("public", "css", "css-login.css")
+		js = _read("public", "js", "css-login.js")
+		for needle in ("CSS Administrator", "Sign in as administrator", "/css-user-login"):
+			self.assertIn(needle, admin)
+		for needle in ("CSS User", "Sign in to operations", "/css-admin-login"):
+			self.assertIn(needle, user)
+		for needle in ("@media (max-width: 760px)", ".login-shell", ".login-card"):
+			self.assertIn(needle, css)
+		for needle in ("css-admin-login", "resolve_css_login", "/api/method/login"):
+			self.assertIn(needle, js)
+
+	def test_role_landing_pages_and_suite_branding_are_configured(self):
+		hooks = _read("hooks.py")
+		for needle in (
+			'role_home_page',
+			'"System Manager": "/app/css-administration"',
+			'"CSS Core Manager": "/app/css-administration"',
+			'"CSS Core User": "/css-entry"',
+			'"CSS Production Planner": "/css-dashboard"',
+		):
+			self.assertIn(needle, hooks)
+
+		branding = _read("branding.py")
+		for needle in (
+			"CSS Production Suite",
+			'"app_logo": "/assets/css_group_core/images/css-group-logo.png"',
+			'"favicon": "/assets/css_group_core/images/css-group-logo.png"',
+		):
+			self.assertIn(needle, branding)
+
+	def test_branding_script_masks_framework_and_erpnext_for_regular_users(self):
+		js = _read("public", "js", "css_branding.js")
+		for needle in (
+			"CSS ERP Suite",
+			"CSS_LOGO",
+			"isAdmin",
+			"isSystemManager",
+			"card.style.display",
+		):
+			self.assertIn(needle, js)
+
+	def test_responsive_role_dashboard_and_offline_shell_exist(self):
+		html = _read("www", "css-dashboard.html")
+		css = _read("public", "css", "dashboard.css")
+		js = _read("public", "js", "dashboard.js")
+		sw = _read("www", "css-dashboard-sw.js")
+		for needle in ("viewport-fit=cover", "CSS Production Suite", "roleCards", "offline-link"):
+			self.assertIn(needle, html)
+		for needle in ("@media (max-width: 800px)", "@media (max-width: 540px)", ".quick-grid"):
+			self.assertIn(needle, css)
+		for needle in ("navigator.onLine", "applyCards", "CSS Core User"):
+			self.assertIn(needle, js)
+		for needle in ("css-dashboard-v1", "css-dashboard", "caches.open"):
+			self.assertIn(needle, sw)
+
 	def test_brand_variables_light_and_dark(self):
 		css = _read("public", "css", "css_group_core.css")
 		light = _block(css, ":root")

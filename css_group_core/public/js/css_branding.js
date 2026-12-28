@@ -1,0 +1,79 @@
+(function () {
+	const CSS_LOGO = "/assets/css_group_core/images/css-group-logo.png";
+	const CSS_TITLE = "CSS Production Suite";
+
+	function isAdmin() {
+		const roles = frappe.boot?.user?.roles || [];
+		return roles.includes("System Manager") || roles.includes("CSS Core Manager");
+	}
+
+	function isSystemManager() {
+		const roles = frappe.boot?.user?.roles || [];
+		return roles.includes("System Manager");
+	}
+
+	function rebrandText(root) {
+		if (!root) return;
+		const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+		const textNodes = [];
+		while (walk.nextNode()) textNodes.push(walk.currentNode);
+
+		textNodes.forEach((node) => {
+			const value = node.nodeValue;
+			if (!value) return;
+			if (value.includes("ERPNext")) node.nodeValue = value.replaceAll("ERPNext", "CSS ERP Suite");
+			if (value.includes("Frappe")) node.nodeValue = node.nodeValue.replaceAll("Frappe", CSS_TITLE);
+		});
+
+		root.querySelectorAll("img").forEach((img) => {
+			const src = img.getAttribute("src") || "";
+			if (
+				src.includes("erpnext") ||
+				src.includes("frappe") ||
+				src.includes("splash") ||
+				img.classList.contains("app-logo")
+			) {
+				img.setAttribute("src", CSS_LOGO);
+			}
+		});
+	}
+
+	function rebrandAppCards() {
+		document.querySelectorAll(".app-card, [data-app-name], [class*=app-icon]").forEach((card) => {
+			const text = card.textContent || "";
+			if (text.includes("ERPNext")) rebrandText(card);
+
+			const lower = card.className ? String(card.className).toLowerCase() : "";
+			if (
+				(text.includes("Framework") || lower.includes("frappe")) &&
+				!isSystemManager()
+			) {
+				card.style.display = "none";
+			}
+			if (
+				text.includes("ERPNext") &&
+				!isAdmin()
+			) {
+				card.style.display = "none";
+			}
+		});
+
+		rebrandText(document.body);
+	}
+
+	function applyBranding() {
+		document.title = document.title
+			.replaceAll("ERPNext", "CSS ERP Suite")
+			.replaceAll("Frappe", CSS_TITLE);
+		rebrandAppCards();
+	}
+
+	applyBranding();
+	document.addEventListener("DOMContentLoaded", applyBranding);
+	new MutationObserver(applyBranding).observe(document.documentElement, {
+		childList: true,
+		subtree: true,
+		characterData: true,
+		attributes: true,
+	});
+})();
