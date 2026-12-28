@@ -517,8 +517,8 @@ body:is([data-path="login"], [data-path="admin-login"]) .for-login .page-card {
 .body-sidebar .header-logo img,
 .body-sidebar .sidebar-header img {
 	width: auto !important;
-	height: 24px !important;
-	max-width: 46px;
+	height: 38px !important;
+	max-width: 130px;
 	object-fit: contain;
 }
 
@@ -528,4 +528,10 @@ body:is([data-path="login"], [data-path="admin-login"]) .for-login .page-card {
 	overflow: visible !important;
 	display: flex;
 	align-items: center;
+}
+
+/* The logo already says who we are: hide the app name beside it so nothing is cut off */
+.body-sidebar .sidebar-header .header-title,
+.body-sidebar .sidebar-header .header-subtitle {
+	display: none !important;
 }
