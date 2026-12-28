@@ -12,6 +12,10 @@ from css_group_core.css_group_core.doctype.css_production_shift_pattern.css_prod
 	calculate_shift_hours,
 	get_shift_interval,
 )
+from css_group_core.configuration_snapshot import (
+	create_production_plan_snapshot,
+	parse_and_verify_snapshot,
+)
 from css_group_core.planning import (
 	allocate_shift_quantities,
 	build_period_targets,
@@ -29,6 +33,7 @@ class CSSProductionPlan(Document):
 		self.rebuild_plan_calculations()
 		self.set_revision()
 		self.set_status()
+		self.validate_configuration_snapshot()
 
 	def validate_plan_code(self):
 		if not self.plan_code:
@@ -409,6 +414,32 @@ class CSSProductionPlan(Document):
 		elif self.docstatus == 1:
 			self.status = "Approved"
 
+	def validate_configuration_snapshot(self):
+		before = self.get_doc_before_save()
+		if not before or before.docstatus != 1:
+			return
+		for fieldname in (
+			"configuration_snapshot",
+			"configuration_snapshot_hash",
+			"configuration_snapshot_version",
+		):
+			if before.get(fieldname) != self.get(fieldname):
+				frappe.throw(_("The approved production-plan configuration snapshot is immutable."))
+		if not self.configuration_snapshot and not self.configuration_snapshot_hash:
+			if self.docstatus == 2:
+				return
+			frappe.throw(
+				_(
+					"This approved plan predates configuration snapshots. It cannot be used for new production runs; cancel and amend it to create a revision with a verified snapshot."
+				)
+			)
+		try:
+			parse_and_verify_snapshot(
+				self.configuration_snapshot, self.configuration_snapshot_hash
+			)
+		except ValueError as error:
+			frappe.throw(_(str(error)))
+
 	def before_submit(self):
 		if not self.shift_allocations or self.scheduled_qty <= 0:
 			frappe.throw(_("A positive, capacity- and material-constrained shift schedule is required."))
@@ -418,6 +449,10 @@ class CSSProductionPlan(Document):
 		self.css_routing_approval = approval.name
 		self.approved_by = frappe.session.user
 		self.approved_on = now_datetime()
+		self.configuration_snapshot_version = 1
+		self.configuration_snapshot, self.configuration_snapshot_hash = (
+			create_production_plan_snapshot(self, approval)
+		)
 
 	def on_submit(self):
 		self.db_set("status", "Approved")
@@ -543,6 +578,10 @@ def create_erpnext_production_plan(plan_name):
 	plan.check_permission("read")
 	if plan.docstatus != 1:
 		frappe.throw(_("Approve the CSS Production Plan before generating an ERPNext Production Plan."))
+	try:
+		parse_and_verify_snapshot(plan.configuration_snapshot, plan.configuration_snapshot_hash)
+	except ValueError as error:
+		frappe.throw(_(str(error)))
 	if plan.erpnext_production_plan:
 		if frappe.db.exists("Production Plan", plan.erpnext_production_plan):
 			frappe.get_doc("Production Plan", plan.erpnext_production_plan).check_permission("read")
@@ -583,6 +622,12 @@ def create_draft_work_order(plan_name):
 	plan.check_permission("read")
 	if plan.docstatus != 1:
 		frappe.throw(_("Approve the CSS Production Plan before generating a Work Order."))
+	try:
+		snapshot = parse_and_verify_snapshot(
+			plan.configuration_snapshot, plan.configuration_snapshot_hash
+		)
+	except ValueError as error:
+		frappe.throw(_(str(error)))
 	if not plan.erpnext_production_plan:
 		frappe.throw(_("Create and review the linked ERPNext Production Plan first."))
 	if plan.erpnext_work_order:
@@ -618,9 +663,14 @@ def create_draft_work_order(plan_name):
 	if len(plan_rows) != 1 or abs(float(plan_rows[0].planned_qty) - float(plan.scheduled_qty)) > 0.000001:
 		frappe.throw(_("The linked ERPNext Production Plan quantity or BOM differs from the approved CSS plan."))
 
-	wip_warehouse = frappe.db.get_value("Company", plan.company, "default_wip_warehouse")
+	wip_warehouse = snapshot["company"]["data"].get("default_wip_warehouse")
 	if not wip_warehouse:
-		frappe.throw(_("Set the Company's default Work-in-Progress Warehouse before generating a Work Order."))
+		frappe.throw(
+			_(
+				"The approved configuration snapshot has no default Work-in-Progress Warehouse. "
+				"Set it and amend/reapprove the CSS Production Plan."
+			)
+		)
 	warehouse = frappe.db.get_value(
 		"Warehouse",
 		wip_warehouse,

@@ -195,7 +195,28 @@
   {
    "type": "Card Break",
    "label": "Approvals & People",
-   "link_count": 7,
+   "link_count": 10,
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Approval Workflow Rules",
+   "link_type": "DocType",
+   "link_to": "CSS Approval Workflow Rule",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Approval Delegations",
+   "link_type": "DocType",
+   "link_to": "CSS Approval Delegation",
+   "hidden": 0
+  },
+  {
+   "type": "Link",
+   "label": "Approval Requests",
+   "link_type": "DocType",
+   "link_to": "CSS Approval Request",
    "hidden": 0
   },
   {

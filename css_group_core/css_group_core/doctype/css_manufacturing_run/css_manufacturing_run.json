@@ -6,6 +6,7 @@
   "field_order": [
     "run_code",
     "production_plan",
+    "configuration_snapshot_hash",
     "plan_allocation",
     "work_order",
     "job_card",
@@ -74,6 +75,13 @@
       "label": "CSS Production Plan",
       "options": "CSS Production Plan",
       "reqd": 1
+    },
+    {
+      "fieldname": "configuration_snapshot_hash",
+      "fieldtype": "Data",
+      "label": "Approved Configuration Snapshot SHA-256",
+      "read_only": 1,
+      "length": 64
     },
     {
       "fieldname": "plan_allocation",

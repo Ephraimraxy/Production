@@ -41,6 +41,11 @@
     "exception_approval_note",
     "approved_by",
     "approved_on",
+    "css_approval_request",
+    "configuration_snapshot_section",
+    "configuration_snapshot_version",
+    "configuration_snapshot_hash",
+    "configuration_snapshot",
     "erpnext_production_plan",
     "erpnext_work_order",
     "status"
@@ -276,6 +281,39 @@
       "fieldtype": "Datetime",
       "label": "Approved On",
       "read_only": 1
+    },
+    {
+      "fieldname": "css_approval_request",
+      "fieldtype": "Link",
+      "label": "CSS Approval Request",
+      "options": "CSS Approval Request",
+      "read_only": 1,
+      "no_copy": 1
+    },
+    {
+      "fieldname": "configuration_snapshot_section",
+      "fieldtype": "Section Break",
+      "label": "Approved Configuration Snapshot"
+    },
+    {
+      "fieldname": "configuration_snapshot_version",
+      "fieldtype": "Int",
+      "label": "Snapshot Schema Version",
+      "read_only": 1
+    },
+    {
+      "fieldname": "configuration_snapshot_hash",
+      "fieldtype": "Data",
+      "label": "Snapshot SHA-256",
+      "read_only": 1,
+      "length": 64
+    },
+    {
+      "fieldname": "configuration_snapshot",
+      "fieldtype": "Long Text",
+      "label": "Immutable Configuration Snapshot (JSON)",
+      "read_only": 1,
+      "no_copy": 1
     },
     {
       "allow_on_submit": 1,

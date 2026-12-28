@@ -1,4 +1,5 @@
 from css_group_core.permissions import SCOPED_DOCTYPES, SCOPED_QUERY_HOOKS
+from css_group_core.approvals import APPROVAL_DOCTYPES
 
 app_name = "css_group_core"
 app_title = "CSS Production Suite"
@@ -14,6 +15,7 @@ app_include_css = [
 app_include_js = [
 	"/assets/css_group_core/js/css_branding.js",
 	"/assets/css_group_core/js/help_center.js",
+	"/assets/css_group_core/js/css_approval.js",
 ]
 boot_session = "css_group_core.help_center.boot_session"
 web_include_css = "/assets/css_group_core/css/css_group_core.css"
@@ -396,3 +398,24 @@ permission_query_conditions["CSS Offline Entry"] = "css_group_core.permissions.o
 has_permission["CSS Offline Entry"] = "css_group_core.permissions.offline_entry_has_permission"
 doc_events["CSS Substitution Approval"] = {"before_submit": "css_group_core.permissions.validate_independent_approval"}
 doc_events["CSS Loss Tolerance"] = {"before_submit": "css_group_core.permissions.validate_independent_approval"}
+
+for approval_doctype in APPROVAL_DOCTYPES:
+	events = doc_events.setdefault(approval_doctype, {})
+	existing = events.get("before_submit")
+	enforce_approval = "css_group_core.approvals.enforce_approval_request"
+	if not existing:
+		events["before_submit"] = enforce_approval
+	elif isinstance(existing, str):
+		events["before_submit"] = [existing, enforce_approval]
+	else:
+		events["before_submit"] = [*existing, enforce_approval]
+
+permission_query_conditions["CSS Approval Request"] = (
+	"css_group_core.approvals.approval_request_query"
+)
+has_permission["CSS Approval Request"] = (
+	"css_group_core.approvals.approval_request_has_permission"
+)
+scheduler_events = {
+	"hourly": ["css_group_core.approvals.escalate_due_approvals"],
+}

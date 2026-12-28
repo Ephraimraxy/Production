@@ -27,6 +27,7 @@
     "is_active",
     "approval_section",
     "approved_by",
+    "css_approval_request",
     "source_evidence",
     "amended_from"
   ],
@@ -104,6 +105,14 @@
       "label": "Approved By",
       "options": "User",
       "reqd": 1
+    },
+    {
+      "fieldname": "css_approval_request",
+      "fieldtype": "Link",
+      "label": "CSS Approval Request",
+      "options": "CSS Approval Request",
+      "read_only": 1,
+      "no_copy": 1
     },
     {
       "fieldname": "source_evidence",
