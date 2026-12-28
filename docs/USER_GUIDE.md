@@ -16,12 +16,17 @@ This file is generated from `css_group_core/help_content.json`; edit that file, 
 
 ## The tour
 
-1. **Your home page**. CSS Operations is your home page. Every tool you need is listed here in groups: planning, production, materials and quality, equipment, and safety.
-2. **Production runs**. A run is one shift on one machine. Open CSS Manufacturing Run to see what was planned, what was made and how much time was lost.
-3. **Entering data from the floor**. On a phone, open the Phone Entry page. It works with no signal: entries are saved on the phone and sent when the network returns.
-4. **Reports**. Reports turn the entries into answers: downtime by reason, maintenance that is due, and how each run performed. Open the Reports list in the sidebar.
-5. **Safety**. Safety inspections and incidents are recorded here. Report any accident or near miss straight away so the safety officer can follow up.
-6. **Help is always here**. Press Help at the bottom of any page to ask the assistant a question, read the guide or take this tour again.
+1. **Your home page**. Operations is your home page. Every tool you can use is listed in groups on the right, and in the menu on the left. If you cannot see something, you have not been given access to it yet.
+2. **The numbers at a glance**. The cards at the bottom of the home page show what needs attention: maintenance that is overdue, runs with warnings, and hours lost to downtime in the last 30 days.
+3. **Production runs**. A run is one shift on one machine. Open Manufacturing Run to see what was planned, what was made, the downtime and the efficiency score.
+4. **Entering data from the floor**. On a phone, open the Phone Entry page (your address followed by /css-entry). It works with no signal: entries wait on the phone and are sent when the network returns.
+5. **Attendance**. Attendance Record shows who worked and for how long. Supervisors add anything that is missing from the phone page.
+6. **Reconciliation**. Production Reconciliation checks that what went in equals what came out plus what is explained as waste. Anything above the allowed loss is flagged.
+7. **Quality checks**. Quality Inspection records the checks on a product against its limits. Quality Action tracks what is done about a failure.
+8. **Equipment and maintenance**. Maintenance Event shows service work and what is due. Report a breakdown here so it is planned and not forgotten.
+9. **Safety**. Safety Inspection follows a checklist and flags failed items for the safety officer. Report any accident or near miss straight away.
+10. **Reports**. Reports turn the entries into answers: where time is lost, what maintenance is due, and how each run performed. Open Reports in the left menu.
+11. **Help is always here**. Press Help at the bottom of any page to ask the assistant a question, read the written guide or take this tour again.
 
 ## How to do things
 

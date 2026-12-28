@@ -64,7 +64,20 @@
 		rebrandText(document.body);
 	}
 
+	/* Everything here is for CSS already, so menu and card labels drop the leading "CSS ".
+	 * Display only: the records keep their real names. Writes only when the text changes. */
+	function dropPrefix() {
+		document
+			.querySelectorAll(".body-sidebar .sidebar-item-label:not(.header-title), .link-item .link-text")
+			.forEach((node) => {
+				const text = node.textContent;
+				const shorter = text.replace(/^\s*CSS\s+/, "");
+				if (shorter !== text && shorter.length) node.textContent = shorter;
+			});
+	}
+
 	function applyBranding() {
+		dropPrefix();
 		const title = document.title.replaceAll("ERPNext", "CSS ERP Suite").replaceAll("Frappe", CSS_TITLE);
 		if (title !== document.title) document.title = title;
 		rebrandAppCards();

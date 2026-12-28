@@ -41,7 +41,8 @@
 	}
 
 	function norm(text) {
-		return (text || "").replace(/\s+/g, " ").trim().toLowerCase();
+		/* menu labels are shown without the leading "CSS ", so compare without it */
+		return (text || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/^css /, "");
 	}
 
 	function findTarget(target) {

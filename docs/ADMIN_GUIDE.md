@@ -16,13 +16,23 @@ This file is generated from `css_group_core/help_content.json`; edit that file, 
 
 ## The tour
 
-1. **Your home page**. CSS Operations is the home page for everyone. As administrator you can open every group on it, and change what each person sees.
-2. **Starter data**. Start here on a new site. CSS Starter Setup fills in placeholder units, machines, limits and a practice run so the system works today. Every placeholder can be edited or removed.
-3. **Company structure**. CSS Organizational Unit is your company tree: group, company, factory, production unit. It decides who sees which records, and which warehouse belongs to which unit.
-4. **Limits and rates**. Loss tolerance, machine rates, shift patterns and quality limits live in the Planning and Quality groups. Change a locked record by cancelling and amending it.
-5. **Attendance source**. CSS Attendance Settings chooses where attendance comes from: the RMS fingerprint feed, this app, or both compared. You can switch it at any time.
-6. **The assistant**. The assistant answers questions and can do some admin jobs for you, always asking first. Switch on its AI mode and set its limits under CSS Assistant Settings.
-7. **Help is always here**. Press Help at the bottom of any page to ask the assistant, read the full administrator guide or take this tour again.
+1. **Your home page**. Operations is the home page for everyone. As administrator you can open every group on it and decide what each person sees.
+2. **The numbers at a glance**. These cards show overdue maintenance, runs with warnings and downtime hours. Click one to see the records behind it.
+3. **Starter data**. Start here on a new site. Starter Setup fills in placeholder units, machines, limits and a practice run so the system works today. Every placeholder can be edited or removed.
+4. **Company structure and who sees what**. Organizational Unit Access gives each person the units they work in. Units form your company tree: group, company, factory, production unit. People only see records from their units.
+5. **Loss tolerance**. Loss Tolerance is the percentage of material the factory accepts losing. Losses above it are flagged. Only administrators set it. To change a locked record, cancel and amend it.
+6. **Machine rates**. Machine Capacity Profile says how fast each machine runs, how available it is and how many operators it needs. Plans and efficiency scores use it.
+7. **Shift patterns**. Production Shift Pattern sets the start and end of each shift for a unit. Plans use these to build the schedule.
+8. **Planning**. Production Plan turns demand into scheduled runs on the shifts and machines you set up above.
+9. **Downtime reasons**. Downtime Reason is the drop-down people pick from when a machine stops. Add reasons, or switch one off without losing its history.
+10. **Quality limits**. Quality Specification lists the inspections each product must pass, using inspection templates that hold the limits.
+11. **Reviewing phone entries**. Entries from the phone page land in Offline Entry. Review them, apply the good ones to the run or attendance, and reject wrong ones with a reason.
+12. **Attendance source**. Attendance Settings chooses where attendance comes from: the RMS fingerprint feed, this app, or both compared. You can switch it at any time.
+13. **Maintenance**. Maintenance Schedule sets how often each machine is serviced, by date or running hours. Overdue items show on the home page.
+14. **Reports**. Reports answer the common questions: downtime by reason, maintenance due, and how each run performed. You see all units.
+15. **The assistant**. Assistant Settings switches the assistant and its AI mode on or off, sets the hourly limit and lets you add notes about how your company works. Jobs it proposes always wait for your Confirm.
+16. **The written guide**. Guide holds the full administrator guide in plain words, searchable, with a Show me button on every topic.
+17. **Help is always here**. Press Help at the bottom of any page to ask the assistant a question, read the full administrator guide or take this tour again.
 
 ## How to do things
 
