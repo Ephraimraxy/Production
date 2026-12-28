@@ -568,6 +568,21 @@
  ],
  "roles": [
   {
+   "role": "CSS Production Planner"
+  },
+  {
+   "role": "CSS Production Approver"
+  },
+  {
+   "role": "CSS Capacity Approver"
+  },
+  {
+   "role": "CSS Production Executor"
+  },
+  {
+   "role": "CSS Reconciliation Approver"
+  },
+  {
    "role": "CSS Core User"
   },
   {
