@@ -22,11 +22,12 @@ class TestBranding(unittest.TestCase):
 		user = _read("www", "css-user-login.html")
 		css = _read("public", "css", "css-login.css")
 		js = _read("public", "js", "css-login.js")
-		for needle in ("CSS Administrator", "Sign in as administrator", "/css-user-login"):
+		for needle in ("CSS Administrator", "Sign in as administrator"):
 			self.assertIn(needle, admin)
-		for needle in ("CSS User", "Sign in to operations", "/css-admin-login"):
+		for needle in ("CSS User", "Sign in to operations"):
 			self.assertIn(needle, user)
-		for needle in ("@media (max-width: 760px)", ".login-shell", ".login-card"):
+		self.assertNotIn("admin-login", user)  # staff are never pointed at the administrator page
+		for needle in ("@media (max-width: 860px)", ".login-shell", ".login-card"):
 			self.assertIn(needle, css)
 		for needle in ("css-admin-login", "resolve_css_login", "/api/method/login"):
 			self.assertIn(needle, js)
@@ -90,8 +91,9 @@ class TestBranding(unittest.TestCase):
 	def test_login_page_is_styled(self):
 		css = _read("public", "css", "css_group_core.css")
 		self.assertIn(".page-card-head::before", css)
-		self.assertIn("css-group-logo.png", css)
-		self.assertIn("login-poster.webp", css)
+		self.assertIn("css-login-panel", css)
+		self.assertIn("css-group-logo-white.png", _read("public", "js", "login_portal.js"))  # logo sits on the blue panel
+		self.assertNotIn("Google", css.replace("no Google", ""))
 		self.assertNotIn("#206e33", css)  # the green belongs to the other site
 
 	def test_entry_page_assets_exist(self):

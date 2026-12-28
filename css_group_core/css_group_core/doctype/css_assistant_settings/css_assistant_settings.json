@@ -1,0 +1,26 @@
+{
+  "actions": [],
+  "doctype": "DocType",
+  "document_type": "Setup",
+  "engine": "InnoDB",
+  "icon": "support",
+  "issingle": 1,
+  "module": "CSS Group Core",
+  "name": "CSS Assistant Settings",
+  "field_order": ["enabled", "allow_actions", "hourly_limit", "ai_section", "use_ai", "anthropic_api_key", "model", "organisation_notes"],
+  "fields": [
+    {"fieldname": "enabled", "fieldtype": "Check", "label": "Assistant On", "default": "1", "description": "Switch the Help assistant on or off for everyone."},
+    {"fieldname": "allow_actions", "fieldtype": "Check", "label": "Allow Actions", "default": "1", "description": "Let the assistant propose jobs such as loading starter data or adding a downtime reason. Administrators only, and always after a Confirm click."},
+    {"fieldname": "hourly_limit", "fieldtype": "Int", "label": "Questions Per Person Per Hour", "default": "30"},
+    {"fieldname": "ai_section", "fieldtype": "Section Break", "label": "AI Mode (optional)"},
+    {"fieldname": "use_ai", "fieldtype": "Check", "label": "Use AI", "default": "0", "description": "Without this the assistant answers from the built-in guide. With it, free-form questions are understood. Each question, the recent chat and the current page name are sent to the AI provider; business figures are sent only when a person asks for them."},
+    {"fieldname": "anthropic_api_key", "fieldtype": "Password", "label": "API Key", "description": "Stored encrypted. Never shown again after saving."},
+    {"fieldname": "model", "fieldtype": "Data", "label": "Model", "default": "claude-sonnet-5-6"},
+    {"fieldname": "organisation_notes", "fieldtype": "Small Text", "label": "Notes For The Assistant", "description": "Anything the assistant should know about how your company works, in plain words. Up to 1500 characters are used."}
+  ],
+  "permissions": [
+    {"role": "System Manager", "read": 1, "write": 1, "create": 1},
+    {"role": "CSS Core Manager", "read": 1, "write": 1, "create": 1}
+  ],
+  "track_changes": 1
+}

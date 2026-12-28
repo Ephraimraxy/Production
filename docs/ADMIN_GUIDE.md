@@ -1,0 +1,280 @@
+# CSS Production Suite: Administrator guide
+
+Written in plain words. Everything here is also inside the app: press **Help** at the bottom right of any page.
+This file is generated from `css_group_core/help_content.json`; edit that file, not this one.
+
+## Words you will see
+
+* **Run**: One shift on one machine, with what was planned, made, lost and why.
+* **Downtime**: Time a machine was stopped when it should have been working. Always recorded with a reason from a drop-down.
+* **OEE**: A single score for how well a machine was used: how long it ran, how fast it ran, and how much of what it made was good. 100 percent is perfect.
+* **Loss tolerance**: How much material the factory accepts losing in normal work, as a percentage. Losses above it are flagged.
+* **Reconciliation**: Checking that what went in equals what came out plus what is explained as waste.
+* **Unit**: A place in the company tree, such as a factory or a production line. People only see the units they have been given.
+* **Approver**: The named person who signs off a limit, a rate or a substitution. They must be someone other than the person who prepared it.
+* **Starter data**: Placeholder records that make the system work before the real figures are known. Everything is labelled STARTER and can be edited or removed.
+
+## The tour
+
+1. **Your home page**. CSS Operations is the home page for everyone. As administrator you can open every group on it, and change what each person sees.
+2. **Starter data**. Start here on a new site. CSS Starter Setup fills in placeholder units, machines, limits and a practice run so the system works today. Every placeholder can be edited or removed.
+3. **Company structure**. CSS Organizational Unit is your company tree: group, company, factory, production unit. It decides who sees which records, and which warehouse belongs to which unit.
+4. **Limits and rates**. Loss tolerance, machine rates, shift patterns and quality limits live in the Planning and Quality groups. Change a locked record by cancelling and amending it.
+5. **Attendance source**. CSS Attendance Settings chooses where attendance comes from: the RMS fingerprint feed, this app, or both compared. You can switch it at any time.
+6. **The assistant**. The assistant answers questions and can do some admin jobs for you, always asking first. Switch on its AI mode and set its limits under CSS Assistant Settings.
+7. **Help is always here**. Press Help at the bottom of any page to ask the assistant, read the full administrator guide or take this tour again.
+
+## How to do things
+
+### Finding your way around
+
+CSS Operations is the home page. The left menu lists everything you can open; the cards on the home page group the same tools by job.
+
+1. Open CSS Operations from the left menu. It is the first item.
+2. Find your tool in its group: Planning and Capacity, Production Execution, Materials and Quality, Equipment and Maintenance, Quality and Food Safety, Safety Management.
+3. Press Search at the top of the left menu and type any name to jump straight to it.
+4. If you cannot see something you expect, you probably have not been given access to that unit yet. Ask your administrator.
+
+Where: `/app/css-operations`
+
+### Entering data from a phone, even with no signal
+
+The Phone Entry page lets supervisors record downtime and attendance on a phone. Entries are saved on the phone and sent automatically when there is signal.
+
+1. Open the address of your site followed by /css-entry on the phone and sign in once while you have signal.
+2. Add it to the home screen so it opens like an app.
+3. Choose what you are recording, pick the reason or person from the drop-down, enter the time or minutes, and press Save.
+4. No signal? Keep working. The entry waits in the list on the phone and is sent when the phone is back online.
+5. A supervisor reviews the entries later. Anything refused stays in the list with a short reason, and you can remove it.
+
+Where: `/css-entry`
+
+### Recording downtime
+
+Every machine stop is recorded with a reason from a fixed list, the minutes lost, and a short note. The list is set by the administrator.
+
+1. Open Phone Entry and choose Downtime.
+2. Pick the run (the shift and machine), then the reason from the drop-down.
+3. Enter the minutes lost and, if useful, a short note.
+4. Save. A supervisor reviews it and it is added to the run, which updates the availability and OEE figures.
+5. If the right reason is missing, ask the administrator to add it. Do not use a wrong one.
+
+Where: `/css-entry`
+
+### Reading a production run
+
+A run shows one shift on one machine: planned versus made, good versus damaged, downtime and the OEE score.
+
+1. Open CSS Manufacturing Run from the home page.
+2. Open a run. The top shows the shift, machine and people.
+3. Look at Availability, Performance and Quality. Multiplied together they give OEE.
+4. Integrity flags are warnings, for example a round-figure output that deserves a second look. They do not block anything.
+5. Downtime events list every stop with its reason.
+
+Where: `/app/css-manufacturing-run`
+
+### Reports and the numbers on the home page
+
+Three reports answer the common questions: where time is being lost, what maintenance is due, and how each run performed.
+
+1. Open Reports in the left menu.
+2. CSS Downtime Analysis shows hours lost by reason and category. Choose a date range and, if you wish, a unit.
+3. CSS Maintenance Due lists equipment whose service is overdue by date or by running hours.
+4. CSS Run Performance ranks runs by OEE. A run with no machine rate shows as not calculated, not as zero.
+5. You only ever see the units you have been given.
+
+Where: `/app/query-report/CSS Downtime Analysis`
+
+### Safety inspections and incidents
+
+Safety inspections follow a checklist. Failed items are flagged for the safety officer, and accidents or near misses are reported as incidents.
+
+1. Open CSS Safety Inspection and create a new one.
+2. Answer every checklist question honestly. Failing an item is not a punishment, it makes sure someone follows up.
+3. Save. The safety officer sees failures.
+4. Use CSS Safety Incident for an accident or near miss.
+
+Where: `/app/css-safety-inspection`
+
+### Attendance
+
+Attendance comes from the fingerprint feed, from supervisors on the phone page, or both compared, depending on the administrator's setting.
+
+1. Open CSS Attendance Record to see who worked and for how long.
+2. When both sources are on, a mismatch beyond the allowed minutes is flagged so a person can check it.
+3. Supervisors add missing attendance from the Phone Entry page.
+
+Where: `/app/css-attendance-record`
+
+### Using Help, the tour and the assistant
+
+The Help button at the bottom right opens the assistant, the written guide and the tour.
+
+1. Press Help at the bottom right of any page.
+2. Type a question in plain words. The assistant answers and can take you to the right page.
+3. Choose Take the tour to see the guided walk-through again.
+4. Choose Read the guide for the full written guide.
+
+Where: `/app/css-guide`
+
+### Starter data: load, edit and remove
+
+Starter data fills the system with labelled placeholders so it works before the real figures are known. You can replace or remove any of it.
+
+1. Open CSS Starter Setup.
+2. Press Load starter data. Units, warehouses, items, recipes, machines, a loss tolerance, quality limits, shifts and a safety checklist are added. Loading again only adds what is missing.
+3. Press Build a practice run to create one run through the whole chain, so you can try the phone page and the reports.
+4. Replace the placeholders with real figures as you get them. Edit a normal record directly; for a locked one, Cancel then Amend.
+5. When you no longer need a placeholder, press Remove unused starter data. Anything already used is kept and listed with the reason.
+
+Where: `/app/css-starter-setup`
+
+### Company structure and who owns which warehouse
+
+Units form the company tree. Each warehouse, machine and record belongs to a unit, and people only see the units they are given.
+
+1. Open CSS Organizational Unit. The tree runs group, company, factory, then production unit.
+2. Rename a unit from its form. A structural change asks for a reason and is kept in the history.
+3. To give a warehouse an owner, open the Warehouse and set CSS Organizational Unit.
+4. To let another unit see a warehouse's stock, add that unit under Shared with CSS Organizational Units.
+5. Use Is Active to switch a unit off instead of deleting it.
+
+Where: `/app/css-organizational-unit`
+
+### Adding people and giving them access
+
+A person needs a user account, one or more roles for what they may do, and a unit for where they may do it.
+
+1. Open User and press Add User. Enter their email and name, then Save.
+2. Under Roles, tick the CSS roles for the job: for example Production Executor for a supervisor, Production Approver for a manager, Quality Inspector for QA.
+3. Open CSS Organizational Unit Access and add a row for the person and each unit they work in.
+4. They sign in with the link emailed to them. If it did not arrive, open the user and use Reset Password.
+5. To remove someone, untick Enabled on their user. Their history stays.
+
+Where: `/app/user`
+
+### Naming approvers
+
+Limits, rates and substitutions need a named approver who is a different person from whoever prepared the record.
+
+1. Create each approver as a User and give them the matching CSS approver role.
+2. On the record, set Approved By to that person. Only they can submit it.
+3. The preparer cannot approve their own record. Administrator is the exception, as a break-glass account.
+4. Once real approvers exist, remove the CSS roles from the Administrator account.
+
+Where: `/app/css-loss-tolerance`
+
+### Machine rates and capacity
+
+A capacity profile says how fast a machine runs, how available it is and how many operators it needs. Plans and OEE use it.
+
+1. Open CSS Machine Capacity Profile.
+2. Each profile belongs to one machine and one product for a period.
+3. Enter the validated rate per hour, the availability percentage and the operators needed.
+4. To change a submitted profile, Cancel it and Amend. The old version stays in the history.
+5. A run on a machine with no rate shows OEE as not calculated.
+
+Where: `/app/css-machine-capacity-profile`
+
+### Loss tolerance
+
+Loss tolerance is the percentage of material the factory accepts losing. Losses above it are flagged. Only administrators set it.
+
+1. Open CSS Loss Tolerance.
+2. A company-wide figure applies everywhere.
+3. Add a narrower one for a unit, an item, or both. The most specific one wins.
+4. Set the dates it applies, the approver, and a source note.
+5. To change it later, Cancel and Amend.
+
+Where: `/app/css-loss-tolerance`
+
+### Quality limits
+
+A quality specification lists the inspections a product must pass, using inspection templates that hold the individual limits.
+
+1. Open Quality Inspection Template to define the checks and their limits.
+2. Open CSS Quality Specification, choose the product and unit, and add the stages: in process and finished product.
+3. Add the approver and the source note, then submit.
+4. To change limits later, edit the template or Cancel and Amend the specification.
+
+Where: `/app/css-quality-specification`
+
+### Shift patterns
+
+A shift pattern defines the start and end times for a unit and how many operators are normally available.
+
+1. Open CSS Production Shift Pattern.
+2. Create or edit a shift for each production unit: name, start, end and default operators.
+3. Tick the days it works.
+4. Plans use these shifts to build the schedule.
+
+Where: `/app/css-production-shift-pattern`
+
+### Downtime reasons list
+
+The drop-down of reasons for machine stops is yours to manage. Every reason needs a category.
+
+1. Open CSS Downtime Reason.
+2. Add a new reason with a clear name and pick its category.
+3. To retire one, untick Is Enabled. It disappears from the drop-down and keeps its history.
+4. Do not delete a reason that has been used.
+
+Where: `/app/css-downtime-reason`
+
+### Choosing the attendance source
+
+Choose whether production reports use the RMS fingerprint feed, this app's own records, or both compared.
+
+1. Open CSS Attendance Settings.
+2. Pick CSS-RMS Fingerprint, Production App Records or Both (Compare).
+3. Set the mismatch tolerance in minutes for the comparison.
+4. You can change this at any time.
+
+Where: `/app/css-attendance-settings`
+
+### Reviewing phone entries
+
+Entries from the phone page land in an inbox. A reviewer applies them to the run or attendance, or rejects them with a reason.
+
+1. Open CSS Offline Entry and filter on Pending Review.
+2. Open an entry, check the details, and apply it. It is added to the run or attendance record.
+3. Reject with a short reason if it is wrong. The person sees the reason on their phone.
+4. Entries outside the shift's time window are refused by the system.
+
+Where: `/app/css-offline-entry`
+
+### Backups and reset
+
+Back up every night to a different place. Reset starter data from the Starter Setup page; reset a whole test site only with a backup in hand.
+
+1. Run the backup script on the server every night and copy the files to a different provider.
+2. Test a restore on a spare site at least once.
+3. To undo placeholders only, use Remove unused starter data.
+4. To wipe a whole site, take a backup first. This deletes real data, so use it on test sites only.
+
+Where: `/app/css-starter-setup`
+
+### Setting up the assistant
+
+The assistant works out of the box from the built-in guide. Add an API key to switch on the AI mode, which understands free-form questions.
+
+1. Open CSS Assistant Settings.
+2. Tick Use AI and paste the API key. The key is stored encrypted and never shown again.
+3. Choose how many questions each person can ask per hour.
+4. Tick Allow actions if you want the assistant to be able to propose jobs such as loading starter data or adding a downtime reason. It always asks for a click to confirm first.
+5. With AI on, each question and the small amount of context around it is sent to the AI provider. Business figures are only included when the person asks for them.
+
+Where: `/app/css-assistant-settings`
+
+### Going live: replace placeholders in order
+
+Replace the starter placeholders with real figures in a sensible order. The system keeps working all the way through.
+
+1. Units and warehouse ownership.
+2. Real users, roles, unit access and approvers.
+3. Real products and recipes.
+4. Machine rates and shift patterns, then loss tolerance.
+5. Quality limits and the safety checklist wording.
+6. Remove the starter data nothing uses any more.
+
+Where: `/app/css-starter-setup`

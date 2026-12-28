@@ -9,25 +9,40 @@
 <body class="css-login css-admin-login">
 	<main class="login-shell">
 		<section class="login-hero">
-			<img src="/assets/css_group_core/images/css-group-logo.png" alt="CSS" class="brand-logo">
-			<div>
-				<p class="eyebrow">CSS Production Suite</p>
-				<h1>Administrator Control</h1>
-				<p>Manage users, organizational structure, production configuration and company-wide approvals.</p>
-			</div>
+			<img src="/assets/css_group_core/images/css-group-logo-white.png" alt="CSS Group" class="brand-logo">
+			<h1>CSS Group of Companies</h1>
+			<p>Administrator access</p>
+			<svg viewBox="0 0 240 200" aria-hidden="true"><ellipse cx="120" cy="178" rx="92" ry="14" fill="#000" opacity="0.18"/><g transform="translate(120 100)"><path d="M0 0 L0 -78 A78 78 0 0 1 67.5 39 Z" fill="#ffffff"/><path d="M0 0 L67.5 39 A78 78 0 0 1 -67.5 39 Z" fill="#7aa2e8"/><path d="M0 0 L-67.5 39 A78 78 0 0 1 0 -78 Z" fill="#f97316"/></g></svg>
 		</section>
 		<section class="login-card" aria-labelledby="login-title">
-			<p class="role-label">Administrator access</p>
-			<h2 id="login-title">Sign in to CSS Administration</h2>
+			<h2 id="login-title">{% if step == "choose" %}Welcome, {{ me }}{% else %}Administrator{% endif %}</h2>
+			{% if step == "choose" %}
+			<p class="role-label">Choose who to sign in as</p>
+			<label for="signinAs">Sign in as</label>
+			<select id="signinAs" data-csrf="{{ csrf_token }}">
+				<option value="">Myself (administrator)</option>
+				{% for u in users %}
+				<option value="{{ u.name }}">{{ u.full_name or u.name }} ({{ u.name }})</option>
+				{% endfor %}
+			</select>
+			<p class="login-note">Choosing a person shows you the system exactly as they see it, with their access. It is recorded and they are told.</p>
+			<button type="button" class="login-go" id="signinGo">Continue</button>
+			<p id="loginMessage" class="login-message" role="alert" aria-live="polite"></p>
+			<p class="login-note"><a href="#" id="signinOut">Sign out</a></p>
+			{% elif step == "denied" %}
+			<p class="role-label">This account is not an administrator.</p>
+			<button type="button" class="login-go" id="signinOut">Sign out</button>
+			{% else %}
+			<p class="role-label">Sign in with your administrator account</p>
 			<form id="cssLoginForm">
-				<label for="user">Username or email</label>
+				<label for="user">Email or username</label>
 				<input id="user" name="usr" type="text" autocomplete="username" required>
 				<label for="password">Password</label>
 				<input id="password" name="pwd" type="password" autocomplete="current-password" required>
 				<button type="submit" id="submitLogin">Sign in as administrator</button>
 				<p id="loginMessage" class="login-message" role="alert" aria-live="polite"></p>
 			</form>
-			<a class="user-link" href="/css-user-login">Need the operator or specialist login?</a>
+			{% endif %}
 		</section>
 	</main>
 	<script src="/assets/css_group_core/js/css-login.js"></script>

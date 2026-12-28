@@ -58,8 +58,8 @@ body {
 }
 
 /* Page tint, like RMS: a faint orange glow top-left, a faint brand glow top-right. */
-[data-theme="light"] body:not([data-path="login"]),
-:root body:not([data-path="login"]) {
+[data-theme="light"] body:not([data-path="login"]):not([data-path="admin-login"]),
+:root body:not([data-path="login"]):not([data-path="admin-login"]) {
 	background-image:
 		radial-gradient(at 0% 0%, hsla(24, 80%, 97%, 1) 0, transparent 50%),
 		radial-gradient(at 100% 0%, hsla(222, 70%, 96%, 0.8) 0, transparent 50%);
@@ -221,24 +221,70 @@ textarea:focus-visible {
 	color: var(--css-brand-on-accent);
 }
 
-/* ---- Login page: brand hero on the left, white card on the right (RMS layout) ---- */
-body[data-path="login"] {
+/* ---- Login page: white frame, rounded blue illustration panel left, form right ---- */
+body:is([data-path="login"], [data-path="admin-login"]) {
 	min-height: 100vh;
-	background:
-		linear-gradient(135deg, rgba(14, 42, 99, 0.82), rgba(20, 53, 122, 0.55)),
-		url("/assets/css_group_core/images/login-poster.webp") center / cover no-repeat fixed;
+	background: #14357a;
 }
 
-body[data-path="login"] .navbar,
-body[data-path="login"] footer,
-body[data-path="login"] .web-footer {
+body:is([data-path="login"], [data-path="admin-login"]) .navbar,
+body:is([data-path="login"], [data-path="admin-login"]) footer,
+body:is([data-path="login"], [data-path="admin-login"]) .web-footer {
 	display: none;
 }
 
-body[data-path="login"] main.container,
-body[data-path="login"] .page-content-wrapper,
-body[data-path="login"] .page_content {
+body:is([data-path="login"], [data-path="admin-login"]) main.container,
+body:is([data-path="login"], [data-path="admin-login"]) .page-content-wrapper,
+body:is([data-path="login"], [data-path="admin-login"]) .page_content {
 	background: transparent;
+}
+
+.css-login-frame {
+	position: fixed;
+	inset: 5vh 6vw;
+	background: #f7f8fb;
+	border-radius: 0.5rem;
+	box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+	z-index: 0;
+}
+
+.css-login-panel {
+	position: fixed;
+	left: calc(6vw + 18px);
+	top: calc(5vh + 18px);
+	bottom: calc(5vh + 18px);
+	width: min(40vw, 460px);
+	border-radius: 1.5rem;
+	background:
+		linear-gradient(160deg, #1b4aa3, #14357a 60%, #0e2a63);
+	color: #ffffff;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 28px;
+	text-align: center;
+	overflow: hidden;
+}
+
+.css-login-panel h2 {
+	margin: 0 0 6px;
+	font-size: 2rem;
+	font-weight: 700;
+	line-height: 1.15;
+	color: #ffffff;
+}
+
+.css-login-panel p {
+	margin: 0 0 20px;
+	opacity: 0.9;
+	font-size: 1rem;
+}
+
+.css-login-panel svg {
+	width: min(100%, 280px);
+	height: auto;
 }
 
 .for-login .page-card,
@@ -246,12 +292,14 @@ body[data-path="login"] .page_content {
 .for-signup .page-card,
 .for-email-login .page-card,
 .for-login-with-email-link .page-card {
-	background: #ffffff;
+	position: relative;
+	z-index: 2;
+	background: transparent;
 	border: 0;
-	border-radius: 1.75rem;
-	box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
-	padding: 28px 26px;
-	max-width: 400px;
+	box-shadow: none;
+	padding: 0;
+	max-width: 380px;
+	width: 100%;
 }
 
 .page-card-head {
@@ -259,27 +307,20 @@ body[data-path="login"] .page_content {
 	padding-bottom: 8px;
 }
 
-/* Company logo plate above the form (the logo has its own colours, so it sits on white) */
 .page-card-head .app-logo {
 	display: none;
 }
 
-.page-card-head::before {
-	content: "";
-	display: block;
-	width: 112px;
-	height: 64px;
-	margin: 0 auto 12px;
-	border-radius: var(--css-brand-radius);
-	background: #ffffff url("/assets/css_group_core/images/css-group-logo.png") center / contain no-repeat;
-	border-bottom: 4px solid var(--css-brand-accent);
-	box-sizing: border-box;
-}
-
 .page-card-head h4,
 .page-card-head .login-title {
-	font-weight: 700;
+	font-weight: 800;
+	font-size: 2rem;
 	color: #1a1d23;
+	text-align: center;
+}
+
+.page-card-subtitle {
+	text-align: center;
 }
 
 .for-login .form-control,
@@ -287,6 +328,7 @@ body[data-path="login"] .page_content {
 .for-signup .form-control {
 	min-height: 44px;
 	border-radius: 0.5rem;
+	background: #ffffff;
 }
 
 .for-login .btn-primary,
@@ -310,39 +352,64 @@ body[data-path="login"] .page_content {
 	color: #14357a;
 }
 
-/* Hero text on wide screens only */
+/* Staff / Administrator switch */
+.css-login-tabs {
+	display: flex;
+	gap: 4px;
+	padding: 4px;
+	margin: 0 0 14px;
+	background: #e8eefb;
+	border-radius: 0.6rem;
+}
+
+.css-login-tabs button {
+	flex: 1;
+	border: 0;
+	border-radius: 0.45rem;
+	padding: 8px 10px;
+	background: transparent;
+	color: #14357a;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.css-login-tabs button.on {
+	background: #14357a;
+	color: #ffffff;
+}
+
+.css-login-hint {
+	text-align: center;
+	color: #5b6475;
+	font-size: 0.85rem;
+	margin: 0 0 10px;
+}
+
 @media (min-width: 992px) {
-	body[data-path="login"]::before {
-		content: "CSS Group of Companies";
-		position: fixed;
-		left: 6vw;
-		top: 24vh;
-		width: 40vw;
-		font-size: 3rem;
-		font-weight: 700;
-		line-height: 1.1;
-		color: #ffffff;
-		text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-		pointer-events: none;
-	}
-
-	body[data-path="login"]::after {
-		content: "Production and Operations Management";
-		position: fixed;
-		left: 6vw;
-		top: calc(24vh + 7.5rem);
-		width: 36vw;
-		font-size: 1.5rem;
-		font-weight: 400;
-		color: rgba(255, 255, 255, 0.92);
-		pointer-events: none;
-	}
-
-	body[data-path="login"] main.container,
-	body[data-path="login"] .page-content-wrapper {
+	body:is([data-path="login"], [data-path="admin-login"]) main.container,
+	body:is([data-path="login"], [data-path="admin-login"]) .page-content-wrapper {
 		display: flex;
 		justify-content: flex-end;
-		padding-right: 8vw;
+		align-items: center;
+		min-height: 100vh;
+		padding-right: calc(6vw + 6vw);
+	}
+}
+
+@media (max-width: 991px) {
+	.css-login-panel {
+		display: none;
+	}
+
+	.css-login-frame {
+		inset: 0;
+		border-radius: 0;
+	}
+
+	body:is([data-path="login"], [data-path="admin-login"]) main.container {
+		position: relative;
+		z-index: 2;
+		padding: 32px 20px;
 	}
 }
 
@@ -381,3 +448,58 @@ body[data-path="login"] .page_content {
 		--icon-stroke: var(--css-brand-accent);
 	}
 }
+
+/* Staff sign in with their company account only: no Google, Facebook or other social buttons */
+.social-logins,
+.social-login-buttons,
+.login-button-wrapper,
+.page-card .login-divider,
+.for-login .login-divider {
+	display: none !important;
+}
+
+/* Remove Frappe's own white box around the form so it sits straight on the frame */
+body:is([data-path="login"], [data-path="admin-login"]) .page-card,
+body:is([data-path="login"], [data-path="admin-login"]) .for-login .page-card {
+	background: transparent !important;
+	box-shadow: none !important;
+	border: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+}
+
+.btn-login-with-email-link,
+.page-card .btn-login-with-email-link {
+	display: none !important;
+}
+
+.page-card-head h4,
+.page-card-head .login-title {
+	font-size: 1.75rem;
+}
+
+@media (min-width: 992px) {
+	body:is([data-path="login"], [data-path="admin-login"]) main.container,
+	body:is([data-path="login"], [data-path="admin-login"]) .page-content-wrapper {
+		padding-top: 0;
+		padding-bottom: 0;
+		align-items: center;
+	}
+}
+
+.page-card-head::before { display: none !important; }
+
+.css-login-logo {
+	margin-bottom: 18px;
+}
+
+.css-login-logo img { display: block; width: 150px; height: auto; }
+
+.css-admin-note { text-align: center; color: #5b6475; font-size: 0.85rem; margin: 0 0 12px; }
+.css-admin-msg { color: #b42318; font-size: 0.85rem; min-height: 1.2em; margin: 6px 0; text-align: center; }
+.css-admin-field { margin-bottom: 12px; }
+.css-admin-field label { display: block; font-size: 0.8rem; color: #5b6475; margin-bottom: 4px; }
+.css-admin-field .form-control { width: 100%; min-height: 44px; border-radius: 0.5rem; background: #fff; }
+.css-admin-btn { width: 100%; min-height: 44px; border: 0; border-radius: 0.5rem; background: #14357a; color: #fff; font-weight: 600; cursor: pointer; }
+.css-admin-btn:disabled { opacity: 0.6; }
+.css-admin-link { display: block; text-align: center; margin-top: 14px; font-size: 0.85rem; }

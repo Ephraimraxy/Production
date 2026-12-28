@@ -9,25 +9,23 @@
 <body class="css-login css-user-login">
 	<main class="login-shell">
 		<section class="login-hero">
-			<img src="/assets/css_group_core/images/css-group-logo.png" alt="CSS" class="brand-logo">
-			<div>
-				<p class="eyebrow">CSS Production Suite</p>
-				<h1>Operations Login</h1>
-				<p>Enter production data and open only the operational tools assigned to your role.</p>
-			</div>
+			<img src="/assets/css_group_core/images/css-group-logo-white.png" alt="CSS Group" class="brand-logo">
+			<h1>CSS Group of Companies</h1>
+			<p>Production and Operations Management</p>
+			<svg viewBox="0 0 240 200" aria-hidden="true"><ellipse cx="120" cy="178" rx="92" ry="14" fill="#000" opacity="0.18"/><g transform="translate(120 100)"><path d="M0 0 L0 -78 A78 78 0 0 1 67.5 39 Z" fill="#ffffff"/><path d="M0 0 L67.5 39 A78 78 0 0 1 -67.5 39 Z" fill="#7aa2e8"/><path d="M0 0 L-67.5 39 A78 78 0 0 1 0 -78 Z" fill="#f97316"/></g></svg>
 		</section>
 		<section class="login-card" aria-labelledby="login-title">
-			<p class="role-label">Operator and specialist access</p>
-			<h2 id="login-title">Sign in to CSS Operations</h2>
+			<h2 id="login-title">Sign In</h2>
+			<p class="role-label">Sign in to operations with your work account</p>
 			<form id="cssLoginForm">
-				<label for="user">Username or email</label>
+				<label for="user">Email or username</label>
 				<input id="user" name="usr" type="text" autocomplete="username" required>
 				<label for="password">Password</label>
 				<input id="password" name="pwd" type="password" autocomplete="current-password" required>
+				<p class="forgot"><a href="/login#forgot">Forgot password?</a></p>
 				<button type="submit" id="submitLogin">Sign in to operations</button>
 				<p id="loginMessage" class="login-message" role="alert" aria-live="polite"></p>
 			</form>
-			<a class="user-link" href="/css-admin-login">CSS administrator login</a>
 		</section>
 	</main>
 	<script src="/assets/css_group_core/js/css-login.js"></script>

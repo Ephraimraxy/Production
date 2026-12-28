@@ -33,7 +33,7 @@
 				src.includes("splash") ||
 				img.classList.contains("app-logo")
 			) {
-				img.setAttribute("src", CSS_LOGO);
+				if (src !== CSS_LOGO) img.setAttribute("src", CSS_LOGO); /* only when different, or the observer re-triggers itself forever */
 			}
 		});
 	}
@@ -62,9 +62,8 @@
 	}
 
 	function applyBranding() {
-		document.title = document.title
-			.replaceAll("ERPNext", "CSS ERP Suite")
-			.replaceAll("Frappe", CSS_TITLE);
+		const title = document.title.replaceAll("ERPNext", "CSS ERP Suite").replaceAll("Frappe", CSS_TITLE);
+		if (title !== document.title) document.title = title;
 		rebrandAppCards();
 	}
 

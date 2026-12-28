@@ -7,9 +7,17 @@ app_description = "CSS Group production and operations management"
 app_email = "css-core@example.invalid"
 app_license = "mit"
 app_logo_url = "/assets/css_group_core/images/css-group-logo.png"
-app_include_css = "/assets/css_group_core/css/css_group_core.css"
-app_include_js = "/assets/css_group_core/js/css_branding.js"
+app_include_css = [
+	"/assets/css_group_core/css/css_group_core.css",
+	"/assets/css_group_core/css/help_center.css",
+]
+app_include_js = [
+	"/assets/css_group_core/js/css_branding.js",
+	"/assets/css_group_core/js/help_center.js",
+]
+boot_session = "css_group_core.help_center.boot_session"
 web_include_css = "/assets/css_group_core/css/css_group_core.css"
+web_include_js = "/assets/css_group_core/js/login_portal.js"
 app_home = "/app/css-operations"
 
 before_install = "css_group_core.install.before_install"

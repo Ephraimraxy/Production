@@ -1,0 +1,104 @@
+/* Guided tour, Help button and assistant panel. Brand blue, orange accent. */
+.css-help-fab {
+	position: fixed;
+	right: 18px;
+	bottom: 18px;
+	z-index: 1040;
+	border: 0;
+	border-radius: 999px;
+	padding: 11px 20px;
+	background: #14357a;
+	color: #fff;
+	font-weight: 700;
+	box-shadow: 0 6px 20px rgba(14, 42, 99, 0.35);
+	cursor: pointer;
+}
+
+.css-help-fab:hover { background: #0e2a63; }
+
+.css-tour-spot {
+	position: fixed;
+	z-index: 1050;
+	border-radius: 10px;
+	box-shadow: 0 0 0 9999px rgba(10, 20, 45, 0.62), 0 0 0 3px #f97316;
+	pointer-events: none;
+	transition: all 0.25s ease;
+}
+
+.css-tour-card {
+	position: fixed;
+	z-index: 1060;
+	left: 50%;
+	transform: translateX(-50%);
+	width: min(360px, calc(100vw - 24px));
+	background: #fff;
+	color: #1a1d23;
+	border-radius: 14px;
+	padding: 16px 18px 14px;
+	box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 992px) {
+	.css-tour-card { left: 280px; transform: none; }
+}
+
+.css-tour-head { display: flex; align-items: center; justify-content: space-between; }
+.css-tour-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #14357a; }
+.css-tour-x { border: 0; background: transparent; font-size: 22px; line-height: 1; color: #5b6475; cursor: pointer; }
+.css-tour-title { margin: 6px 0 4px; font-size: 18px; font-weight: 700; }
+.css-tour-body { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: #3b4252; }
+.css-tour-actions { display: flex; justify-content: space-between; gap: 8px; }
+.css-tour-dots { display: flex; gap: 6px; justify-content: center; margin-top: 12px; }
+.css-tour-dots span { width: 7px; height: 7px; border-radius: 50%; background: #d3dbea; }
+.css-tour-dots span.on { background: #14357a; width: 20px; border-radius: 4px; }
+
+.css-btn { border: 0; border-radius: 8px; padding: 8px 16px; font-weight: 600; cursor: pointer; }
+.css-btn-primary { background: #14357a; color: #fff; }
+.css-btn-ghost { background: #e8eefb; color: #14357a; }
+.css-btn-text { background: transparent; color: #5b6475; }
+.css-btn:disabled { opacity: 0.5; cursor: default; }
+
+.css-help-panel {
+	position: fixed;
+	right: 18px;
+	bottom: 70px;
+	z-index: 1045;
+	width: min(380px, calc(100vw - 24px));
+	max-height: min(620px, calc(100vh - 100px));
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	background: #fff;
+	border-radius: 14px;
+	padding: 12px;
+	box-shadow: 0 18px 50px rgba(0, 0, 0, 0.3);
+	overflow: hidden;
+}
+
+.css-help-panel[hidden] { display: none; }
+.css-help-head { display: flex; justify-content: space-between; align-items: center; color: #14357a; }
+.css-help-quick { display: flex; gap: 8px; flex-wrap: wrap; }
+.css-chat-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; min-height: 140px; }
+.css-chat-msg { padding: 9px 12px; border-radius: 12px; font-size: 13.5px; line-height: 1.45; white-space: pre-wrap; max-width: 92%; }
+.css-chat-bot { background: #eef2fb; align-self: flex-start; }
+.css-chat-me { background: #14357a; color: #fff; align-self: flex-end; }
+.css-chat-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+.css-chat-pending { border: 1px solid #f97316; background: #fff7f0; border-radius: 10px; padding: 10px; font-size: 13px; }
+.css-chat-pending p { margin: 4px 0 8px; }
+.css-chat-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.css-chip { border: 1px solid #c9d5ee; background: #fff; color: #14357a; border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+.css-chat-form { display: flex; gap: 6px; }
+.css-chat-form input { flex: 1; }
+
+.css-actas { border: 1px solid #c9d5ee; border-radius: 10px; padding: 8px 10px; background: #f6f8fd; }
+.css-actas summary { cursor: pointer; font-weight: 600; color: #14357a; }
+.css-actas .form-control { margin: 6px 0; }
+.css-actas-note { font-size: 12px; color: #5b6475; margin: 6px 0 0; }
+
+.css-guide { max-width: 820px; margin: 0 auto; padding: 16px; }
+.css-guide-search { margin: 8px 0 14px; }
+.css-guide-topic { background: #fff; border: 1px solid #dfe5f3; border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
+.css-guide-topic summary { cursor: pointer; font-weight: 600; color: #14357a; }
+.css-guide-steps li { margin: 4px 0; }
+.css-guide-glossary dt { color: #14357a; margin-top: 8px; }
+.css-guide-glossary dd { margin: 0; }
