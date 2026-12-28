@@ -1,6 +1,7 @@
 # CSS Operations: operational-readiness proposal
 
 **Status:** Draft recommendation; not approved CSS policy and not applied to any site  
+**Update (2026-12-28):** later work added a labelled starter-data pack so the system can run before CSS supplies real figures (see `docs/STARTER_DATA_AND_RESET.md`). The inventory below is an earlier snapshot of the test site and the gaps it lists for real CSS data (unit and warehouse ownership, approvers, quality limits, machine rates, recipes) are still open  
 **Updated:** 2026-12-24
 
 This proposal is based on records previously inspected in the local Docker bench sites `cssgroup.localhost` and `restore-test.localhost`. These are not verified as production sites. No external live ERPNext environment was accessed. The Docker engine is unavailable in the current session, so current site schema and records could not be rechecked today.

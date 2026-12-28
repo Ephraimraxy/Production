@@ -249,3 +249,23 @@ remove the unused ones with one button. See [docs/STARTER_DATA_AND_RESET.md](doc
 * **Sign in pages.** `/css-user-login` for staff (never links to the administrator page) and `/css-admin-login` for administrators.
   After the administrator signs in they choose "Myself" or any enrolled person to act as (Frappe's recorded impersonation: a reason is logged
   and the person is notified). The list of people is only built for a signed-in administrator, never on a public page.
+
+## Current status (2026-12-28)
+
+**Built and tested on the test site (all merged, `tests` check green):**
+organizational units and access scoping; production calendar, shift patterns, capacity profiles and plans; manufacturing runs and
+reconciliation; downtime and offline phone entry with supervisor review; quality, food safety, maintenance and safety records;
+loss tolerance and substitution approval; reports and home-page KPI cards; the RMS attendance feed (push) with an admin source switch;
+labelled starter data with a practice run through the real ERPNext chain; guided tour, written guides, Help assistant; role-based sign-in pages.
+
+**Placeholder, not real CSS data:** everything loaded by Starter Setup is labelled STARTER. The practice run proves the chain works;
+it is not a real CSS production run.
+
+**Not done:**
+* No live deployment and no staging server; the RMS attendance link has not been run against the real RMS database.
+* Real CSS data: units and warehouse owners, approvers, quality limits, machine rates and recipes.
+* Approval delegation and automatic escalation; effective-dated configuration revisions (today a locked record is changed by cancel and amend).
+* A richer management dashboard (trend charts, drill-downs, group-wide view); KPI definitions still need CSS sign-off.
+* Printed-form layouts; the contact email is still a placeholder.
+
+No percentage of completion is claimed: none has been measured against a written requirements list.
