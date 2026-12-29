@@ -158,6 +158,23 @@ class TestRmsLink(FrappeTestCase):
 	def test_only_the_fixed_read_only_path_on_the_site_is_ever_called(self):
 		self.assertEqual(attendance_link.endpoint_for("https://cssgrouprms.com/admin/login?x=1"), "https://cssgrouprms.com/api/integration/attendance")
 
+	def test_the_window_always_ends_on_the_utc_date_even_just_after_local_midnight(self):
+		from datetime import date
+
+		self._link_on()
+		seen = {}
+
+		def fake_get(url, **kw):
+			seen.update(kw["params"])
+			return self.Fake(200, {"rows": []})
+
+		# the site's own date has already moved on to the 31st, but in UTC it is still the 30th
+		with patch.object(attendance_link, "utc_today", return_value=date(2030, 1, 30)), \
+				patch.object(frappe.utils, "nowdate", return_value="2030-01-31"), \
+				patch.object(attendance_link, "check_address"), patch("requests.get", side_effect=fake_get):
+			attendance_link.pull_attendance(days_back=3)
+		self.assertEqual((seen["from"], seen["to"]), ("2030-01-28", "2030-01-30"))
+
 	def test_rows_are_mapped_like_the_feed_script_and_guesses_are_never_made(self):
 		rows, skipped = attendance_link.map_rows([
 			{"staffId": "101", "date": "2030-01-02", "hoursWorked": 7.5, "manualStatus": None},

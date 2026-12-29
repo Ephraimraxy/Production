@@ -103,3 +103,12 @@ Make sure `req.ip` is correct behind your reverse proxy (`trust proxy`).
 * The key is stored encrypted and never displayed again. The test reports status and a row count, never the content.
 * Hand-marked absence, leave and holiday rows and rows with no hours are skipped, never guessed. Repeating a pull creates no duplicates.
 * If RMS is down or the key is switched off, the hourly job records the problem on the settings page and stops harmlessly.
+
+## Review of the RMS change (commit a43c535), 2026-12-29
+
+Read-only review of the diff. Not run against live RMS.
+
+* Matches the design: hashed key shown once; 30 days default, 90 maximum; optional allowed addresses; one endpoint returning four columns over a window of at most 31 days; every refusal is the same plain 401; per-key and bad-attempt rate limits; one log line per use; Super Admin only for create, switch off and delete.
+* Queries are parameterised. The route is mounted before the billing gate and does not use the sign-in system. The Integrations screen does not render the key as HTML.
+* Window rule to know: RMS refuses a window that ends after today **in UTC**. The Production side now builds its window from the UTC date, so the hour after local midnight is not refused.
+* Left for the RMS owner: confirm nginx passes the caller's real address (needed only if allowed addresses are set), and create and use a key on the live screen. Neither was checked here.
