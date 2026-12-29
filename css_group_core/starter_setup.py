@@ -350,6 +350,10 @@ def load_all_defaults(company=None, practice_run=1, commit=True):
 	from css_group_core.kpi_definitions import ensure_default_kpis
 	from css_group_core.policy import ensure_default_policy
 
+	if not (company or _default_company()):
+		from css_group_core.accounts_setup import setup_basics
+
+		company = setup_basics(commit=False)["company"]
 	loaded = load_starter_data(company, commit=False)
 	kpis = ensure_default_kpis()
 	policy_rows = ensure_default_policy()
