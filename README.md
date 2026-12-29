@@ -267,6 +267,6 @@ it is not a real CSS production run.
 * Real CSS data: units and warehouse owners, approvers, quality limits, machine rates and recipes.
 * Real approval policy (who approves what) is not configured. CI already installs a fresh site and upgrades one from an earlier release commit; the same checks have not been rehearsed on CSS's own server. Organization changes are now recorded with an as-of view; other configuration (rates, limits) is still changed by cancel and amend, not by effective-dated revisions.
 * A richer management dashboard (trend charts, drill-downs, group-wide view); KPI definitions still need CSS sign-off.
-* Printed-form layouts; the contact email is still a placeholder.
+* The contact email is still a placeholder.
 
 No percentage of completion is claimed: none has been measured against a written requirements list.

@@ -1030,6 +1030,31 @@
         "Units that existed before this feature was added start from one Baseline line. Earlier changes to them are not known.",
         "Organization History lists every line. Lines cannot be edited or deleted."
       ]
+    },
+    {
+      "id": "printing",
+      "title": "Printing a plan, a run or a reconciliation",
+      "audience": "everyone",
+      "keywords": [
+        "print",
+        "printout",
+        "pdf",
+        "paper",
+        "sign",
+        "signature",
+        "sheet",
+        "form",
+        "report"
+      ],
+      "route": "/app/css-manufacturing-run",
+      "summary": "Each plan, manufacturing run and reconciliation has a ready printed form with a place to sign.",
+      "steps": [
+        "Open the record, then press the Print button (or the menu, then Print).",
+        "Choose the CSS format: Production Plan Sheet, Manufacturing Run Sheet or Reconciliation Report.",
+        "Press Print or Get PDF. Drafts are stamped DRAFT - NOT FINAL so nobody mistakes them for approved paper.",
+        "The sign-off boxes at the bottom are for name, signature and date.",
+        "The plan sheet shows the annual, monthly and weekly targets. The daily and shift targets stay in the system."
+      ]
     }
   ]
 }
