@@ -419,3 +419,7 @@ has_permission["CSS Approval Request"] = (
 scheduler_events = {
 	"hourly": ["css_group_core.approvals.escalate_due_approvals"],
 }
+
+doc_events["CSS Organizational Unit"] = {
+	"on_update": "css_group_core.org_history.record_unit_history",
+}
