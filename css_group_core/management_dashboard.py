@@ -4,7 +4,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, getdate, nowdate
 
-from css_group_core import dashboard_kpi
+from css_group_core import dashboard_kpi, kpi_definitions
 from css_group_core.management import (
 	MAINTENANCE_FIELDS,
 	get_permitted_maintenance_events,
@@ -63,8 +63,13 @@ def get_dashboard(company, from_date=None, to_date=None, css_organizational_unit
 
 	now = dashboard_kpi.headline(runs, recons, events, today)
 	before = dashboard_kpi.headline(prev_runs, prev_recons, events, prev_to)
-	lower_is_better = {"downtime_hours", "flagged_runs", "unexplained_loss_percent", "over_tolerance", "overdue_maintenance"}
-	changes = {k: dashboard_kpi.change(now[k], before.get(k), k in lower_is_better) for k in now if k != "overdue_maintenance"}
+	defs = kpi_definitions.get_definitions()
+	changes = {k: dashboard_kpi.change(now[k], before.get(k), defs[k]["lower_is_better"]) for k in now if k != "overdue_maintenance"}
+	tiles = [
+		{"key": k, "label": d["label"], "description": d["description"], "unit": d["unit"], "target": d["target_value"],
+			"status": kpi_definitions.target_status(now.get(k), d["target_value"], d["lower_is_better"])}
+		for k, d in defs.items() if d["enabled"] and k in now
+	]
 
 	return {
 		"company": company,
@@ -72,9 +77,10 @@ def get_dashboard(company, from_date=None, to_date=None, css_organizational_unit
 		"to_date": str(to_date),
 		"previous": {"from_date": str(prev_from), "to_date": str(prev_to)},
 		"headline": now,
+		"tiles": tiles,
 		"changes": changes,
 		"trend": dashboard_kpi.trend(runs, from_date, to_date),
 		"units": dashboard_kpi.by_unit(runs, recons, unit_names),
 		"exceptions": dashboard_kpi.exceptions(runs, recons, events, today),
-		"definitions": dashboard_kpi.DEFINITIONS,
+		"definitions": {k: d["description"] for k, d in defs.items()},
 	}

@@ -147,6 +147,12 @@ def after_migrate():
 	from css_group_core.org_history import ensure_baseline
 
 	ensure_baseline()
+	from css_group_core.kpi_definitions import ensure_default_kpis
+
+	ensure_default_kpis()
+	from css_group_core.policy import ensure_default_policy
+
+	ensure_default_policy()
 	for role_name in CSS_ROLES:
 		if not frappe.db.exists("Role", role_name):
 			frappe.get_doc(

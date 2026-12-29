@@ -1,0 +1,108 @@
+{
+  "actions": [],
+  "allow_import": 0,
+  "allow_rename": 0,
+  "autoname": "field:kpi_key",
+  "creation": "2026-12-29 12:00:00.000000",
+  "doctype": "DocType",
+  "document_type": "Setup",
+  "engine": "InnoDB",
+  "field_order": [
+    "kpi_key",
+    "label",
+    "description",
+    "unit",
+    "lower_is_better",
+    "target_value",
+    "is_enabled"
+  ],
+  "fields": [
+    {
+      "fieldname": "kpi_key",
+      "fieldtype": "Data",
+      "label": "Key",
+      "reqd": 1,
+      "unique": 1,
+      "read_only_depends_on": "eval:!doc.__islocal",
+      "description": "Fixed. The dashboard calculates each key in its own way."
+    },
+    {
+      "fieldname": "label",
+      "fieldtype": "Data",
+      "label": "Name shown",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "description",
+      "fieldtype": "Small Text",
+      "label": "Definition (plain words)",
+      "reqd": 1
+    },
+    {
+      "fieldname": "unit",
+      "fieldtype": "Data",
+      "label": "Unit shown after the number",
+      "in_list_view": 1,
+      "description": "For example % or h. Leave blank for a plain count."
+    },
+    {
+      "fieldname": "lower_is_better",
+      "fieldtype": "Check",
+      "label": "Lower is better",
+      "in_list_view": 1,
+      "description": "Tick for things like downtime, where a fall is good news."
+    },
+    {
+      "fieldname": "target_value",
+      "fieldtype": "Float",
+      "label": "Target",
+      "in_list_view": 1,
+      "description": "Leave blank for no target. The tile turns green when the figure meets it and red when it does not."
+    },
+    {
+      "fieldname": "is_enabled",
+      "fieldtype": "Check",
+      "label": "Show on the dashboard",
+      "default": "1",
+      "in_list_view": 1
+    }
+  ],
+  "icon": "graph",
+  "links": [],
+  "modified": "2026-12-29 12:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "CSS Group Core",
+  "name": "CSS KPI Definition",
+  "naming_rule": "By fieldname",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "role": "System Manager"
+    },
+    {
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "role": "CSS Core Manager"
+    },
+    {
+      "read": 1,
+      "role": "CSS Production Executor"
+    },
+    {
+      "read": 1,
+      "role": "CSS Reconciliation Approver"
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "title_field": "label",
+  "track_changes": 1
+}

@@ -945,6 +945,7 @@
       "route": "/app/css-approval-workflow-rule",
       "summary": "A rule says which role must approve a type of record, for which company or unit, between which dates. No rules exist until you create them.",
       "steps": [
+        "The quickest way is Approval Policy, which holds proposed defaults. Use this page only for a single rule outside that table.",
         "Open Approval Workflow Rules and create a new one.",
         "Choose the document type, for example Production Plan or Loss Tolerance, and the role that must approve it.",
         "Leave Company and Unit blank to cover everyone, or fill them in to narrow it. The most specific rule wins. Two equally specific rules at the same time are refused.",
@@ -1054,6 +1055,84 @@
         "Press Print or Get PDF. Drafts are stamped DRAFT - NOT FINAL so nobody mistakes them for approved paper.",
         "The sign-off boxes at the bottom are for name, signature and date.",
         "The plan sheet shows the annual, monthly and weekly targets. The daily and shift targets stay in the system."
+      ]
+    },
+    {
+      "id": "approval-policy",
+      "title": "Approval policy: proposed defaults you can edit",
+      "audience": "admin",
+      "keywords": [
+        "policy",
+        "approval policy",
+        "default",
+        "proposed",
+        "who approves",
+        "switch on",
+        "approval rules",
+        "escalation",
+        "edit policy"
+      ],
+      "route": "/app/css-policy-settings",
+      "summary": "The system arrives with a proposed approval policy so you can react to something concrete. Change it to suit CSS, then switch it on.",
+      "steps": [
+        "Open Approval Policy (CSS Administration, Approvals & People). The table already lists who approves each kind of record and who it escalates to.",
+        "Edit any row, add a row, or untick Include for things you do not want controlled yet. Each row needs both an escalation role and hours, or neither.",
+        "Choose the company and how many months the rules stay valid.",
+        "Press Switch on approval rules. The system creates the real rules. Anything already in force is left alone.",
+        "If you are not the Administrator, a different manager must activate the rules you created. They are listed as waiting.",
+        "The Status table shows what is in force and whether it matches this table. Change a rule later by editing the table and cancelling the old rule first."
+      ]
+    },
+    {
+      "id": "kpi-definitions",
+      "title": "Changing what the dashboard numbers mean",
+      "audience": "admin",
+      "keywords": [
+        "kpi",
+        "definition",
+        "target",
+        "dashboard number",
+        "oee target",
+        "lower is better",
+        "rename",
+        "hide",
+        "figure",
+        "measure"
+      ],
+      "route": "/app/css-kpi-definition",
+      "summary": "Each number on the Management Dashboard has a plain-words definition, a target and a direction. All of it is yours to edit.",
+      "steps": [
+        "Open KPI Definitions (CSS Administration, Approvals & People).",
+        "Open a figure. Change its name, its definition in plain words, the unit, and whether lower is better.",
+        "Set a target. The dashboard tile turns green when the target is met and red when it is missed. Leave it empty for no target.",
+        "Untick Show on the dashboard to hide a figure.",
+        "You cannot add a brand new figure here: the dashboard can only calculate the ones listed. Ask for a new one to be built.",
+        "Your edits are never overwritten when the system is updated."
+      ]
+    },
+    {
+      "id": "rms-link",
+      "title": "Placing the CSS-RMS attendance link",
+      "audience": "admin",
+      "keywords": [
+        "rms",
+        "link",
+        "attendance link",
+        "fingerprint",
+        "token",
+        "url",
+        "connect",
+        "zkteco",
+        "address"
+      ],
+      "route": "/app/css-attendance-settings",
+      "summary": "Put the CSS-RMS address and access token in one place, and test that it can be reached, when you have them.",
+      "steps": [
+        "Open Attendance Settings (CSS Administration).",
+        "In CSS-RMS link, tick Use the CSS-RMS link, type the address (it must start with https://) and paste the access token. The token is stored encrypted and is not shown again.",
+        "Save, then press Test connection. It only reads. It reports the status, never the content, and it will not call addresses inside a private network.",
+        "Choose the attendance source at the top: RMS fingerprint, the production app's own records, or both compared.",
+        "The feed script on the RMS host still does the sending and stays read-only on RMS. Never point a test at the live RMS database."
       ]
     }
   ]

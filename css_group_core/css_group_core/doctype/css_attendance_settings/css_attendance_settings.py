@@ -10,3 +10,6 @@ class CSSAttendanceSettings(Document):
 			frappe.throw("Choose a valid attendance source.")
 		if (self.mismatch_tolerance_minutes or 0) < 0:
 			frappe.throw("Mismatch tolerance cannot be negative.")
+		from css_group_core.attendance_link import validate_settings
+
+		validate_settings(self)

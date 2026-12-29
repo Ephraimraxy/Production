@@ -7,16 +7,96 @@
   "issingle": 1,
   "module": "CSS Group Core",
   "name": "CSS Attendance Settings",
-  "field_order": ["attendance_source", "mismatch_tolerance_minutes", "note"],
+  "field_order": [
+    "attendance_source",
+    "mismatch_tolerance_minutes",
+    "note",
+    "rms_section",
+    "rms_link_enabled",
+    "rms_url",
+    "rms_token",
+    "rms_days_back",
+    "rms_last_test"
+  ],
   "fields": [
-    {"fieldname": "attendance_source", "fieldtype": "Select", "label": "Attendance Source", "options": "CSS-RMS Fingerprint\nProduction App Records\nBoth (Compare)", "default": "Both (Compare)", "reqd": 1, "description": "Which record production reports use. Admin can change this at any time."},
-    {"fieldname": "mismatch_tolerance_minutes", "fieldtype": "Int", "label": "Mismatch Tolerance (minutes)", "default": "15", "description": "When both sources are on, clock times further apart than this are flagged."},
-    {"fieldname": "note", "fieldtype": "Small Text", "label": "Last Change Note"}
+    {
+      "fieldname": "attendance_source",
+      "fieldtype": "Select",
+      "label": "Attendance Source",
+      "options": "CSS-RMS Fingerprint\nProduction App Records\nBoth (Compare)",
+      "default": "Both (Compare)",
+      "reqd": 1,
+      "description": "Which record production reports use. Admin can change this at any time."
+    },
+    {
+      "fieldname": "mismatch_tolerance_minutes",
+      "fieldtype": "Int",
+      "label": "Mismatch Tolerance (minutes)",
+      "default": "15",
+      "description": "When both sources are on, clock times further apart than this are flagged."
+    },
+    {
+      "fieldname": "note",
+      "fieldtype": "Small Text",
+      "label": "Last Change Note"
+    },
+    {
+      "fieldname": "rms_section",
+      "fieldtype": "Section Break",
+      "label": "CSS-RMS link",
+      "description": "Place the link here when you have it. Nothing is sent to RMS from this page; the test only reads."
+    },
+    {
+      "fieldname": "rms_link_enabled",
+      "fieldtype": "Check",
+      "label": "Use the CSS-RMS link"
+    },
+    {
+      "fieldname": "rms_url",
+      "fieldtype": "Data",
+      "label": "CSS-RMS address",
+      "options": "URL",
+      "description": "Must start with https://. Example: https://rms.your-domain.com",
+      "depends_on": "rms_link_enabled"
+    },
+    {
+      "fieldname": "rms_token",
+      "fieldtype": "Password",
+      "label": "Access token for the link",
+      "depends_on": "rms_link_enabled",
+      "description": "Stored encrypted. Never shown again after saving."
+    },
+    {
+      "fieldname": "rms_days_back",
+      "fieldtype": "Int",
+      "label": "Re-read the last (days)",
+      "default": "3",
+      "depends_on": "rms_link_enabled"
+    },
+    {
+      "fieldname": "rms_last_test",
+      "fieldtype": "Small Text",
+      "label": "Last connection test",
+      "read_only": 1
+    }
   ],
   "permissions": [
-    {"role": "System Manager", "read": 1, "write": 1, "create": 1},
-    {"role": "CSS Core Manager", "read": 1, "write": 1, "create": 1},
-    {"role": "CSS Core User", "read": 1}
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "CSS Core Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "CSS Core User",
+      "read": 1
+    }
   ],
   "track_changes": 1
 }

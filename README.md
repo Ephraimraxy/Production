@@ -259,6 +259,8 @@ loss tolerance and substitution approval; reports and home-page KPI cards; the R
 labelled starter data with a practice run through the real ERPNext chain; guided tour, written guides, Help assistant; role-based sign-in pages;
 configurable approval rules with delegation, escalation and frozen (fingerprinted) plan snapshots (no rules are preconfigured; CSS must supply its approval policy).
 
+**Editable proposals:** the approval policy (CSS Policy Settings), the dashboard KPI definitions and targets (CSS KPI Definition) and the CSS-RMS link settings (Attendance Settings) arrive pre-filled with proposed defaults that administrators edit; they are never overwritten by updates.
+
 **Placeholder, not real CSS data:** everything loaded by Starter Setup is labelled STARTER. The practice run proves the chain works;
 it is not a real CSS production run.
 

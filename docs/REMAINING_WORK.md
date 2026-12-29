@@ -13,6 +13,7 @@ Each line was checked in the code, in CI, or by running it. "Needs CSS" means so
 | Backup and restore scripts | Run again on 2026-12-29 with the current code: backup taken, restored into a throw-away site, dropped |
 | Management Dashboard (headline numbers vs previous period, trends, units side by side, needs-attention list) | 8 tests; browser-checked; reads only what the user may read |
 | Printed forms: plan, run, reconciliation (A4, DRAFT stamp, sign-off boxes) | Rendered from real practice records in tests; plan sheet fits one page |
+| Editable proposed policy, KPI definitions with targets, and CSS-RMS link settings with a safe test button | 13 tests; policy switch-on creates the real rules |
 | Organization history: every structural change recorded with a fingerprint; tree viewable as of a past date | 7 tests including tamper detection and access |
 
 ## Things to know about how approvals behave
@@ -23,11 +24,11 @@ Each line was checked in the code, in CI, or by running it. "Needs CSS" means so
 ## Not done
 | # | Item | Who | Notes |
 |---|---|---|---|
-| 1 | Real approval policy: who approves plans, specifications, tolerances; escalation roles and hours; who may delegate | Needs CSS | Engine ready; no rule is preconfigured |
+| 1 | Management reviews the proposed approval policy and presses Switch on | Needs CSS | Proposed table is pre-filled and editable in Approval Policy; nothing is in force until switched on |
 | 2 | Real data: units, warehouse owners, products, recipes, machine capacities, quality limits, named users | Needs CSS | Everything now loaded is labelled STARTER |
 | 3 | Staging/production server and rehearsal of install, upgrade, backup and restore there | Needs a server | `deploy/STAGING.md` has the steps |
-| 4 | Live RMS attendance link: schedule the feed on the RMS host, read-only, never staged against live RMS | Needs RMS host access | Script tested only on made-up rows |
-| 5 | KPI definitions for the dashboard signed off by CSS (the working definitions show on hover) | Needs CSS | Change them in `dashboard_kpi.py` if CSS wants different ones |
+| 4 | Place the real RMS address and token in Attendance Settings, then schedule the feed on the RMS host (read-only) | Needs the RMS address and token | The settings page and safe test button exist; the feed script has only run on made-up rows |
+| 5 | Management reviews the KPI definitions and targets | Needs CSS | Editable in KPI Definitions; proposed targets are pre-filled |
 | 6 | Effective-dated history for configuration other than the organization tree and plans (rates, limits, specifications) | Build, after CSS decides what needs it | Today these change by cancel and amend |
 | 7 | Real contact email | Needs CSS | Placeholder in `hooks.py` |
 | 8 | Branch protection on `main` (require the check and a review) | Repository owner | Currently none |

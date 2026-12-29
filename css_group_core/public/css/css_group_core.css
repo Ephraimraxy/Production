@@ -586,3 +586,7 @@ body:is([data-path="login"], [data-path="admin-login"]) .for-login .page-card {
 .css-mgmt-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
 .css-mgmt-chart { background: #fff; border: 1px solid #dfe3ee; border-radius: 8px; padding: 8px; min-height: 60px; }
 .css-mgmt-table th { background: #eef3fc; color: #14357a; }
+
+.css-mgmt-tile.met { border-top-color: #16794c; }
+.css-mgmt-tile.missed { border-top-color: #b42318; }
+.css-mgmt-tile.missed .css-mgmt-tile-value { color: #b42318; }

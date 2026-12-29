@@ -215,8 +215,28 @@
   {
    "type": "Card Break",
    "label": "Approvals & People",
-   "link_count": 10,
+   "link_count": 12,
    "hidden": 0
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Approval Policy",
+   "link_count": 0,
+   "link_to": "CSS Policy Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "KPI Definitions",
+   "link_count": 0,
+   "link_to": "CSS KPI Definition",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   },
   {
    "type": "Link",
