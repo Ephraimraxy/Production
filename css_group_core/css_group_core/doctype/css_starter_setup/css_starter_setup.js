@@ -19,6 +19,19 @@ frappe.ui.form.on("CSS Starter Setup", {
 				});
 			});
 		}).addClass("btn-primary");
+		frm.add_custom_button(__("Set up company basics"), () => {
+			frappe.confirm(__("Create the company CSS Group in naira with a standard chart of accounts and this year's fiscal year, if they do not exist? Your accountant must review them."), () => {
+				frappe.call({
+					method: "css_group_core.accounts_setup.load_accounts_basics",
+					freeze: true,
+					callback(r) {
+						const o = r.message || {};
+						frappe.msgprint(__("Company: {0}{1}. Fiscal year: {2}{3}. Open Accounts and Inventory Readiness to see what is still needed.",
+							[o.company, o.company_created ? " (created)" : " (already there)", o.fiscal_year, o.fiscal_year_created ? " (created)" : " (already there)"]));
+					},
+				});
+			});
+		});
 		frm.add_custom_button(__("Load starter data"), () => {
 			frappe.call({
 				method: "css_group_core.starter_setup.load_starter_data",

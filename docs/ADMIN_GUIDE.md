@@ -371,6 +371,20 @@ Every time a machine rate, loss tolerance or quality specification is approved o
 
 Where: `/app/query-report/CSS%20Rules%20As%20Of`
 
+### Is accounting and inventory ready? The readiness checklist
+
+One page that says what is done, what is only a proposed start, and who must supply the rest: the accountant or CSS.
+
+1. On Starter Setup press Set up company basics. It creates the company CSS Group in naira with ERPNext's standard chart of accounts and this year's fiscal year, if they do not exist. Nothing is changed if they do.
+2. Open Accounts and Inventory Readiness in CSS Administration.
+3. Done means it exists. Proposed means a starting point that someone must review, such as the chart of accounts. Needs accountant and Needs CSS mean the system cannot and will not invent it.
+4. Tax: ERPNext makes a Nigeria tax template automatically at 5%. Nigeria's VAT has been 7.5% since 2020, so the accountant must check every rate and add withholding tax.
+5. Inventory: real items, warehouses and the opening stock count come from CSS. Stock valuation (FIFO or moving average) is confirmed by the accountant before real stock is valued.
+6. Payroll is not calculated here. HRMS is not installed; attendance is only measured through the RMS link.
+7. The checklist reads live data, so it changes as the accountant and storekeepers finish their parts.
+
+Where: `/app/query-report/CSS%20Readiness%20Checklist`
+
 ### Printing a plan, a run or a reconciliation
 
 Each plan, manufacturing run and reconciliation has a ready printed form with a place to sign.

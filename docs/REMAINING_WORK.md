@@ -35,3 +35,5 @@ Each line was checked in the code, in CI, or by running it. "Needs CSS" means so
 | 9 | Acceptance with real users on real stock before any live factory use | Needs CSS | Not claimed anywhere |
 
 | 10 | Maintenance calendar with a named owner for each task (`docs/MAINTENANCE_CALENDAR.md`) | Needs CSS | Written; owners are blank until CSS names them |
+
+| 11 | Accounts and inventory: accountant reviews the standard chart, checks tax (ERPNext's automatic Nigeria template is 5%; Nigerian VAT is 7.5%), adds bank accounts and opening balances; CSS supplies real items, warehouses, opening stock, suppliers, customers | Needs the accountant and CSS | Company basics and the Readiness Checklist are built; nothing else is invented |

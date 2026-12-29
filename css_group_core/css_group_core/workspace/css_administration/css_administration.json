@@ -16,7 +16,7 @@
   {
    "type": "Card Break",
    "label": "Organization & Access",
-   "link_count": 8,
+   "link_count": 9,
    "hidden": 0
   },
   {
@@ -56,6 +56,16 @@
    "link_count": 0,
    "link_to": "CSS Rule History",
    "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Accounts and Inventory Readiness",
+   "link_count": 0,
+   "link_to": "CSS Readiness Checklist",
+   "link_type": "Report",
    "onboard": 0,
    "type": "Link"
   },

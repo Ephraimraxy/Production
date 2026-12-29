@@ -1067,6 +1067,39 @@
       ]
     },
     {
+      "id": "accounts-readiness",
+      "title": "Is accounting and inventory ready? The readiness checklist",
+      "audience": "admin",
+      "keywords": [
+        "accounts",
+        "accounting",
+        "inventory",
+        "readiness",
+        "checklist",
+        "chart of accounts",
+        "tax",
+        "vat",
+        "opening stock",
+        "bank",
+        "company",
+        "naira",
+        "fiscal year",
+        "payroll",
+        "hrms"
+      ],
+      "route": "/app/query-report/CSS%20Readiness%20Checklist",
+      "summary": "One page that says what is done, what is only a proposed start, and who must supply the rest: the accountant or CSS.",
+      "steps": [
+        "On Starter Setup press Set up company basics. It creates the company CSS Group in naira with ERPNext's standard chart of accounts and this year's fiscal year, if they do not exist. Nothing is changed if they do.",
+        "Open Accounts and Inventory Readiness in CSS Administration.",
+        "Done means it exists. Proposed means a starting point that someone must review, such as the chart of accounts. Needs accountant and Needs CSS mean the system cannot and will not invent it.",
+        "Tax: ERPNext makes a Nigeria tax template automatically at 5%. Nigeria's VAT has been 7.5% since 2020, so the accountant must check every rate and add withholding tax.",
+        "Inventory: real items, warehouses and the opening stock count come from CSS. Stock valuation (FIFO or moving average) is confirmed by the accountant before real stock is valued.",
+        "Payroll is not calculated here. HRMS is not installed; attendance is only measured through the RMS link.",
+        "The checklist reads live data, so it changes as the accountant and storekeepers finish their parts."
+      ]
+    },
+    {
       "id": "printing",
       "title": "Printing a plan, a run or a reconciliation",
       "audience": "everyone",
