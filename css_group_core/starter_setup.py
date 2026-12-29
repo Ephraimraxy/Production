@@ -342,6 +342,32 @@ def load_starter_data(company=None, commit=True):
 		"created": sum(1 for r in results if r["status"] == "created")}
 
 
+def load_all_defaults(company=None, practice_run=1, commit=True):
+	"""One step to a working, editable system: the starter pack, the proposed KPI definitions and approval policy,
+	and (unless told otherwise) a practice run. Nothing is switched on that changes how people work: the approval
+	policy is filled in and waiting, and an administrator presses Switch on when management has reviewed it."""
+	frappe.only_for(("System Manager", "CSS Core Manager"))
+	from css_group_core.kpi_definitions import ensure_default_kpis
+	from css_group_core.policy import ensure_default_policy
+
+	loaded = load_starter_data(company, commit=False)
+	kpis = ensure_default_kpis()
+	policy_rows = ensure_default_policy()
+	if loaded["company"] and frappe.db.exists("DocType", "CSS Policy Settings"):
+		if not frappe.db.get_single_value("CSS Policy Settings", "company"):
+			frappe.db.set_single_value("CSS Policy Settings", "company", loaded["company"])
+	practice = load_demo_run(loaded["company"], commit=False) if int(practice_run or 0) else None
+	if commit:
+		frappe.db.commit()
+	return {"company": loaded["company"], "starter_created": loaded["created"], "kpis_created": kpis,
+		"policy_rows_created": policy_rows, "practice_run": practice,
+		"next_steps": [
+			"Review and edit the proposed Approval Policy, then press Switch on approval rules.",
+			"Review the KPI Definitions and targets.",
+			"Replace STARTER records with real ones as CSS supplies them.",
+		]}
+
+
 def _default_company():
 	company = frappe.defaults.get_global_default("company")
 	if company:

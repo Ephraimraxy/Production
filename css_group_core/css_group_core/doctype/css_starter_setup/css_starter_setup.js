@@ -3,6 +3,22 @@ frappe.ui.form.on("CSS Starter Setup", {
 		frm.set_df_property("help", "options",
 			"<p><b>Starter pack.</b> Loads placeholder departments, warehouses, items, recipes, machines and rates, quality limits, loss tolerance, shifts and a safety checklist, so the system works on day one. Every record is named STARTER or says so, and every one can be renamed, edited, cancelled and amended, or deleted at any time.</p>" +
 			"<p><b>Load</b> only adds what is missing and never overwrites your edits. <b>Build a practice run</b> makes one run through the real chain (stock, plan, work order, job card) so you can try the phone page and the reports. <b>Remove</b> deletes the starter records nothing uses yet and keeps the rest.</p>");
+		frm.add_custom_button(__("Set up everything with proposed defaults"), () => {
+			frappe.confirm(__("Load the starter data, the proposed dashboard figures and approval policy, and build a practice run? Nothing is switched on that changes how people work, and nothing you edited is overwritten."), () => {
+				frappe.call({
+					method: "css_group_core.starter_setup.load_all_defaults",
+					args: { company: frm.doc.company || null },
+					freeze: true,
+					freeze_message: __("Setting everything up..."),
+					callback(r) {
+						const out = r.message || {};
+						frm.set_value("last_result", `Set up: ${out.starter_created} starter records, ${out.kpis_created} dashboard figures, ${out.policy_rows_created} policy rows.`);
+						frm.save();
+						frappe.msgprint(__("Everything is loaded. Next: review the Approval Policy and press Switch on approval rules. Replace STARTER records with real ones as you get them."));
+					},
+				});
+			});
+		}).addClass("btn-primary");
 		frm.add_custom_button(__("Load starter data"), () => {
 			frappe.call({
 				method: "css_group_core.starter_setup.load_starter_data",
@@ -15,7 +31,7 @@ frappe.ui.form.on("CSS Starter Setup", {
 					frappe.msgprint(__("{0} starter records created. Open the workspace to edit them.", [out.created]));
 				},
 			});
-		}).addClass("btn-primary");
+		});
 		frm.add_custom_button(__("Build a practice run"), () => {
 			frappe.call({
 				method: "css_group_core.starter_setup.load_demo_run",
