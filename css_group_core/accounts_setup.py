@@ -17,6 +17,16 @@ COUNTRY = "Nigeria"
 PROPOSED = _("Proposed start. The accountant reviews it.")
 
 
+def free_abbr(name):
+	"""CSS for the real company; for anything else, its initials. Always an abbreviation no other company uses."""
+	base = ABBR if name == COMPANY else ("".join(w[0] for w in name.split() if w) or ABBR).upper()[:5]
+	candidate, n = base, 0
+	while frappe.db.exists("Company", {"abbr": candidate}):
+		n += 1
+		candidate = f"{base}{n}"
+	return candidate
+
+
 def ensure_company(name=COMPANY):
 	"""Create the company in naira with ERPNext's standard chart of accounts if it does not exist. Returns (name, created)."""
 	if frappe.db.exists("Company", name):
@@ -26,7 +36,7 @@ def ensure_company(name=COMPANY):
 	if not frappe.db.exists("Country", COUNTRY):
 		frappe.throw(_("The country {0} is not in this system's country list.").format(COUNTRY))
 	frappe.get_doc({
-		"doctype": "Company", "company_name": name, "abbr": ABBR if not frappe.db.exists("Company", {"abbr": ABBR}) else None,
+		"doctype": "Company", "company_name": name, "abbr": free_abbr(name),
 		"default_currency": CURRENCY, "country": COUNTRY, "create_chart_of_accounts_based_on": "Standard Template",
 		"chart_of_accounts": "Standard",
 	}).insert(ignore_permissions=True)

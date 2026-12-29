@@ -28,6 +28,14 @@ class TestAccountsSetup(FrappeTestCase):
 		self.assertFalse(second["company_created"])
 		self.assertFalse(second["fiscal_year_created"])
 
+	def test_an_abbreviation_already_in_use_is_never_reused(self):
+		holder = frappe.db.get_value("Company", {}, "name")
+		frappe.db.set_value("Company", holder, "abbr", "ZZQ")
+		self.assertEqual(accounts_setup.free_abbr("Zed Zed Qux"), "ZZQ1")
+		accounts_setup.setup_basics("Zed Zed Qux", commit=False)
+		self.assertEqual(frappe.db.get_value("Company", "Zed Zed Qux", "abbr"), "ZZQ1")
+		self.assertEqual(accounts_setup.free_abbr("Zed Zed Qux"), "ZZQ2")
+
 	def test_a_fiscal_year_covers_today_afterwards(self):
 		accounts_setup.ensure_fiscal_year("x")
 		today = frappe.utils.getdate(frappe.utils.nowdate())
