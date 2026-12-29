@@ -27,7 +27,7 @@ Each line was checked in the code, in CI, or by running it. "Needs CSS" means so
 | 1 | Management reviews the proposed approval policy and presses Switch on | Needs CSS | Proposed table is pre-filled and editable in Approval Policy; nothing is in force until switched on |
 | 2 | Real data: units, warehouse owners, products, recipes, machine capacities, quality limits, named users | Needs CSS | Everything now loaded is labelled STARTER |
 | 3 | Staging/production server and rehearsal of install, upgrade, backup and restore there | Needs a server | `deploy/STAGING.md` has the steps |
-| 4 | Place the real RMS address and token in Attendance Settings, then schedule the feed on the RMS host (read-only) | Needs the RMS address and token | The settings page and safe test button exist; the feed script has only run on made-up rows |
+| 4 | Add the read-only integration endpoint and token screen to RMS (design in `docs/RMS_INTEGRATION_TOKEN.md`), create a key, paste it into Attendance Settings | RMS owner | Production side (test, pull now, hourly pull) is built and tested with a pretend RMS; never run against the real one |
 | 5 | Management reviews the KPI definitions and targets | Needs CSS | Editable in KPI Definitions; proposed targets are pre-filled |
 | 6 | Effective-dated history for configuration other than the organization tree and plans (rates, limits, specifications) | Build, after CSS decides what needs it | Today these change by cancel and amend |
 | 7 | Real contact email | Needs CSS | Placeholder in `hooks.py` |

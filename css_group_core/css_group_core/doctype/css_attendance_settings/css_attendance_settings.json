@@ -16,7 +16,8 @@
     "rms_url",
     "rms_token",
     "rms_days_back",
-    "rms_last_test"
+    "rms_last_test",
+    "rms_last_pull"
   ],
   "fields": [
     {
@@ -56,7 +57,7 @@
       "fieldtype": "Data",
       "label": "CSS-RMS address",
       "options": "URL",
-      "description": "Must start with https://. Example: https://rms.your-domain.com",
+      "description": "Just the website address, starting with https://, for example https://cssgrouprms.com. Only the read-only attendance feature on that site is ever called.",
       "depends_on": "rms_link_enabled"
     },
     {
@@ -77,6 +78,12 @@
       "fieldname": "rms_last_test",
       "fieldtype": "Small Text",
       "label": "Last connection test",
+      "read_only": 1
+    },
+    {
+      "fieldname": "rms_last_pull",
+      "fieldtype": "Small Text",
+      "label": "Last read from RMS",
       "read_only": 1
     }
   ],
