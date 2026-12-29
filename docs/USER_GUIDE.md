@@ -113,12 +113,17 @@ Where: `/app/css-attendance-record`
 
 ### Using Help, the tour and the assistant
 
-The Help button at the bottom right opens the assistant, the written guide and the tour.
+The Help button opens an assistant that understands plain words and typing mistakes, answers live questions, shows you where things are, and runs jobs for administrators after a confirm. It works on phones and offline.
 
-1. Press Help at the bottom right of any page.
-2. Type a question in plain words. The assistant answers and can take you to the right page.
-3. Choose Take the tour to see the guided walk-through again.
-4. Choose Read the guide for the full written guide.
+1. Press Help at the bottom right of any page. On a phone it opens full screen.
+2. Type in your own words. Spelling mistakes do not matter: the assistant works out what you meant, and if it is not sure it offers choices to tap.
+3. Ask for live facts: how is our OEE this month, what is the downtime this week, which approvals are waiting for me, show the latest flagged runs, what are the dashboard targets. Answers come from the same numbers as the Management Dashboard, and only what you are allowed to see.
+4. Ask where something is: where do I find the approval policy. You get buttons that open the right page.
+5. Administrators can also ask for jobs: set up everything with proposed defaults, switch on the approval rules, set the OEE target to 80, test the RMS link, pull attendance now, set up company basics. Each job shows a card first. Nothing happens until you press Confirm.
+6. If something fails, the assistant says what happened in plain words and offers Try again. It is never your fault.
+7. There is a microphone button where your browser supports speaking. Your chat is kept on this device until you press Clear chat.
+8. With no signal the assistant answers from the guide saved on this device. Phone entries also work offline at /css-entry. Anything that needs live figures or a job needs a connection.
+9. Choose Take the tour to see the guided walk-through again, or Read the guide for the full written guide.
 
 Where: `/app/css-guide`
 

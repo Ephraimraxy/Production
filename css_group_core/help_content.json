@@ -329,14 +329,16 @@
   "suggestions": {
     "user": [
       "How do I record downtime from my phone?",
-      "Where do I see how a shift went?",
+      "How did our OEE look this month?",
+      "Which approvals are waiting for me?",
       "What does OEE mean?"
     ],
     "admin": [
-      "How do I add a new user?",
+      "How is our OEE this month?",
+      "Which approvals are pending?",
+      "Is accounting ready?",
       "Set up everything with proposed defaults",
-      "Load the starter data",
-      "How do I set up approvals?"
+      "Switch on the approval rules"
     ]
   },
   "glossary": [
@@ -559,15 +561,28 @@
         "guide",
         "ask",
         "how to",
-        "support"
+        "support",
+        "spelling",
+        "mistake",
+        "offline",
+        "voice",
+        "microphone",
+        "what can you do",
+        "figures",
+        "pending approvals"
       ],
       "route": "/app/css-guide",
-      "summary": "The Help button at the bottom right opens the assistant, the written guide and the tour.",
+      "summary": "The Help button opens an assistant that understands plain words and typing mistakes, answers live questions, shows you where things are, and runs jobs for administrators after a confirm. It works on phones and offline.",
       "steps": [
-        "Press Help at the bottom right of any page.",
-        "Type a question in plain words. The assistant answers and can take you to the right page.",
-        "Choose Take the tour to see the guided walk-through again.",
-        "Choose Read the guide for the full written guide."
+        "Press Help at the bottom right of any page. On a phone it opens full screen.",
+        "Type in your own words. Spelling mistakes do not matter: the assistant works out what you meant, and if it is not sure it offers choices to tap.",
+        "Ask for live facts: how is our OEE this month, what is the downtime this week, which approvals are waiting for me, show the latest flagged runs, what are the dashboard targets. Answers come from the same numbers as the Management Dashboard, and only what you are allowed to see.",
+        "Ask where something is: where do I find the approval policy. You get buttons that open the right page.",
+        "Administrators can also ask for jobs: set up everything with proposed defaults, switch on the approval rules, set the OEE target to 80, test the RMS link, pull attendance now, set up company basics. Each job shows a card first. Nothing happens until you press Confirm.",
+        "If something fails, the assistant says what happened in plain words and offers Try again. It is never your fault.",
+        "There is a microphone button where your browser supports speaking. Your chat is kept on this device until you press Clear chat.",
+        "With no signal the assistant answers from the guide saved on this device. Phone entries also work offline at /css-entry. Anything that needs live figures or a job needs a connection.",
+        "Choose Take the tour to see the guided walk-through again, or Read the guide for the full written guide."
       ]
     },
     {

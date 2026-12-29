@@ -37,3 +37,5 @@ Each line was checked in the code, in CI, or by running it. "Needs CSS" means so
 | 10 | Maintenance calendar with a named owner for each task (`docs/MAINTENANCE_CALENDAR.md`) | Needs CSS | Written; owners are blank until CSS names them |
 
 | 11 | Accounts and inventory: accountant reviews the standard chart, checks tax (ERPNext's automatic Nigeria template is 5%; Nigerian VAT is 7.5%), adds bank accounts and opening balances; CSS supplies real items, warehouses, opening stock, suppliers, customers | Needs the accountant and CSS | Company basics and the Readiness Checklist are built; nothing else is invented |
+
+| 12 | Assistant: live figures, pending approvals, where-is, jobs and typo tolerance are built and tested. Not built: attachments, charts in chat, spoken replies; the optional AI mode needs an API key from CSS | Optional | The built-in assistant needs no key and no internet access to the AI service |
