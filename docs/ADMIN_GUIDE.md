@@ -342,3 +342,16 @@ When a Production Plan is approved, the settings it used are frozen in a verifie
 4. To change a plan, cancel and amend it. The old snapshot stays as history.
 
 Where: `/app/css-production-plan`
+
+### Seeing the organization as it was on a past date
+
+Every change to a unit's name, type, parent, company or active status is recorded with who, when and why, and the tree can be shown as it stood on any past day.
+
+1. Open Organization As Of (CSS Administration, Organization & Access).
+2. Choose the date and, if you like, one company. The units are listed as they stood at the end of that day.
+3. Each line shows who made the last change before that date and the reason they gave.
+4. Record intact says No if a line was altered outside the system. That should never happen; report it.
+5. Units that existed before this feature was added start from one Baseline line. Earlier changes to them are not known.
+6. Organization History lists every line. Lines cannot be edited or deleted.
+
+Where: `/app/query-report/CSS%20Organization%20As%20Of`

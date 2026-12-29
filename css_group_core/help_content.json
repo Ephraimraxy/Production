@@ -1002,6 +1002,34 @@
         "Plans approved before this feature are not reconstructed. Cancel and amend them before using them for new runs.",
         "To change a plan, cancel and amend it. The old snapshot stays as history."
       ]
+    },
+    {
+      "id": "org-history",
+      "title": "Seeing the organization as it was on a past date",
+      "audience": "admin",
+      "keywords": [
+        "history",
+        "organization history",
+        "as of",
+        "past",
+        "structure",
+        "who changed",
+        "audit",
+        "unit changed",
+        "tree",
+        "reorganise",
+        "reorganize"
+      ],
+      "route": "/app/query-report/CSS%20Organization%20As%20Of",
+      "summary": "Every change to a unit's name, type, parent, company or active status is recorded with who, when and why, and the tree can be shown as it stood on any past day.",
+      "steps": [
+        "Open Organization As Of (CSS Administration, Organization & Access).",
+        "Choose the date and, if you like, one company. The units are listed as they stood at the end of that day.",
+        "Each line shows who made the last change before that date and the reason they gave.",
+        "Record intact says No if a line was altered outside the system. That should never happen; report it.",
+        "Units that existed before this feature was added start from one Baseline line. Earlier changes to them are not known.",
+        "Organization History lists every line. Lines cannot be edited or deleted."
+      ]
     }
   ]
 }
