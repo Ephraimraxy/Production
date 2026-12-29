@@ -572,3 +572,17 @@ body:is([data-path="login"], [data-path="admin-login"]) .for-login .page-card {
 .body-sidebar .sidebar-header .header-subtitle {
 	display: none !important;
 }
+
+/* Management Dashboard */
+.css-mgmt-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 8px 0; }
+.css-mgmt-tile { background: #fff; border: 1px solid #dfe3ee; border-top: 3px solid #14357a; border-radius: 8px; padding: 12px 14px; }
+.css-mgmt-tile-label { font-size: 12px; color: #626779; }
+.css-mgmt-tile-value { font-size: 26px; font-weight: 700; color: #14357a; }
+.css-mgmt-tile-change { font-size: 12px; }
+.css-mgmt-tile-change.good { color: #16794c; }
+.css-mgmt-tile-change.bad { color: #b42318; }
+.css-mgmt-tile-change.flat { color: #626779; }
+.css-mgmt-h { margin: 22px 0 8px; color: #14357a; font-weight: 700; }
+.css-mgmt-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.css-mgmt-chart { background: #fff; border: 1px solid #dfe3ee; border-radius: 8px; padding: 8px; min-height: 60px; }
+.css-mgmt-table th { background: #eef3fc; color: #14357a; }

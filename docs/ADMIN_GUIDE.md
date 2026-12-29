@@ -29,7 +29,7 @@ This file is generated from `css_group_core/help_content.json`; edit that file, 
 11. **Reviewing phone entries**. Entries from the phone page land in Offline Entry. Review them, apply the good ones to the run or attendance, and reject wrong ones with a reason.
 12. **Attendance source**. Attendance Settings chooses where attendance comes from: the RMS fingerprint feed, this app, or both compared. You can switch it at any time.
 13. **Maintenance**. Maintenance Schedule sets how often each machine is serviced, by date or running hours. Overdue items show on the home page.
-14. **Reports**. Reports answer the common questions: downtime by reason, maintenance due, and how each run performed. You see all units.
+14. **Reports**. Reports answer the common questions: downtime by reason, maintenance due, and how each run performed. You see all units. Managers also get a Management Dashboard with trends and a needs-attention list.
 15. **Approval rules**. Approval Workflow Rules say who must approve each kind of record, for which company or unit, and for which dates. Nothing is switched on until you create a rule. You can also set an escalation role and how many hours to wait.
 16. **Covering for an absent approver**. Approval Delegations name a replacement for an approver for a set period, with a reason. The replacement can then decide in their place, and the record shows who covered for whom.
 17. **Approval requests**. Approval Requests lists every request with its status: pending, escalated, approved or rejected, and who is responsible now. Overdue ones move up automatically.
@@ -95,6 +95,7 @@ Three reports answer the common questions: where time is being lost, what mainte
 3. CSS Maintenance Due lists equipment whose service is overdue by date or by running hours.
 4. CSS Run Performance ranks runs by OEE. A run with no machine rate shows as not calculated, not as zero.
 5. You only ever see the units you have been given.
+6. Managers and approvers also have a Management Dashboard (Operations > Reports & KPIs): headline numbers against the previous period, trends, units side by side, and a list of what needs attention. Click any record in the list to open it.
 
 Where: `/app/query-report/CSS Downtime Analysis`
 
