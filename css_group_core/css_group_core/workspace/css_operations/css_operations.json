@@ -551,9 +551,19 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Reports & KPIs",
-   "link_count": 3,
+   "link_count": 4,
    "onboard": 0,
    "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Management Dashboard",
+   "link_count": 0,
+   "link_to": "css-management",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
   },
   {
    "hidden": 0,
