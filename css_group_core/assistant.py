@@ -79,6 +79,15 @@ def _do_build_practice_run(params):
 	return _("The practice run is ready: plan {0}, Work Order {1}.").format(result["plan"], result["work_order"])
 
 
+def _do_load_all_defaults(params):
+	from css_group_core.starter_setup import load_all_defaults
+
+	out = load_all_defaults()
+	return _("Done. Added {0} starter records, {1} dashboard figures and {2} policy rows, and built a practice run. "
+		"Next: review the Approval Policy and press Switch on approval rules.").format(
+		out["starter_created"], out["kpis_created"], out["policy_rows_created"])
+
+
 def _do_remove_starter(params):
 	from css_group_core.starter_setup import remove_starter_data
 
@@ -130,6 +139,10 @@ def _do_reset_my_tour(params):
 
 
 ACTIONS = {
+	"load_all_defaults": {
+		"label": "Set up everything with proposed defaults", "admin_only": True, "run": _do_load_all_defaults,
+		"summary": "Load the starter data, the proposed dashboard figures and approval policy, and a practice run. Nothing is switched on that changes how people work.",
+	},
 	"load_starter_data": {
 		"label": "Load the starter data", "admin_only": True, "run": _do_load_starter,
 		"summary": "Add the missing placeholder units, warehouses, items, machines, limits and shifts. Nothing you edited is overwritten.",
@@ -246,6 +259,8 @@ def local_answer(message, mode, settings):
 		add_pending("build_practice_run")
 	elif re.search(r"\b(remove|delete|clear|reset)\b.*\bstarter\b", text):
 		add_pending("remove_starter_data")
+	elif re.search(r"\b(everything|all)\b.*\b(defaults?|proposed)\b|\b(defaults?|proposed)\b.*\b(everything|all)\b|\bset ?up everything\b", text):
+		add_pending("load_all_defaults")
 	elif re.search(r"\bstarter\b", text) and re.search(r"\b(load|add|create|fill|install|set ?up)\b", text):
 		add_pending("load_starter_data")
 	elif re.search(r"attendance", text) and re.search(r"\b(switch|change|use|set)\b", text):

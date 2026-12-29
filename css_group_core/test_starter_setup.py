@@ -198,3 +198,47 @@ class TestPracticeRun(FrappeTestCase):
 			self.assertIn("approval rule", str(ctx.exception).lower())
 		finally:
 			frappe.db.delete("CSS Approval Workflow Rule", {"rule_code": "SR-PLAN"})
+
+
+class TestLoadAllDefaults(FrappeTestCase):
+	@classmethod
+	def tearDownClass(cls):
+		_clean_up_starter_data()
+		super().tearDownClass()
+
+	def setUp(self):
+		frappe.set_user("Administrator")
+		if not frappe.db.exists("Company", COMPANY):
+			self.skipTest("needs the CSS Group company")
+
+	def test_one_step_sets_everything_up_and_switches_nothing_on(self):
+		frappe.db.delete("CSS Approval Workflow Rule")
+		frappe.db.delete("CSS KPI Definition")
+		settings = frappe.get_doc("CSS Policy Settings")
+		settings.rows = []
+		settings.save()
+		out = s.load_all_defaults(COMPANY, commit=False)
+		self.assertGreater(out["starter_created"], 0)
+		self.assertEqual(out["kpis_created"], 8)
+		self.assertGreaterEqual(out["policy_rows_created"], 8)
+		self.assertTrue(out["practice_run"] and out["practice_run"]["work_order"])
+		self.assertEqual(frappe.db.count("CSS Approval Workflow Rule", {"docstatus": 1}), 0)  # policy is filled in, not switched on
+		self.assertTrue(frappe.db.get_single_value("CSS Policy Settings", "company"))
+
+	def test_running_it_again_changes_nothing_and_keeps_edits(self):
+		s.load_all_defaults(COMPANY, commit=False)
+		frappe.db.set_value("CSS KPI Definition", "runs", "label", "Batches run")
+		again = s.load_all_defaults(COMPANY, commit=False)
+		self.assertEqual((again["starter_created"], again["kpis_created"], again["policy_rows_created"]), (0, 0, 0))
+		self.assertEqual(frappe.db.get_value("CSS KPI Definition", "runs", "label"), "Batches run")
+
+	def test_the_assistant_proposes_it_for_an_administrator_but_does_not_run_it(self):
+		from css_group_core import assistant
+
+		frappe.db.set_single_value("CSS Assistant Settings", "allow_actions", 1)
+		settings = assistant.get_settings()
+		for text in ("set up everything with the proposed defaults", "load all defaults"):
+			result = assistant.local_answer(text, "admin", settings)
+			ids = [p["action_id"] for p in result.get("pending", [])]
+			self.assertIn("load_all_defaults", ids, text)
+		self.assertNotIn("load_all_defaults", [p["action_id"] for p in assistant.local_answer("load all defaults", "user", settings).get("pending", [])])

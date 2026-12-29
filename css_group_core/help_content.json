@@ -334,6 +334,7 @@
     ],
     "admin": [
       "How do I add a new user?",
+      "Set up everything with proposed defaults",
       "Load the starter data",
       "How do I set up approvals?"
     ]
@@ -583,11 +584,16 @@
         "reset",
         "remove",
         "practice run",
-        "setup"
+        "setup",
+        "everything",
+        "proposed defaults",
+        "all defaults",
+        "one click"
       ],
       "route": "/app/css-starter-setup",
       "summary": "Starter data fills the system with labelled placeholders so it works before the real figures are known. You can replace or remove any of it.",
       "steps": [
+        "Quickest start: press Set up everything with proposed defaults. It loads the starter data, the proposed dashboard figures and approval policy, and a practice run in one go. Nothing is switched on that changes how people work.",
         "Open CSS Starter Setup.",
         "Press Load starter data. Units, warehouses, items, recipes, machines, a loss tolerance, quality limits, shifts and a safety checklist are added. Loading again only adds what is missing.",
         "Press Build a practice run to create one run through the whole chain, so you can try the phone page and the reports.",

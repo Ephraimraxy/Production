@@ -135,11 +135,12 @@ Where: `/app/css-guide`
 
 Starter data fills the system with labelled placeholders so it works before the real figures are known. You can replace or remove any of it.
 
-1. Open CSS Starter Setup.
-2. Press Load starter data. Units, warehouses, items, recipes, machines, a loss tolerance, quality limits, shifts and a safety checklist are added. Loading again only adds what is missing.
-3. Press Build a practice run to create one run through the whole chain, so you can try the phone page and the reports.
-4. Replace the placeholders with real figures as you get them. Edit a normal record directly; for a locked one, Cancel then Amend.
-5. When you no longer need a placeholder, press Remove unused starter data. Anything already used is kept and listed with the reason.
+1. Quickest start: press Set up everything with proposed defaults. It loads the starter data, the proposed dashboard figures and approval policy, and a practice run in one go. Nothing is switched on that changes how people work.
+2. Open CSS Starter Setup.
+3. Press Load starter data. Units, warehouses, items, recipes, machines, a loss tolerance, quality limits, shifts and a safety checklist are added. Loading again only adds what is missing.
+4. Press Build a practice run to create one run through the whole chain, so you can try the phone page and the reports.
+5. Replace the placeholders with real figures as you get them. Edit a normal record directly; for a locked one, Cancel then Amend.
+6. When you no longer need a placeholder, press Remove unused starter data. Anything already used is kept and listed with the reason.
 
 Where: `/app/css-starter-setup`
 
