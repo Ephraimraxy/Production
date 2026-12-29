@@ -147,6 +147,9 @@ def after_migrate():
 	from css_group_core.org_history import ensure_baseline
 
 	ensure_baseline()
+	from css_group_core.rule_history import ensure_baseline as ensure_rule_baseline
+
+	ensure_rule_baseline()
 	from css_group_core.kpi_definitions import ensure_default_kpis
 
 	ensure_default_kpis()
