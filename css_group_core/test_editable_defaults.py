@@ -140,29 +140,110 @@ class TestRmsLink(FrappeTestCase):
 		s.save()
 		self.assertEqual(frappe.get_doc("CSS Attendance Settings").get_password("rms_token"), "secret-token")
 
-	def test_the_test_button_reports_status_but_never_content_and_sends_the_token_as_a_header(self):
+	def _link_on(self, token="tok123"):
 		s = frappe.get_doc("CSS Attendance Settings")
-		s.rms_link_enabled, s.rms_url, s.rms_token = 1, "https://rms.example.com/api", "tok123"
+		s.rms_link_enabled, s.rms_url, s.rms_token, s.rms_days_back = 1, "https://rms.example.com/some/page", token, 3
+		s.attendance_source = "CSS-RMS Fingerprint"
 		s.save()
+
+	class Fake:
+		def __init__(self, status=200, payload=None):
+			self.status_code = status
+			self._payload = payload if payload is not None else {"rows": []}
+			self.content = b"x"
+
+		def json(self):
+			return self._payload
+
+	def test_only_the_fixed_read_only_path_on_the_site_is_ever_called(self):
+		self.assertEqual(attendance_link.endpoint_for("https://cssgrouprms.com/admin/login?x=1"), "https://cssgrouprms.com/api/integration/attendance")
+
+	def test_rows_are_mapped_like_the_feed_script_and_guesses_are_never_made(self):
+		rows, skipped = attendance_link.map_rows([
+			{"staffId": "101", "date": "2030-01-02", "hoursWorked": 7.5, "manualStatus": None},
+			{"staffId": "102", "date": "2030-01-02", "hoursWorked": 8, "manualStatus": "P"},
+			{"staffId": "103", "date": "2030-01-02", "hoursWorked": 0, "manualStatus": "A"},   # hand-marked absence
+			{"staffId": "104", "date": "2030-01-02", "hoursWorked": None},                       # no clock reading
+			{"staffId": "", "date": "2030-01-02", "hoursWorked": 5},
+			{"staffId": "105", "date": "bad", "hoursWorked": 5},
+			{"staffId": "106", "date": "2030-01-02", "hoursWorked": 30},                         # more than a day
+			"not a row",
+		])
+		self.assertEqual(rows, [{"employee": "101", "date": "2030-01-02", "minutes_present": 450},
+			{"employee": "102", "date": "2030-01-02", "minutes_present": 480}])
+		self.assertEqual(skipped, {"no_hours": 1, "manual_override": 1, "invalid": 4})
+
+	def test_the_test_button_sends_the_token_as_a_header_and_reports_without_showing_content(self):
+		self._link_on()
 		seen = {}
 
-		class Fake:
-			status_code = 200
-			text = "SECRET BODY"
-
 		def fake_get(url, **kw):
-			seen.update(kw)
-			return Fake()
+			seen.update(kw, url=url)
+			return self.Fake(200, {"rows": [{"staffId": "SECRET-STAFF"}]})
 
 		with patch.object(attendance_link, "check_address", return_value="rms.example.com"), patch("requests.get", side_effect=fake_get):
 			out = attendance_link.test_connection()
 		self.assertTrue(out["ok"])
-		self.assertNotIn("SECRET BODY", out["message"])
+		self.assertIn("returned 1 rows", out["message"])
+		self.assertNotIn("SECRET-STAFF", out["message"])
 		self.assertEqual(seen["headers"]["Authorization"], "Bearer tok123")
 		self.assertFalse(seen["allow_redirects"])
-		self.assertIn("status 200", frappe.db.get_single_value("CSS Attendance Settings", "rms_last_test"))
+		self.assertEqual(seen["url"], "https://rms.example.com/api/integration/attendance")
+
+	def test_a_rejected_token_or_a_missing_feature_is_explained(self):
+		self._link_on()
+		with patch.object(attendance_link, "check_address"), patch("requests.get", return_value=self.Fake(401)):
+			out = attendance_link.test_connection()
+		self.assertFalse(out["ok"])
+		self.assertIn("not accepted", out["message"])
+		with patch.object(attendance_link, "check_address"), patch("requests.get", return_value=self.Fake(404)):
+			self.assertIn("not installed on RMS yet", attendance_link.test_connection()["message"])
+
+	def test_pull_stores_attendance_and_repeating_it_creates_no_duplicates(self):
+		self._link_on()
+		day = frappe.utils.nowdate()
+		payload = {"rows": [{"staffId": "PULL-1", "date": day, "hoursWorked": 8}, {"staffId": "PULL-2", "date": day, "hoursWorked": 6.5},
+			{"staffId": "PULL-3", "date": day, "hoursWorked": 0, "manualStatus": "L"}]}
+		frappe.db.delete("CSS Attendance Record", {"employee_ref": ["like", "PULL-%"]})
+		with patch.object(attendance_link, "check_address"), patch("requests.get", return_value=self.Fake(200, payload)):
+			first = attendance_link.pull_attendance()
+			second = attendance_link.pull_attendance()
+		self.assertEqual((first["saved"], first["updated"]), (2, 0))
+		self.assertEqual((second["saved"], second["updated"]), (0, 2))
+		self.assertEqual(frappe.db.count("CSS Attendance Record", {"employee_ref": ["like", "PULL-%"]}), 2)
+		self.assertEqual(frappe.db.get_value("CSS Attendance Record", {"employee_ref": "PULL-2"}, "minutes_present"), 390)
+		self.assertIn("2 updated", frappe.db.get_single_value("CSS Attendance Settings", "rms_last_pull"))
+
+	def test_a_bad_answer_stores_nothing(self):
+		self._link_on()
+		with patch.object(attendance_link, "check_address"), patch("requests.get", return_value=self.Fake(403)):
+			out = attendance_link.pull_attendance()
+		self.assertFalse(out["ok"])
+		with patch.object(attendance_link, "check_address"), patch("requests.get", return_value=self.Fake(200, {"unexpected": 1})):
+			with self.assertRaises(frappe.ValidationError):
+				attendance_link.pull_attendance()
+
+	def test_the_hourly_job_does_nothing_unless_switched_on_and_never_crashes(self):
+		with patch("requests.get") as get:
+			s = frappe.get_doc("CSS Attendance Settings")
+			s.rms_link_enabled = 0
+			s.save()
+			attendance_link.pull_attendance_scheduled()
+			get.assert_not_called()
+			self._link_on()
+			s = frappe.get_doc("CSS Attendance Settings")
+			s.attendance_source = "Production App Records"  # the app's own records are chosen, so RMS is not needed
+			s.save()
+			attendance_link.pull_attendance_scheduled()
+			get.assert_not_called()
+		self._link_on()
+		with patch.object(attendance_link, "check_address"), patch("requests.get", side_effect=RuntimeError("boom")):
+			attendance_link.pull_attendance_scheduled()  # must swallow the error
+		self.assertIn("Could not read from RMS", frappe.db.get_single_value("CSS Attendance Settings", "rms_last_pull"))
 
 	def test_a_non_manager_cannot_run_the_test(self):
 		frappe.set_user(make_user("rmsplain", ["CSS Production Planner"]))
 		with self.assertRaises(frappe.PermissionError):
 			attendance_link.test_connection()
+		with self.assertRaises(frappe.PermissionError):
+			attendance_link.pull_attendance()

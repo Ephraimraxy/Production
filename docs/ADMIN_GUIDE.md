@@ -398,12 +398,14 @@ Where: `/app/css-kpi-definition`
 
 ### Placing the CSS-RMS attendance link
 
-Put the CSS-RMS address and access token in one place, and test that it can be reached, when you have them.
+Place the CSS-RMS address and a revocable read-only token in one place. The app then reads attendance from RMS every hour.
 
-1. Open Attendance Settings (CSS Administration).
-2. In CSS-RMS link, tick Use the CSS-RMS link, type the address (it must start with https://) and paste the access token. The token is stored encrypted and is not shown again.
-3. Save, then press Test connection. It only reads. It reports the status, never the content, and it will not call addresses inside a private network.
-4. Choose the attendance source at the top: RMS fingerprint, the production app's own records, or both compared.
-5. The feed script on the RMS host still does the sending and stays read-only on RMS. Never point a test at the live RMS database.
+1. In CSS-RMS (as Super Admin), create an integration token: read-only, attendance only, with an expiry date. Copy it once. The design for this RMS feature is in docs/RMS_INTEGRATION_TOKEN.md.
+2. Open Attendance Settings (CSS Administration). In CSS-RMS link, tick Use the CSS-RMS link, type https://cssgrouprms.com and paste the token. The token is stored encrypted and is not shown again.
+3. Save, then press Test connection. It says whether the token works and how many rows came back for today. It never shows the content.
+4. Press Pull attendance now to load the last few days. After that the app reads again every hour while the link is on.
+5. Choose the attendance source at the top: RMS fingerprint, the production app's own records, or both compared. If you choose the app's own records, the hourly read stops.
+6. Hand-marked absence, leave and holiday days and days with no hours are skipped, never guessed.
+7. When the work is finished, switch the token off in RMS and untick the link here. Nothing else is left open.
 
 Where: `/app/css-attendance-settings`

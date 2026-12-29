@@ -1132,13 +1132,15 @@
         "address"
       ],
       "route": "/app/css-attendance-settings",
-      "summary": "Put the CSS-RMS address and access token in one place, and test that it can be reached, when you have them.",
+      "summary": "Place the CSS-RMS address and a revocable read-only token in one place. The app then reads attendance from RMS every hour.",
       "steps": [
-        "Open Attendance Settings (CSS Administration).",
-        "In CSS-RMS link, tick Use the CSS-RMS link, type the address (it must start with https://) and paste the access token. The token is stored encrypted and is not shown again.",
-        "Save, then press Test connection. It only reads. It reports the status, never the content, and it will not call addresses inside a private network.",
-        "Choose the attendance source at the top: RMS fingerprint, the production app's own records, or both compared.",
-        "The feed script on the RMS host still does the sending and stays read-only on RMS. Never point a test at the live RMS database."
+        "In CSS-RMS (as Super Admin), create an integration token: read-only, attendance only, with an expiry date. Copy it once. The design for this RMS feature is in docs/RMS_INTEGRATION_TOKEN.md.",
+        "Open Attendance Settings (CSS Administration). In CSS-RMS link, tick Use the CSS-RMS link, type https://cssgrouprms.com and paste the token. The token is stored encrypted and is not shown again.",
+        "Save, then press Test connection. It says whether the token works and how many rows came back for today. It never shows the content.",
+        "Press Pull attendance now to load the last few days. After that the app reads again every hour while the link is on.",
+        "Choose the attendance source at the top: RMS fingerprint, the production app's own records, or both compared. If you choose the app's own records, the hourly read stops.",
+        "Hand-marked absence, leave and holiday days and days with no hours are skipped, never guessed.",
+        "When the work is finished, switch the token off in RMS and untick the link here. Nothing else is left open."
       ]
     }
   ]
