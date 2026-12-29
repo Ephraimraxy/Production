@@ -210,11 +210,78 @@
 		if (panel) panel.hidden = true;
 	}
 
-	function addMessage(list, role, text) {
+	/* Calls the assistant without Frappe's own error pop-up, so a failure shows as a kind message in the chat instead. */
+	function quiet(method, args) {
+		return new Promise((resolve, reject) => {
+			Promise.resolve(frappe.call({ method, args: args || {}, silent: true })).then((r) => resolve(r && r.message), (xhr) => reject(xhr || new Error("failed")));
+		});
+	}
+
+	const USER_KEY = () => "css_help_chat_" + (frappe.session && frappe.session.user ? frappe.session.user : "x");
+	const GUIDE_KEY = () => "css_help_guide_" + (frappe.boot.css_help ? frappe.boot.css_help.mode : "user");
+	let saved = [];
+	let lastQuestion = "";
+	let hello = () => "";
+
+	function remember(role, content) {
+		saved.push({ role, content: String(content || "").slice(0, 1500) });
+		saved = saved.slice(-30);
+		try { localStorage.setItem(USER_KEY(), JSON.stringify(saved)); } catch (e) { /* storage full: the chat still works */ }
+	}
+
+	function plainError(e) {
+		if (!navigator.onLine) return __("You are offline. I will answer from the saved guide until you are back online.");
+		let text = "";
+		const raw = (e && (e._server_messages || (e.responseJSON && e.responseJSON._server_messages))) || "";
+		try {
+			const msgs = JSON.parse(raw || "[]");
+			if (msgs.length) text = JSON.parse(msgs[0]).message || "";
+		} catch (err) { /* not a server message */ }
+		if (!text && e && e.responseText) {
+			try { text = JSON.parse(JSON.parse(e.responseText)._server_messages || "[]").map((m) => JSON.parse(m).message)[0] || ""; } catch (err) { /* plain failure */ }
+		}
+		text = String(text || (e && e.message) || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+		if (text && text.length < 300 && !/traceback|exception|error:/i.test(text)) return text;
+		return __("I could not answer that just now. That is not your fault. Please try again, or press Read the guide.");
+	}
+
+	function addMessage(list, role, text, options) {
+		options = options || {};
 		const bubble = el("div", "css-chat-msg css-chat-" + role, text);
+		if (role === "bot" && !options.transient && text && text.length > 40 && navigator.clipboard) {
+			const copy = button(__("Copy"), "css-chat-copy", () => {
+				navigator.clipboard.writeText(bubble.firstChild.textContent).then(() => { copy.textContent = __("Copied"); setTimeout(() => (copy.textContent = __("Copy")), 1500); }, () => {});
+			});
+			bubble.appendChild(copy);
+		}
 		list.appendChild(bubble);
 		list.scrollTop = list.scrollHeight;
 		return bubble;
+	}
+
+	function typingBubble(list) {
+		const bubble = el("div", "css-chat-msg css-chat-bot css-chat-typing");
+		bubble.setAttribute("aria-label", __("Thinking"));
+		for (let i = 0; i < 3; i++) bubble.appendChild(el("span", "css-dot"));
+		list.appendChild(bubble);
+		list.scrollTop = list.scrollHeight;
+		return bubble;
+	}
+
+	function offlineAnswer(text) {
+		let guide = null;
+		try { guide = JSON.parse(localStorage.getItem(GUIDE_KEY())); } catch (e) { guide = null; }
+		if (!guide || !guide.topics) return { reply: __("You are offline and the guide has not been saved on this device yet. Please connect once and open Help, then it will work offline.") };
+		const words = (text.toLowerCase().match(/[a-z0-9]{3,}/g) || []).map((w) => w.replace(/(ing|ed|es|s)$/, ""));
+		let best = null, bestScore = 0;
+		guide.topics.forEach((t) => {
+			const hay = (t.title + " " + (t.keywords || []).join(" ") + " " + t.summary).toLowerCase();
+			let score = 0;
+			words.forEach((w) => { if (w.length > 2 && hay.indexOf(w) >= 0) score += hay.indexOf(w) < t.title.length ? 3 : 1; });
+			if (score > bestScore) { best = t; bestScore = score; }
+		});
+		if (!best) return { reply: __("You are offline and I could not find that in the saved guide. Phone entries still work offline: open /css-entry. Everything else needs a connection.") };
+		return { reply: __("You are offline, so this is from the guide saved on this device.") + "\n" + best.title + "\n" + best.summary + "\n" + best.steps.map((x, i) => (i + 1) + ". " + x).join("\n") };
 	}
 
 	function addButtons(list, buttons) {
@@ -237,13 +304,14 @@
 			const confirm = button(__("Confirm"), "css-btn css-btn-primary", async () => {
 				confirm.disabled = cancel.disabled = true;
 				try {
-					const r = await frappe.xcall(ASSISTANT + "run_action", { action_id: item.action_id, params: JSON.stringify(item.params || {}) });
+					const r = await quiet(ASSISTANT + "run_action", { action_id: item.action_id, params: JSON.stringify(item.params || {}) });
 					box.remove();
 					addMessage(list, "bot", r.message);
 					history.push({ role: "assistant", content: r.message });
 				} catch (e) {
 					confirm.disabled = cancel.disabled = false;
-					addMessage(list, "bot", __("That did not work. Please check and try again."));
+					const bad = addMessage(list, "bot", plainError(e));
+					bad.classList.add("css-chat-error");
 				}
 			});
 			const cancel = button(__("Cancel"), "css-btn css-btn-text", () => box.remove());
@@ -255,25 +323,63 @@
 		list.scrollTop = list.scrollHeight;
 	}
 
-	async function send(list, input, text) {
+	function addRetry(list, text, input) {
+		const row = el("div", "css-chat-buttons");
+		row.appendChild(button(__("Try again"), "css-btn css-btn-ghost", () => { row.remove(); send(list, input, text, true); }));
+		list.appendChild(row);
+		list.scrollTop = list.scrollHeight;
+	}
+
+	function addSuggestions(list, input, items) {
+		if (!items || !items.length) return;
+		const row = el("div", "css-chat-chips");
+		items.forEach((x) => row.appendChild(button(x, "css-chip", () => { row.remove(); send(list, input, x); })));
+		list.appendChild(row);
+		list.scrollTop = list.scrollHeight;
+	}
+
+	async function send(list, input, text, isRetry) {
 		text = (text || "").trim();
 		if (!text) return;
-		addMessage(list, "me", text);
+		lastQuestion = text;
+		if (!isRetry) { addMessage(list, "me", text); remember("me", text); }
 		input.value = "";
-		const thinking = addMessage(list, "bot", __("Thinking..."));
+		const thinking = typingBubble(list);
+		const done = (reply, extra) => {
+			thinking.className = "css-chat-msg css-chat-bot";
+			thinking.removeAttribute("aria-label");
+			thinking.textContent = reply;
+			if (extra && extra.error) thinking.className += " css-chat-error";
+			list.scrollTop = list.scrollHeight;
+		};
+		if (!navigator.onLine) {
+			const r = offlineAnswer(text);
+			done(r.reply);
+			remember("bot", r.reply);
+			return;
+		}
 		try {
-			const r = await frappe.xcall(ASSISTANT + "ask", {
+			const r = await quiet(ASSISTANT + "ask", {
 				message: text,
 				history: JSON.stringify(history),
 				route: window.location.pathname,
 			});
-			thinking.textContent = r.reply;
+			done(r.reply);
+			remember("bot", r.reply);
 			history.push({ role: "user", content: text }, { role: "assistant", content: r.reply });
 			history = history.slice(-8);
 			addButtons(list, r.buttons);
 			addPending(list, r.pending);
+			addSuggestions(list, input, r.suggest);
 		} catch (e) {
-			thinking.textContent = __("I could not answer that just now. Please try again, or press Read the guide.");
+			if (!navigator.onLine || (e && e.status === 0)) {
+				const r = offlineAnswer(text);
+				done(r.reply);
+				remember("bot", r.reply);
+				return;
+			}
+			done(plainError(e), { error: true });
+			addRetry(list, text, input);
 		}
 	}
 
@@ -322,8 +428,21 @@
 		panel.setAttribute("aria-label", __("Help"));
 		const head = el("div", "css-help-head");
 		head.appendChild(el("strong", "", __("Help")));
+		const clear = button(__("Clear chat"), "css-btn css-btn-text css-chat-clear", () => {
+			saved = []; history = [];
+			try { localStorage.removeItem(USER_KEY()); } catch (e) { /* nothing to clear */ }
+			list.innerHTML = "";
+			addMessage(list, "bot", hello(), { transient: true });
+		});
+		head.appendChild(clear);
 		head.appendChild(button("×", "css-tour-x", closePanel));
+		const status = el("div", "css-help-offline", __("Offline. Answers come from the guide saved on this device."));
+		status.hidden = navigator.onLine;
+		window.addEventListener("online", () => { status.hidden = true; });
+		window.addEventListener("offline", () => { status.hidden = false; });
 		panel.appendChild(head);
+		panel.appendChild(status);
+		panel.addEventListener("keydown", (e) => { if (e.key === "Escape") closePanel(); });
 
 		const quick = el("div", "css-help-quick");
 		quick.appendChild(button(__("Take the tour"), "css-btn css-btn-ghost", startTour));
@@ -342,22 +461,59 @@
 		const input = el("input", "form-control");
 		input.type = "text";
 		input.maxLength = 1000;
-		input.placeholder = __("Ask anything about the system");
+		input.placeholder = __("Ask in your own words");
+		input.setAttribute("autocomplete", "off");
+		input.setAttribute("autocapitalize", "sentences");
+		input.setAttribute("enterkeyhint", "send");
 		input.setAttribute("aria-label", __("Your question"));
 		const sendBtn = button(__("Ask"), "css-btn css-btn-primary", () => {});
 		sendBtn.type = "submit";
 		form.appendChild(input);
+		const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+		if (Recognition) {
+			const mic = button("\u{1F3A4}", "css-btn css-btn-ghost css-chat-mic", () => {
+				try {
+					const rec = new Recognition();
+					rec.lang = "en-NG";
+					rec.interimResults = false;
+					mic.classList.add("css-listening");
+					rec.onresult = (ev) => { input.value = ev.results[0][0].transcript; };
+					rec.onend = () => { mic.classList.remove("css-listening"); if (input.value.trim()) send(list, input, input.value); };
+					rec.onerror = () => mic.classList.remove("css-listening");
+					rec.start();
+				} catch (e) { mic.classList.remove("css-listening"); }
+			});
+			mic.type = "button";
+			mic.setAttribute("aria-label", __("Speak your question"));
+			form.appendChild(mic);
+		}
 		form.appendChild(sendBtn);
 		form.addEventListener("submit", (e) => { e.preventDefault(); send(list, input, input.value); });
 		panel.appendChild(form);
 		document.body.appendChild(panel);
 
-		const data = await frappe.xcall(API + "get_tour");
-		const hello = data.mode === "admin"
-			? __("Hello. I know you are an administrator, so I can also help you set things up and run jobs for you, after you confirm.")
-			: __("Hello. Ask me how to do anything in the system and I will show you.");
-		addMessage(list, "bot", hello);
-		data.suggestions.forEach((s) => chips.appendChild(button(s, "css-chip", () => send(list, input, s))));
+		let data = null;
+		try {
+			data = await quiet(API + "get_tour");
+			try { localStorage.setItem("css_help_tour_" + data.mode, JSON.stringify({ suggestions: data.suggestions })); } catch (e) { /* storage full */ }
+		} catch (e) {
+			try { data = Object.assign({ mode: frappe.boot.css_help.mode }, JSON.parse(localStorage.getItem("css_help_tour_" + frappe.boot.css_help.mode))); } catch (err) { data = null; }
+			data = data || { mode: frappe.boot.css_help.mode, suggestions: [] };
+		}
+		hello = () => data.mode === "admin"
+			? __("Hello. I know you are an administrator, so I can also help you set things up and run jobs for you, after you confirm. Type in your own words: spelling does not matter.")
+			: __("Hello. Ask me how to do anything in the system and I will show you. Spelling does not matter.");
+		try { saved = JSON.parse(localStorage.getItem(USER_KEY())) || []; } catch (e) { saved = []; }
+		if (saved.length) {
+			saved.forEach((m) => addMessage(list, m.role, m.content, { transient: true }));
+			history = saved.slice(-8).map((m) => ({ role: m.role === "me" ? "user" : "assistant", content: m.content }));
+		} else {
+			addMessage(list, "bot", hello(), { transient: true });
+		}
+		(data.suggestions || []).forEach((x) => chips.appendChild(button(x, "css-chip", () => send(list, input, x))));
+		quiet(API + "get_guide").then((g) => {
+			try { localStorage.setItem(GUIDE_KEY(), JSON.stringify({ topics: g.topics.map((t) => ({ title: t.title, summary: t.summary, steps: t.steps, keywords: t.keywords || [] })) })); } catch (e) { /* storage full */ }
+		}).catch(() => {});
 	}
 
 	async function openPanel() {
