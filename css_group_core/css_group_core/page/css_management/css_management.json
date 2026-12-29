@@ -1,0 +1,15 @@
+{
+ "content": null,
+ "doctype": "Page",
+ "module": "CSS Group Core",
+ "name": "css-management",
+ "page_name": "css-management",
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "CSS Core Manager"},
+  {"role": "CSS Production Executor"},
+  {"role": "CSS Reconciliation Approver"}
+ ],
+ "standard": "Yes",
+ "title": "Management Dashboard"
+}

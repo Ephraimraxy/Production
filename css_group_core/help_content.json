@@ -105,7 +105,7 @@
       {
         "id": "reports",
         "title": "Reports",
-        "body": "Reports turn the entries into answers: where time is lost, what maintenance is due, and how each run performed. Open Reports in the left menu.",
+        "body": "Reports turn the entries into answers: where time is lost, what maintenance is due, and how each run performed. Open Reports in the left menu. Managers also get a Management Dashboard with trends and a needs-attention list.",
         "target": {
           "text": "Reports",
           "scope": "sidebar"
@@ -257,7 +257,7 @@
       {
         "id": "reports",
         "title": "Reports",
-        "body": "Reports answer the common questions: downtime by reason, maintenance due, and how each run performed. You see all units.",
+        "body": "Reports answer the common questions: downtime by reason, maintenance due, and how each run performed. You see all units. Managers also get a Management Dashboard with trends and a needs-attention list.",
         "target": {
           "text": "Reports",
           "scope": "sidebar"
@@ -485,7 +485,12 @@
         "maintenance due",
         "performance",
         "overdue",
-        "number card"
+        "number card",
+        "dashboard",
+        "management dashboard",
+        "trend",
+        "compare",
+        "overview"
       ],
       "route": "/app/query-report/CSS Downtime Analysis",
       "summary": "Three reports answer the common questions: where time is being lost, what maintenance is due, and how each run performed.",
@@ -494,7 +499,8 @@
         "CSS Downtime Analysis shows hours lost by reason and category. Choose a date range and, if you wish, a unit.",
         "CSS Maintenance Due lists equipment whose service is overdue by date or by running hours.",
         "CSS Run Performance ranks runs by OEE. A run with no machine rate shows as not calculated, not as zero.",
-        "You only ever see the units you have been given."
+        "You only ever see the units you have been given.",
+        "Managers and approvers also have a Management Dashboard (Operations > Reports & KPIs): headline numbers against the previous period, trends, units side by side, and a list of what needs attention. Click any record in the list to open it."
       ]
     },
     {
