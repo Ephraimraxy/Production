@@ -16,27 +16,15 @@ frappe.pages["css-management"].on_page_load = function (wrapper) {
 	const to = page.add_field({ fieldname: "to_date", label: __("To"), fieldtype: "Date", default: frappe.datetime.get_today(), change: () => load() });
 	page.add_inner_button(__("Refresh"), () => load());
 
-	const TILES = [
-		["runs", __("Runs"), "", false],
-		["average_oee", __("Average OEE"), "%", false],
-		["good_output", __("Good output"), "", false],
-		["downtime_hours", __("Downtime (hours)"), "", true],
-		["flagged_runs", __("Flagged runs"), "", true],
-		["unexplained_loss_percent", __("Unexplained loss"), "%", true],
-		["over_tolerance", __("Reconciliations over tolerance"), "", true],
-		["overdue_maintenance", __("Overdue maintenance"), "", true],
-	];
-	const DEF_KEY = { runs: "runs", average_oee: "oee", good_output: "good_output", downtime_hours: "downtime_hours", flagged_runs: "flagged_runs",
-		unexplained_loss_percent: "unexplained_loss", over_tolerance: "over_tolerance", overdue_maintenance: "overdue_maintenance" };
-
 	function fmt(value, suffix) {
 		if (value === null || value === undefined) return "—";
 		return (Math.round(value * 100) / 100).toLocaleString() + (suffix ? " " + suffix : "");
 	}
 
-	function tile(data, key, label, suffix) {
-		const box = el("div", "css-mgmt-tile");
-		box.title = data.definitions[DEF_KEY[key]] || "";
+	function tile(data, t) {
+		const key = t.key, label = t.label, suffix = t.unit;
+		const box = el("div", "css-mgmt-tile" + (t.status ? " " + t.status : ""));
+		box.title = t.description + (t.target !== null && t.target !== undefined ? " " + __("Target: {0}", [fmt(t.target, suffix)]) : "");
 		box.appendChild(el("div", "css-mgmt-tile-label", label));
 		box.appendChild(el("div", "css-mgmt-tile-value", fmt(data.headline[key], suffix)));
 		const change = data.changes[key];
@@ -99,7 +87,7 @@ frappe.pages["css-management"].on_page_load = function (wrapper) {
 	function render(data) {
 		root.textContent = "";
 		const tiles = el("div", "css-mgmt-tiles");
-		TILES.forEach(([key, label, suffix]) => tiles.appendChild(tile(data, key, label, suffix)));
+		data.tiles.forEach((t) => tiles.appendChild(tile(data, t)));
 		root.appendChild(tiles);
 		root.appendChild(el("p", "text-muted css-mgmt-note",
 			__("Compared with {0} to {1}. Only submitted runs are counted. Hover a number for its definition. A dash means it cannot be worked out yet, not zero.", [data.previous.from_date, data.previous.to_date])));

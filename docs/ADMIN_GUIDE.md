@@ -311,12 +311,13 @@ Where: `/app/css-approval-request`
 
 A rule says which role must approve a type of record, for which company or unit, between which dates. No rules exist until you create them.
 
-1. Open Approval Workflow Rules and create a new one.
-2. Choose the document type, for example Production Plan or Loss Tolerance, and the role that must approve it.
-3. Leave Company and Unit blank to cover everyone, or fill them in to narrow it. The most specific rule wins. Two equally specific rules at the same time are refused.
-4. Set Valid From and Valid To. Optionally set an Escalation Role and the hours to wait before escalating.
-5. Submit the rule. To change it later, cancel and amend it.
-6. Make sure real people hold the approver role. They also need ordinary ERPNext access to the company (for example a Stock or Accounts role), or they will not appear in the approver list.
+1. The quickest way is Approval Policy, which holds proposed defaults. Use this page only for a single rule outside that table.
+2. Open Approval Workflow Rules and create a new one.
+3. Choose the document type, for example Production Plan or Loss Tolerance, and the role that must approve it.
+4. Leave Company and Unit blank to cover everyone, or fill them in to narrow it. The most specific rule wins. Two equally specific rules at the same time are refused.
+5. Set Valid From and Valid To. Optionally set an Escalation Role and the hours to wait before escalating.
+6. Submit the rule. To change it later, cancel and amend it.
+7. Make sure real people hold the approver role. They also need ordinary ERPNext access to the company (for example a Stock or Accounts role), or they will not appear in the approver list.
 
 Where: `/app/css-approval-workflow-rule`
 
@@ -367,3 +368,41 @@ Each plan, manufacturing run and reconciliation has a ready printed form with a 
 5. The plan sheet shows the annual, monthly and weekly targets. The daily and shift targets stay in the system.
 
 Where: `/app/css-manufacturing-run`
+
+### Approval policy: proposed defaults you can edit
+
+The system arrives with a proposed approval policy so you can react to something concrete. Change it to suit CSS, then switch it on.
+
+1. Open Approval Policy (CSS Administration, Approvals & People). The table already lists who approves each kind of record and who it escalates to.
+2. Edit any row, add a row, or untick Include for things you do not want controlled yet. Each row needs both an escalation role and hours, or neither.
+3. Choose the company and how many months the rules stay valid.
+4. Press Switch on approval rules. The system creates the real rules. Anything already in force is left alone.
+5. If you are not the Administrator, a different manager must activate the rules you created. They are listed as waiting.
+6. The Status table shows what is in force and whether it matches this table. Change a rule later by editing the table and cancelling the old rule first.
+
+Where: `/app/css-policy-settings`
+
+### Changing what the dashboard numbers mean
+
+Each number on the Management Dashboard has a plain-words definition, a target and a direction. All of it is yours to edit.
+
+1. Open KPI Definitions (CSS Administration, Approvals & People).
+2. Open a figure. Change its name, its definition in plain words, the unit, and whether lower is better.
+3. Set a target. The dashboard tile turns green when the target is met and red when it is missed. Leave it empty for no target.
+4. Untick Show on the dashboard to hide a figure.
+5. You cannot add a brand new figure here: the dashboard can only calculate the ones listed. Ask for a new one to be built.
+6. Your edits are never overwritten when the system is updated.
+
+Where: `/app/css-kpi-definition`
+
+### Placing the CSS-RMS attendance link
+
+Put the CSS-RMS address and access token in one place, and test that it can be reached, when you have them.
+
+1. Open Attendance Settings (CSS Administration).
+2. In CSS-RMS link, tick Use the CSS-RMS link, type the address (it must start with https://) and paste the access token. The token is stored encrypted and is not shown again.
+3. Save, then press Test connection. It only reads. It reports the status, never the content, and it will not call addresses inside a private network.
+4. Choose the attendance source at the top: RMS fingerprint, the production app's own records, or both compared.
+5. The feed script on the RMS host still does the sending and stays read-only on RMS. Never point a test at the live RMS database.
+
+Where: `/app/css-attendance-settings`

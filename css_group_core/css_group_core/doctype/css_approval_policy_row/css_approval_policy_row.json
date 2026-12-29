@@ -1,0 +1,70 @@
+{
+  "actions": [],
+  "creation": "2026-12-29 12:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "reference_doctype",
+    "approval_role",
+    "escalation_role",
+    "escalation_after_hours",
+    "is_enabled",
+    "why"
+  ],
+  "fields": [
+    {
+      "fieldname": "reference_doctype",
+      "fieldtype": "Select",
+      "label": "What needs approval",
+      "options": "CSS Food Safety Control Point\nCSS Loss Tolerance\nCSS Machine Capacity Profile\nCSS Production Plan\nCSS Production Routing Approval\nCSS Quality Batch Disposition\nCSS Quality Specification\nCSS Substitution Approval",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "approval_role",
+      "fieldtype": "Link",
+      "label": "Approver role",
+      "options": "Role",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "escalation_role",
+      "fieldtype": "Link",
+      "label": "Escalate to role",
+      "options": "Role",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "escalation_after_hours",
+      "fieldtype": "Int",
+      "label": "Escalate after (hours)",
+      "in_list_view": 1,
+      "description": "Leave 0 for no escalation."
+    },
+    {
+      "fieldname": "is_enabled",
+      "fieldtype": "Check",
+      "label": "Include",
+      "default": "1",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "why",
+      "fieldtype": "Small Text",
+      "label": "Why this default"
+    }
+  ],
+  "istable": 1,
+  "links": [],
+  "modified": "2026-12-29 12:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "CSS Group Core",
+  "name": "CSS Approval Policy Row",
+  "owner": "Administrator",
+  "permissions": [],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": []
+}
