@@ -341,3 +341,15 @@ When a Production Plan is approved, the settings it used are frozen in a verifie
 4. To change a plan, cancel and amend it. The old snapshot stays as history.
 
 Where: `/app/css-production-plan`
+
+### Printing a plan, a run or a reconciliation
+
+Each plan, manufacturing run and reconciliation has a ready printed form with a place to sign.
+
+1. Open the record, then press the Print button (or the menu, then Print).
+2. Choose the CSS format: Production Plan Sheet, Manufacturing Run Sheet or Reconciliation Report.
+3. Press Print or Get PDF. Drafts are stamped DRAFT - NOT FINAL so nobody mistakes them for approved paper.
+4. The sign-off boxes at the bottom are for name, signature and date.
+5. The plan sheet shows the annual, monthly and weekly targets. The daily and shift targets stay in the system.
+
+Where: `/app/css-manufacturing-run`

@@ -133,3 +133,15 @@ Some records, such as a production plan or a loss tolerance, need a named approv
 6. No Request Approval button? Then no rule applies to this record yet. Ask your administrator.
 
 Where: `/app/css-approval-request`
+
+### Printing a plan, a run or a reconciliation
+
+Each plan, manufacturing run and reconciliation has a ready printed form with a place to sign.
+
+1. Open the record, then press the Print button (or the menu, then Print).
+2. Choose the CSS format: Production Plan Sheet, Manufacturing Run Sheet or Reconciliation Report.
+3. Press Print or Get PDF. Drafts are stamped DRAFT - NOT FINAL so nobody mistakes them for approved paper.
+4. The sign-off boxes at the bottom are for name, signature and date.
+5. The plan sheet shows the annual, monthly and weekly targets. The daily and shift targets stay in the system.
+
+Where: `/app/css-manufacturing-run`
