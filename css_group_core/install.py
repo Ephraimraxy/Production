@@ -144,6 +144,9 @@ def after_migrate():
 	configure_css_branding()
 
 	ensure_default_unit_types()
+	from css_group_core.org_history import ensure_baseline
+
+	ensure_baseline()
 	for role_name in CSS_ROLES:
 		if not frappe.db.exists("Role", role_name):
 			frappe.get_doc(
