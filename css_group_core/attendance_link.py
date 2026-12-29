@@ -40,6 +40,14 @@ MAX_ROWS = 20000
 CHUNK = 1500
 
 
+def utc_today():
+	"""RMS refuses a window that ends after today in UTC, so the window is always built from the UTC date,
+	whatever time zone this site uses (otherwise the hour after local midnight would be refused)."""
+	from datetime import datetime, timezone
+
+	return datetime.now(timezone.utc).date()
+
+
 def endpoint_for(base_url):
 	"""Only the site's own origin is used, plus the one fixed read-only path. Nothing else on RMS is ever called."""
 	parsed = urlparse((base_url or "").strip())
@@ -125,7 +133,7 @@ def test_connection():
 	import requests
 
 	settings, token = _settings_ready()
-	today = frappe.utils.nowdate()
+	today = utc_today()
 	try:
 		status, records = fetch_rows(settings, token, today, today)
 		if status == 200:
@@ -161,7 +169,7 @@ def _pull(days_back=None):
 
 	settings, token = _settings_ready()
 	days = min(max(int(days_back or settings.rms_days_back or 3), 1), 31)
-	today = frappe.utils.nowdate()
+	today = utc_today()
 	status, records = fetch_rows(settings, token, add_days(today, -(days - 1)), today)
 	if status != 200:
 		message = _("RMS answered with status {0}; nothing was stored.").format(status)
