@@ -29,7 +29,7 @@ Each line was checked in the code, in CI, or by running it. "Needs CSS" means so
 | 3 | Staging/production server and rehearsal of install, upgrade, backup and restore there | Needs a server | `deploy/STAGING.md` has the steps. Provider: InterServer. The RMS server (1 slice: 1 CPU, 2 GB, 40 GB) is too small for ERPNext: plan 8 GB, 4 CPU, 80 GB or more, as a separate server |
 | 4 | Create a fresh RMS key for the real Production server, paste it into Attendance Settings, and pull a few past days to see real rows | Needs a server | The RMS endpoint is live (a test key returned status 200 and 0 rows for one day; that key was then switched off). Real rows have not been seen yet |
 | 5 | Management reviews the KPI definitions and targets | Needs CSS | Editable in KPI Definitions; proposed targets are pre-filled |
-| 6 | Effective-dated history for configuration other than the organization tree and plans (rates, limits, specifications) | Build, after CSS decides what needs it | Today these change by cancel and amend |
+| 6 | History for machine rates, loss tolerances and quality specifications | Built | Each approval and withdrawal is recorded; Rates and Limits As Of shows what applied on a past date. Other configuration (units of measure, shifts, products) still changes without a dated history; add if CSS asks |
 | 7 | Real contact email | Needs CSS | Placeholder in `hooks.py` |
 | 8 | Branch protection on `main` (require the check and a review) | Repository owner | Currently none |
 | 9 | Acceptance with real users on real stock before any live factory use | Needs CSS | Not claimed anywhere |
