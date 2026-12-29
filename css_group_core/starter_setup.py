@@ -534,6 +534,12 @@ def load_demo_run(company=None, commit=True):
 
 	plan = frappe.get_doc("CSS Production Plan", plan_name)
 	if plan.docstatus == 0:
+		from css_group_core.approvals import get_active_approval_rule
+
+		if get_active_approval_rule("CSS Production Plan", company, unit):
+			frappe.throw(_(
+				"An approval rule for Production Plans is active, so the practice plan cannot approve itself. "
+				"Build the practice run before switching that rule on, or switch the rule off while you do it."))
 		plan_mod.build_shift_schedule(plan_name, replace_existing=1)
 		plan.reload()
 		plan.submit()

@@ -315,7 +315,7 @@ A rule says which role must approve a type of record, for which company or unit,
 3. Leave Company and Unit blank to cover everyone, or fill them in to narrow it. The most specific rule wins. Two equally specific rules at the same time are refused.
 4. Set Valid From and Valid To. Optionally set an Escalation Role and the hours to wait before escalating.
 5. Submit the rule. To change it later, cancel and amend it.
-6. Make sure real people hold the approver role, or nobody can be chosen.
+6. Make sure real people hold the approver role. They also need ordinary ERPNext access to the company (for example a Stock or Accounts role), or they will not appear in the approver list.
 
 Where: `/app/css-approval-workflow-rule`
 

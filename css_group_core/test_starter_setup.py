@@ -174,3 +174,27 @@ class TestPracticeRun(FrappeTestCase):
 		run.reload()
 		self.assertEqual(len(run.downtime_events), before + 1)
 		self.assertGreaterEqual(run.total_downtime_minutes, 10)
+
+	def test_plan_snapshot_is_verified_and_a_plan_rule_stops_the_practice_builder_with_a_clear_message(self):
+		from frappe.utils import add_days, nowdate
+		from css_group_core.configuration_snapshot import parse_and_verify_snapshot
+
+		s.load_demo_run(COMPANY, commit=False)
+		plan = frappe.get_doc("CSS Production Plan", {"plan_code": frappe.db.get_value(
+			"CSS Production Plan", {"plan_name": ["like", "Starter practice plan%"]}, "plan_code")})
+		payload = parse_and_verify_snapshot(plan.configuration_snapshot, plan.configuration_snapshot_hash)
+		self.assertTrue(payload)
+
+		# once an administrator switches on a plan approval rule, plans can no longer be submitted without a request
+		frappe.db.set_value("CSS Production Plan", plan.name, "docstatus", 0)
+		frappe.db.set_value("CSS Production Plan", plan.name, "configuration_snapshot", None)
+		frappe.get_doc({"doctype": "CSS Approval Workflow Rule", "rule_code": "SR-PLAN", "reference_doctype": "CSS Production Plan",
+			"company": COMPANY, "approval_role": "CSS Production Approver",
+			"valid_from": add_days(nowdate(), -1), "valid_to": add_days(nowdate(), 30)}).insert(ignore_permissions=True)
+		frappe.db.set_value("CSS Approval Workflow Rule", {"rule_code": "SR-PLAN"}, "docstatus", 1)
+		try:
+			with self.assertRaises(frappe.ValidationError) as ctx:
+				s.load_demo_run(COMPANY, commit=False)
+			self.assertIn("approval rule", str(ctx.exception).lower())
+		finally:
+			frappe.db.delete("CSS Approval Workflow Rule", {"rule_code": "SR-PLAN"})
