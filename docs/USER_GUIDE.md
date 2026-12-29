@@ -25,7 +25,7 @@ This file is generated from `css_group_core/help_content.json`; edit that file, 
 7. **Quality checks**. Quality Inspection records the checks on a product against its limits. Quality Action tracks what is done about a failure.
 8. **Equipment and maintenance**. Maintenance Event shows service work and what is due. Report a breakdown here so it is planned and not forgotten.
 9. **Safety**. Safety Inspection follows a checklist and flags failed items for the safety officer. Report any accident or near miss straight away.
-10. **Reports**. Reports turn the entries into answers: where time is lost, what maintenance is due, and how each run performed. Open Reports in the left menu.
+10. **Reports**. Reports turn the entries into answers: where time is lost, what maintenance is due, and how each run performed. Open Reports in the left menu. Managers also get a Management Dashboard with trends and a needs-attention list.
 11. **Help is always here**. Press Help at the bottom of any page to ask the assistant a question, read the written guide or take this tour again.
 
 ## How to do things
@@ -86,6 +86,7 @@ Three reports answer the common questions: where time is being lost, what mainte
 3. CSS Maintenance Due lists equipment whose service is overdue by date or by running hours.
 4. CSS Run Performance ranks runs by OEE. A run with no machine rate shows as not calculated, not as zero.
 5. You only ever see the units you have been given.
+6. Managers and approvers also have a Management Dashboard (Operations > Reports & KPIs): headline numbers against the previous period, trends, units side by side, and a list of what needs attention. Click any record in the list to open it.
 
 Where: `/app/query-report/CSS Downtime Analysis`
 
