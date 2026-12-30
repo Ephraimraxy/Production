@@ -590,3 +590,16 @@ body:is([data-path="login"], [data-path="admin-login"]) .for-login .page-card {
 .css-mgmt-tile.met { border-top-color: #16794c; }
 .css-mgmt-tile.missed { border-top-color: #b42318; }
 .css-mgmt-tile.missed .css-mgmt-tile-value { color: #b42318; }
+
+.css-mgmt-tile.clickable { cursor: pointer; transition: box-shadow .15s, transform .15s; }
+.css-mgmt-tile.clickable:hover, .css-mgmt-tile.clickable:focus { box-shadow: 0 6px 18px rgba(20, 53, 122, .18); transform: translateY(-1px); outline: none; }
+.css-mgmt-tile-open { font-size: 11px; color: #14357a; opacity: 0; margin-top: 4px; }
+.css-mgmt-tile.clickable:hover .css-mgmt-tile-open, .css-mgmt-tile.clickable:focus .css-mgmt-tile-open { opacity: 1; }
+@media (hover: none) { .css-mgmt-tile-open { opacity: 1; } }
+.css-mgmt-statuses { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0; }
+.css-mgmt-status-label { font-size: 12px; color: #5a6f9f; }
+.css-mgmt-status { font-size: 12px; border-radius: 999px; padding: 3px 10px; background: #eef2fb; color: #14357a; }
+.css-mgmt-status-flagged { background: #fff1f0; color: #7a1c14; }
+.css-mgmt-status-approved { background: #e8f6ee; color: #14663a; }
+.css-mgmt-status-under-review { background: #fff7e0; color: #7a5300; }
+.css-mgmt-status-returned { background: #f3e8ff; color: #5b2a86; }

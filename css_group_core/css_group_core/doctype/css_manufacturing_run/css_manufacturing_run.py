@@ -568,6 +568,11 @@ class CSSManufacturingRun(Document):
 	def set_status(self):
 		self.status = {0: "Draft", 1: "Submitted", 2: "Cancelled"}.get(self.docstatus, "Draft")
 
+	def before_submit(self):
+		from css_group_core.shift_readiness import require_check
+
+		require_check(self)
+
 	def on_submit(self):
 		self.db_set("status", "Submitted")
 

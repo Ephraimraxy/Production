@@ -151,3 +151,24 @@ Each plan, manufacturing run and reconciliation has a ready printed form with a 
 5. The plan sheet shows the annual, monthly and weekly targets. The daily and shift targets stay in the system.
 
 Where: `/app/css-manufacturing-run`
+
+### What the report status means
+
+Every run shows one status in plain words so everyone reads the same thing.
+
+1. Draft: still being filled in. Submitted: handed in, waiting for its reconciliation.
+2. Under review: the reconciliation is drafted. Flagged: the system found something to explain (odd figures or a loss over tolerance).
+3. Approved: the reconciliation is submitted. Returned: the run or its reconciliation was cancelled and must be redone.
+4. The dashboard shows how many runs are in each status.
+
+Where: `/app/css-manufacturing-run`
+
+### The pre-shift ready check
+
+Before work starts, the supervisor confirms the machine, materials, workers and safety are ready.
+
+1. Open Shift Readiness Check and pick the machine, day and shift.
+2. Tick the four statements only when each is true. The form will not submit until all four are ticked; write anything not ready in the notes.
+3. An administrator can make this compulsory in Policy Settings: then a run cannot be submitted without it. It is off until you switch it on.
+
+Where: `/app/css-shift-readiness-check`

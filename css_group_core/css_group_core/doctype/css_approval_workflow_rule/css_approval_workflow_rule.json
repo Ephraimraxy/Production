@@ -150,6 +150,13 @@
       "role": "CSS Core Manager",
       "submit": 1,
       "write": 1
+    },
+    {
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Auditor"
     }
   ],
   "search_fields": "rule_code,reference_doctype,company,css_organizational_unit,approval_role",

@@ -1,0 +1,27 @@
+{
+ "add_total_row": 0,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "javascript": null,
+ "json": null,
+ "module": "CSS Group Core",
+ "name": "CSS Overtime",
+ "prepared_report": 0,
+ "ref_doctype": "CSS Attendance Record",
+ "report_name": "CSS Overtime",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "CSS Core Manager"
+  },
+  {
+   "role": "CSS Core User"
+  },
+  {
+   "role": "CSS Auditor"
+  }
+ ]
+}

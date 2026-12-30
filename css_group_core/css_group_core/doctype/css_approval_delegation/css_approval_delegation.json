@@ -159,6 +159,13 @@
       "role": "CSS Core Manager",
       "submit": 1,
       "write": 1
+    },
+    {
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Auditor"
     }
   ],
   "search_fields": "delegation_code,delegator,delegate,approval_role,company,css_organizational_unit",

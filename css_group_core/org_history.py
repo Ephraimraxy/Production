@@ -93,7 +93,7 @@ def structure_as_of(as_of, company=None):
 
 
 def require_manager():
-	if not set(frappe.get_roles()).intersection(ADMIN_ROLES):
+	if not set(frappe.get_roles()).intersection(ADMIN_ROLES | {"CSS Auditor"}):
 		frappe.throw(_("Only CSS Core Managers and System Managers can read organization history."), frappe.PermissionError)
 
 
