@@ -539,6 +539,7 @@ class CSSManufacturingRun(Document):
 			scheduled_minutes=scheduled,
 			ideal_rate_per_hour=self.ideal_rate_per_hour,
 			previous_good_qty=previous,
+			downtime_minutes=self.total_downtime_minutes,
 		)
 		self.integrity_flag_count = len(flags)
 		self.integrity_flags = format_flags(flags)
