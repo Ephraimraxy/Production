@@ -14,6 +14,7 @@ def evaluate_integrity_flags(
 	reported_at=None,
 	actual_minutes=None,
 	scheduled_minutes=None,
+	downtime_minutes=None,
 	ideal_rate_per_hour=None,
 	previous_good_qty=None,
 	round_base=50,
@@ -38,10 +39,14 @@ def evaluate_integrity_flags(
 		add("ROUND_FIGURE", f"Good output {good:g} is an exact multiple of {round_base}; confirm it was counted.")
 	if good > 0 and previous_good_qty is not None and abs(float(previous_good_qty) - good) < 1e-9:
 		add("REPEATED_FIGURE", f"Good output {good:g} is identical to the previous run on this machine.")
-	if actual_minutes and ideal_rate_per_hour and good > 0:
-		ceiling = float(ideal_rate_per_hour) * float(actual_minutes) / 60 * 1.05
+	stopped = float(downtime_minutes or 0)
+	running = float(actual_minutes) - stopped if actual_minutes else None
+	if good > 0 and actual_minutes and running is not None and running <= 0:
+		add("OUTPUT_WHILE_STOPPED", f"Good output {good:g} was recorded but the machine was stopped for the whole {actual_minutes:g} minutes.")
+	elif actual_minutes and ideal_rate_per_hour and good > 0:
+		ceiling = float(ideal_rate_per_hour) * running / 60 * 1.05
 		if good > ceiling:
-			add("OVER_CAPACITY", f"Good output {good:g} exceeds what the machine can make in {actual_minutes:g} minutes ({ceiling:g}).")
+			add("OVER_CAPACITY", f"Good output {good:g} exceeds what the machine can make in {running:g} running minutes ({ceiling:g}).")
 	if actual_minutes and scheduled_minutes and float(actual_minutes) > float(scheduled_minutes):
 		add("HOURS_EXCEED", f"Actual time {actual_minutes:g} min is more than the {scheduled_minutes:g} min available.")
 	return flags

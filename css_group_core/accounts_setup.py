@@ -127,6 +127,17 @@ def readiness(company=COMPANY):
 	method = frappe.db.get_single_value("Stock Settings", "valuation_method")
 	add(_("Inventory"), _("Stock valuation method"), _("Proposed") if method else _("Needs accountant"),
 		(method or _("Not set")) + " " + _("(ERPNext default). The accountant confirms it before real stock is valued."), _("Accountant"))
+	negative = frappe.db.get_single_value("Stock Settings", "allow_negative_stock")
+	overrides = frappe.db.count("Item", {"is_stock_item": 1, "disabled": 0, "allow_negative_stock": 1})
+	if negative or overrides:
+		seen = _("Negative stock is allowed: the stock records can show more issued than received.")
+		if negative:
+			seen += " " + _("Switch it off in Stock Settings.")
+		if overrides:
+			seen += " " + _("{0} items have their own Allow Negative Stock tick; untick it on each.").format(overrides)
+	else:
+		seen = _("Issuing more than is in stock is refused, so the records cannot show impossible stock.")
+	add(_("Inventory"), _("Stock cannot go below zero"), _("Needs CSS") if (negative or overrides) else _("Done"), seen, _("Administrator"))
 	add(_("Buying and selling"), _("Suppliers"), _("Done") if frappe.db.count("Supplier") else _("Needs CSS"),
 		_("{0} suppliers").format(frappe.db.count("Supplier")), _("CSS"))
 	add(_("Buying and selling"), _("Customers"), _("Done") if frappe.db.count("Customer") else _("Needs CSS"),
