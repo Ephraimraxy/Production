@@ -1218,6 +1218,116 @@
         "Hand-marked absence, leave and holiday days and days with no hours are skipped, never guessed.",
         "When the work is finished, switch the token off in RMS and untick the link here. Nothing else is left open."
       ]
+    },
+    {
+      "id": "stock-reorder",
+      "title": "Which stock needs ordering, and how fast stock turns over",
+      "audience": "admin",
+      "keywords": [
+        "reorder",
+        "stock",
+        "running low",
+        "order",
+        "turnover",
+        "lead time",
+        "safety stock",
+        "inventory",
+        "days left"
+      ],
+      "route": "/app/query-report/CSS%20Stock%20Reorder",
+      "summary": "The system works out for each stock item how many days are left and whether it is time to order, using real daily use.",
+      "steps": [
+        "Open Stock Reorder in Reports. Each item shows what is in stock, the average used per day over the last 30 days, and the days left.",
+        "Reorder point = daily use x lead time + safety stock. Status: Reorder now, Getting low, OK, No recent use, or Set lead time.",
+        "Set lead time and safety stock on each item; until then the row says Set lead time instead of guessing.",
+        "The Management Dashboard shows the count as Items to reorder; click it to open this report.",
+        "Stock Turnover shows how many times a year stock is used up and how many days it sits. It uses stock now as the average, so treat it as an estimate until a year of history exists."
+      ]
+    },
+    {
+      "id": "staffing-overtime",
+      "title": "Overtime, crew size and cost per unit",
+      "audience": "admin",
+      "keywords": [
+        "overtime",
+        "staffing",
+        "too many",
+        "too few",
+        "crew",
+        "operators",
+        "cost per unit",
+        "energy cost",
+        "over time",
+        "hours"
+      ],
+      "route": "/app/query-report/CSS%20Overtime",
+      "summary": "Three reports answer: who worked beyond the normal day, is each machine over or under staffed, and what does a unit cost in energy.",
+      "steps": [
+        "Overtime: time present beyond the standard day (8 hours, change it in Attendance Settings) from the attendance source you chose.",
+        "Staffing and Output: average crew per machine against the operators needed per shift on its capacity profile: More people than needed, Fewer people than needed or About right.",
+        "Cost per Unit: energy cost divided by good output from the energy readings. Materials, labour and repairs are not costed because no rates are recorded; nothing is guessed."
+      ]
+    },
+    {
+      "id": "report-status",
+      "title": "What the report status means",
+      "audience": "everyone",
+      "keywords": [
+        "status",
+        "draft",
+        "submitted",
+        "under review",
+        "flagged",
+        "approved",
+        "returned",
+        "ladder"
+      ],
+      "route": "/app/css-manufacturing-run",
+      "summary": "Every run shows one status in plain words so everyone reads the same thing.",
+      "steps": [
+        "Draft: still being filled in. Submitted: handed in, waiting for its reconciliation.",
+        "Under review: the reconciliation is drafted. Flagged: the system found something to explain (odd figures or a loss over tolerance).",
+        "Approved: the reconciliation is submitted. Returned: the run or its reconciliation was cancelled and must be redone.",
+        "The dashboard shows how many runs are in each status."
+      ]
+    },
+    {
+      "id": "ready-check",
+      "title": "The pre-shift ready check",
+      "audience": "everyone",
+      "keywords": [
+        "ready check",
+        "before shift",
+        "start of shift",
+        "pre-shift",
+        "shift readiness",
+        "safe to start"
+      ],
+      "route": "/app/css-shift-readiness-check",
+      "summary": "Before work starts, the supervisor confirms the machine, materials, workers and safety are ready.",
+      "steps": [
+        "Open Shift Readiness Check and pick the machine, day and shift.",
+        "Tick the four statements only when each is true. The form will not submit until all four are ticked; write anything not ready in the notes.",
+        "An administrator can make this compulsory in Policy Settings: then a run cannot be submitted without it. It is off until you switch it on."
+      ]
+    },
+    {
+      "id": "auditor-role",
+      "title": "The independent auditor",
+      "audience": "admin",
+      "keywords": [
+        "auditor",
+        "audit",
+        "read only",
+        "independent",
+        "inspect"
+      ],
+      "route": "/app/user",
+      "summary": "A person with the CSS Auditor role can open any record and report in every unit and its history, and can change nothing.",
+      "steps": [
+        "Give the role to the auditor in User. They need no other CSS role.",
+        "They can open every unit's runs, reports, histories and the dashboard, but cannot create, edit, submit, cancel or delete anything."
+      ]
     }
   ]
 }

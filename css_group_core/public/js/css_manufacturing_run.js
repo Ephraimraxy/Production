@@ -1,5 +1,11 @@
 frappe.ui.form.on("CSS Manufacturing Run", {
 	refresh(frm) {
+		if (!frm.is_new() && frm.doc.docstatus !== undefined) {
+			frappe.xcall("css_group_core.report_status.get_run_status", { run: frm.doc.name }).then((status) => {
+				const colour = { Draft: "gray", Submitted: "blue", "Under review": "orange", Flagged: "red", Approved: "green", Returned: "purple" }[status] || "gray";
+				frm.page.set_indicator(__("Report: {0}", [__(status)]), colour);
+			}).catch(() => {});
+		}
 		frm.set_query("stock_entry", "stock_entries", () => ({
 			filters: {
 				work_order: frm.doc.work_order,

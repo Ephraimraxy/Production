@@ -1,0 +1,168 @@
+{
+ "actions": [],
+ "allow_import": 0,
+ "autoname": "format:RDY-{#####}",
+ "creation": "2026-12-30 10:00:00.000000",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "css_organizational_unit",
+  "workstation",
+  "shift_date",
+  "shift_pattern",
+  "checks_section",
+  "machine_ready",
+  "materials_ready",
+  "workers_ready",
+  "safety_ready",
+  "safety_inspection",
+  "notes",
+  "confirmed_by",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "css_organizational_unit",
+   "fieldtype": "Link",
+   "label": "Unit",
+   "options": "CSS Organizational Unit",
+   "reqd": 1
+  },
+  {
+   "fieldname": "workstation",
+   "fieldtype": "Link",
+   "label": "Machine",
+   "options": "Workstation",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "shift_date",
+   "fieldtype": "Date",
+   "label": "Shift date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "shift_pattern",
+   "fieldtype": "Link",
+   "label": "Shift",
+   "options": "CSS Production Shift Pattern"
+  },
+  {
+   "fieldname": "checks_section",
+   "fieldtype": "Section Break",
+   "label": "Everything ready?"
+  },
+  {
+   "fieldname": "machine_ready",
+   "fieldtype": "Check",
+   "label": "The machine is ready and safe to run"
+  },
+  {
+   "fieldname": "materials_ready",
+   "fieldtype": "Check",
+   "label": "The materials are here and match the recipe"
+  },
+  {
+   "fieldname": "workers_ready",
+   "fieldtype": "Check",
+   "label": "The workers are present and fit for duty"
+  },
+  {
+   "fieldname": "safety_ready",
+   "fieldtype": "Check",
+   "label": "The safety checks are done"
+  },
+  {
+   "fieldname": "safety_inspection",
+   "fieldtype": "Link",
+   "label": "Safety inspection (optional)",
+   "options": "CSS Safety Inspection"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes (anything not ready, and what was done)"
+  },
+  {
+   "fieldname": "confirmed_by",
+   "fieldtype": "Link",
+   "label": "Confirmed by",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "CSS Shift Readiness Check",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-30 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "CSS Group Core",
+ "name": "CSS Shift Readiness Check",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "create": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "CSS Core Manager",
+   "create": 1,
+   "write": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "CSS Production Executor",
+   "create": 1,
+   "write": 1,
+   "submit": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "CSS Core User"
+  },
+  {
+   "read": 1,
+   "export": 1,
+   "print": 1,
+   "role": "CSS Auditor",
+   "report": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

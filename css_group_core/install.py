@@ -43,11 +43,12 @@ CSS_ROLES = (
 	"CSS Safety Officer",
 	"CSS Safety Approver",
 	"CSS Attendance Feed",
+	"CSS Auditor",
 )
 
 
 def before_install():
-	for role_name in ("CSS Core Manager", "CSS Core User"):
+	for role_name in ("CSS Core Manager", "CSS Core User", "CSS Auditor"):
 		if not frappe.db.exists("Role", role_name):
 			frappe.get_doc(
 				{
@@ -56,6 +57,11 @@ def before_install():
 					"desk_access": 1,
 				}
 			).insert(ignore_permissions=True)
+
+
+def before_migrate():
+	if not frappe.db.exists("Role", "CSS Auditor"):
+		frappe.get_doc({"doctype": "Role", "role_name": "CSS Auditor", "desk_access": 1}).insert(ignore_permissions=True)
 
 
 def merge_custom_fields(*field_maps):
@@ -167,6 +173,9 @@ def after_migrate():
 			).insert(ignore_permissions=True)
 
 	ensure_quality_role_permissions()
+	from css_group_core.auditor import ensure_auditor_permissions
+
+	ensure_auditor_permissions()
 	from css_group_core.downtime_reasons import ensure_downtime_reasons
 
 	if frappe.conf.get("css_load_starter_data"):

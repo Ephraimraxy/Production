@@ -1,10 +1,12 @@
 """Server side of the Management Dashboard page: reads only what the signed-in user may read."""
 
+import json
+
 import frappe
 from frappe import _
 from frappe.utils import add_days, getdate, nowdate
 
-from css_group_core import dashboard_kpi, kpi_definitions
+from css_group_core import dashboard_kpi, kpi_definitions, report_status, stock_controls
 from css_group_core.management import (
 	MAINTENANCE_FIELDS,
 	get_permitted_maintenance_events,
@@ -42,6 +44,26 @@ def _period(company, unit_names, from_date, to_date, today, unit):
 	return runs, recons
 
 
+def tile_route(key, company, from_date, to_date):
+	"""Where a click on a headline figure goes: the records behind it, for the same company and period."""
+	from urllib.parse import quote
+
+	q = lambda **kw: "?" + "&".join(f"{k}={quote(str(v))}" for k, v in kw.items())
+	span = quote(json.dumps(["Between", [str(from_date), str(to_date)]]))
+	run_list = f"/app/css-manufacturing-run?company={quote(company)}&docstatus=1&shift_date={span}"
+	report = lambda name, **kw: f"/app/query-report/{quote(name)}" + q(company=company, **kw)
+	return {
+		"runs": run_list, "good_output": run_list,
+		"average_oee": report("CSS Run Performance", from_date=from_date, to_date=to_date),
+		"flagged_runs": report("CSS Run Performance", from_date=from_date, to_date=to_date, flagged_only=1),
+		"downtime_hours": report("CSS Downtime Analysis", from_date=from_date, to_date=to_date),
+		"unexplained_loss_percent": f"/app/css-production-reconciliation?company={quote(company)}",
+		"over_tolerance": f"/app/css-production-reconciliation?company={quote(company)}",
+		"overdue_maintenance": report("CSS Maintenance Due"),
+		"items_to_reorder": report("CSS Stock Reorder"),
+	}.get(key)
+
+
 @frappe.whitelist()
 def get_dashboard(company, from_date=None, to_date=None, css_organizational_unit=None):
 	if not frappe.has_permission("CSS Manufacturing Run", "read"):
@@ -70,6 +92,16 @@ def get_dashboard(company, from_date=None, to_date=None, css_organizational_unit
 			"status": kpi_definitions.target_status(now.get(k), d["target_value"], d["lower_is_better"])}
 		for k, d in defs.items() if d["enabled"] and k in now
 	]
+	for t in tiles:
+		t["route"] = tile_route(t["key"], company, from_date, to_date)
+	try:
+		reorder = stock_controls.items_to_reorder(company) if frappe.has_permission("Item", "read") else None
+	except Exception:
+		reorder = None
+	if reorder is not None:
+		now["items_to_reorder"] = reorder
+		tiles.append({"key": "items_to_reorder", "label": _("Items to reorder"), "description": _("Stock items at or below their reorder point (daily use x lead time + safety stock)."),
+			"unit": "", "target": 0, "status": "met" if reorder == 0 else "missed", "route": tile_route("items_to_reorder", company, from_date, to_date)})
 
 	return {
 		"company": company,
@@ -79,6 +111,7 @@ def get_dashboard(company, from_date=None, to_date=None, css_organizational_unit
 		"headline": now,
 		"tiles": tiles,
 		"changes": changes,
+		"report_statuses": report_status.counts([{"name": r.name, "docstatus": 1, "integrity_flag_count": r.get("integrity_flag_count")} for r in runs]),
 		"trend": dashboard_kpi.trend(runs, from_date, to_date),
 		"units": dashboard_kpi.by_unit(runs, recons, unit_names),
 		"exceptions": dashboard_kpi.exceptions(runs, recons, events, today),

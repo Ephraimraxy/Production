@@ -23,6 +23,7 @@ web_include_js = "/assets/css_group_core/js/login_portal.js"
 app_home = "/app/css-operations"
 
 before_install = "css_group_core.install.before_install"
+before_migrate = "css_group_core.install.before_migrate"
 after_migrate = "css_group_core.install.after_migrate"
 
 permission_query_conditions = {

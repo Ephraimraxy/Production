@@ -5,10 +5,21 @@
  "name": "css-management",
  "page_name": "css-management",
  "roles": [
-  {"role": "System Manager"},
-  {"role": "CSS Core Manager"},
-  {"role": "CSS Production Executor"},
-  {"role": "CSS Reconciliation Approver"}
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "CSS Core Manager"
+  },
+  {
+   "role": "CSS Production Executor"
+  },
+  {
+   "role": "CSS Reconciliation Approver"
+  },
+  {
+   "role": "CSS Auditor"
+  }
  ],
  "standard": "Yes",
  "title": "Management Dashboard"

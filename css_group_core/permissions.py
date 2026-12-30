@@ -22,6 +22,7 @@ APP_ACCESS_ROLES = frozenset(
 		"CSS Maintenance Technician",
 		"CSS Safety Officer",
 		"CSS Safety Approver",
+		"CSS Auditor",
 		"System Manager",
 	}
 )
@@ -34,6 +35,7 @@ SCOPED_DOCTYPES = (
 	"Batch",
 	"BOM",
 	"CSS Manufacturing Run",
+	"CSS Shift Readiness Check",
 	"CSS Production Calendar",
 	"CSS Machine Capacity Profile",
 	"CSS Production Plan",
@@ -193,6 +195,10 @@ def is_system_manager(user):
 def _scoped_document_query(doctype, user=None):
 	user = user or frappe.session.user
 	if is_system_manager(user):
+		return None
+	from css_group_core.auditor import sees_every_unit
+
+	if sees_every_unit(user, "read"):
 		return None
 
 	names = get_accessible_unit_names(user)
@@ -420,6 +426,10 @@ def scoped_document_has_permission(doc, user=None, ptype=None):
 
 	user = user or frappe.session.user
 	if is_system_manager(user):
+		return True
+	from css_group_core.auditor import sees_every_unit
+
+	if sees_every_unit(user, ptype):
 		return True
 
 	if doc.get(SCOPE_FIELD) in get_accessible_unit_names(user):

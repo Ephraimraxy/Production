@@ -17,7 +17,8 @@
     "rms_token",
     "rms_days_back",
     "rms_last_test",
-    "rms_last_pull"
+    "rms_last_pull",
+    "standard_daily_hours"
   ],
   "fields": [
     {
@@ -85,6 +86,13 @@
       "fieldtype": "Small Text",
       "label": "Last read from RMS",
       "read_only": 1
+    },
+    {
+      "fieldname": "standard_daily_hours",
+      "fieldtype": "Float",
+      "label": "Standard working day (hours)",
+      "default": "8",
+      "description": "Time present beyond this in a day counts as overtime. The agreed assumption is a 9 hour day with a 1 hour break, so 8."
     }
   ],
   "permissions": [
@@ -103,6 +111,12 @@
     {
       "role": "CSS Core User",
       "read": 1
+    },
+    {
+      "read": 1,
+      "export": 1,
+      "print": 1,
+      "role": "CSS Auditor"
     }
   ],
   "track_changes": 1

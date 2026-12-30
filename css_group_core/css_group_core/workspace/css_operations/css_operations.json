@@ -17,7 +17,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Planning & Capacity",
-   "link_count": 14,
+   "link_count": 15,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -187,6 +187,16 @@
    "label": "CSS Energy Reading",
    "link_count": 0,
    "link_to": "CSS Energy Reading",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Shift Readiness Check",
+   "link_count": 0,
+   "link_to": "CSS Shift Readiness Check",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -551,7 +561,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Reports & KPIs",
-   "link_count": 4,
+   "link_count": 9,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -591,6 +601,56 @@
    "label": "CSS Run Performance",
    "link_count": 0,
    "link_to": "CSS Run Performance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Stock Reorder",
+   "link_count": 0,
+   "link_to": "CSS Stock Reorder",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Stock Turnover",
+   "link_count": 0,
+   "link_to": "CSS Stock Turnover",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Overtime",
+   "link_count": 0,
+   "link_to": "CSS Overtime",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Staffing and Output",
+   "link_count": 0,
+   "link_to": "CSS Staffing and Output",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "CSS Cost per Unit",
+   "link_count": 0,
+   "link_to": "CSS Cost per Unit",
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"
@@ -644,6 +704,9 @@
   },
   {
    "role": "System Manager"
+  },
+  {
+   "role": "CSS Auditor"
   }
  ],
  "number_cards": [

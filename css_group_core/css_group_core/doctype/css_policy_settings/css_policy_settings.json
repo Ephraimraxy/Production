@@ -6,6 +6,7 @@
   "field_order": [
     "company",
     "valid_months",
+    "require_shift_ready_check",
     "policy_note",
     "rows_section",
     "rows",
@@ -24,6 +25,12 @@
       "fieldtype": "Int",
       "label": "Rules stay valid for (months)",
       "default": "12"
+    },
+    {
+      "fieldname": "require_shift_ready_check",
+      "fieldtype": "Check",
+      "label": "Require the pre-shift ready check before a run can be submitted",
+      "description": "Off by default. When on, a supervisor must confirm a Shift Readiness Check for the machine, day and shift first."
     },
     {
       "fieldname": "policy_note",
@@ -56,7 +63,7 @@
   "icon": "legal",
   "issingle": 1,
   "links": [],
-  "modified": "2026-12-29 12:00:00.000000",
+  "modified": "2026-12-30 12:00:00.000000",
   "modified_by": "Administrator",
   "module": "CSS Group Core",
   "name": "CSS Policy Settings",
@@ -73,6 +80,12 @@
       "write": 1,
       "create": 1,
       "role": "CSS Core Manager"
+    },
+    {
+      "read": 1,
+      "export": 1,
+      "print": 1,
+      "role": "CSS Auditor"
     }
   ],
   "sort_field": "modified",

@@ -27,6 +27,15 @@ frappe.pages["css-management"].on_page_load = function (wrapper) {
 		box.title = t.description + (t.target !== null && t.target !== undefined ? " " + __("Target: {0}", [fmt(t.target, suffix)]) : "");
 		box.appendChild(el("div", "css-mgmt-tile-label", label));
 		box.appendChild(el("div", "css-mgmt-tile-value", fmt(data.headline[key], suffix)));
+		if (t.route) {
+			box.classList.add("clickable");
+			box.setAttribute("role", "link");
+			box.tabIndex = 0;
+			box.appendChild(el("div", "css-mgmt-tile-open", __("Open the records")));
+			const open = () => { window.location.href = t.route; };
+			box.addEventListener("click", open);
+			box.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+		}
 		const change = data.changes[key];
 		if (change && change.direction !== "none") {
 			const arrow = change.direction === "up" ? "▲" : change.direction === "down" ? "▼" : "■";
@@ -89,6 +98,15 @@ frappe.pages["css-management"].on_page_load = function (wrapper) {
 		const tiles = el("div", "css-mgmt-tiles");
 		data.tiles.forEach((t) => tiles.appendChild(tile(data, t)));
 		root.appendChild(tiles);
+		if (data.report_statuses) {
+			const chips = el("div", "css-mgmt-statuses");
+			chips.appendChild(el("span", "css-mgmt-status-label", __("Report status:")));
+			Object.keys(data.report_statuses).forEach((k) => {
+				if (!data.report_statuses[k]) return;
+				chips.appendChild(el("span", "css-mgmt-status css-mgmt-status-" + k.toLowerCase().replace(" ", "-"), k + " " + data.report_statuses[k]));
+			});
+			root.appendChild(chips);
+		}
 		root.appendChild(el("p", "text-muted css-mgmt-note",
 			__("Compared with {0} to {1}. Only submitted runs are counted. Hover a number for its definition. A dash means it cannot be worked out yet, not zero.", [data.previous.from_date, data.previous.to_date])));
 

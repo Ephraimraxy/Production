@@ -441,3 +441,55 @@ Place the CSS-RMS address and a revocable read-only token in one place. The app 
 7. When the work is finished, switch the token off in RMS and untick the link here. Nothing else is left open.
 
 Where: `/app/css-attendance-settings`
+
+### Which stock needs ordering, and how fast stock turns over
+
+The system works out for each stock item how many days are left and whether it is time to order, using real daily use.
+
+1. Open Stock Reorder in Reports. Each item shows what is in stock, the average used per day over the last 30 days, and the days left.
+2. Reorder point = daily use x lead time + safety stock. Status: Reorder now, Getting low, OK, No recent use, or Set lead time.
+3. Set lead time and safety stock on each item; until then the row says Set lead time instead of guessing.
+4. The Management Dashboard shows the count as Items to reorder; click it to open this report.
+5. Stock Turnover shows how many times a year stock is used up and how many days it sits. It uses stock now as the average, so treat it as an estimate until a year of history exists.
+
+Where: `/app/query-report/CSS%20Stock%20Reorder`
+
+### Overtime, crew size and cost per unit
+
+Three reports answer: who worked beyond the normal day, is each machine over or under staffed, and what does a unit cost in energy.
+
+1. Overtime: time present beyond the standard day (8 hours, change it in Attendance Settings) from the attendance source you chose.
+2. Staffing and Output: average crew per machine against the operators needed per shift on its capacity profile: More people than needed, Fewer people than needed or About right.
+3. Cost per Unit: energy cost divided by good output from the energy readings. Materials, labour and repairs are not costed because no rates are recorded; nothing is guessed.
+
+Where: `/app/query-report/CSS%20Overtime`
+
+### What the report status means
+
+Every run shows one status in plain words so everyone reads the same thing.
+
+1. Draft: still being filled in. Submitted: handed in, waiting for its reconciliation.
+2. Under review: the reconciliation is drafted. Flagged: the system found something to explain (odd figures or a loss over tolerance).
+3. Approved: the reconciliation is submitted. Returned: the run or its reconciliation was cancelled and must be redone.
+4. The dashboard shows how many runs are in each status.
+
+Where: `/app/css-manufacturing-run`
+
+### The pre-shift ready check
+
+Before work starts, the supervisor confirms the machine, materials, workers and safety are ready.
+
+1. Open Shift Readiness Check and pick the machine, day and shift.
+2. Tick the four statements only when each is true. The form will not submit until all four are ticked; write anything not ready in the notes.
+3. An administrator can make this compulsory in Policy Settings: then a run cannot be submitted without it. It is off until you switch it on.
+
+Where: `/app/css-shift-readiness-check`
+
+### The independent auditor
+
+A person with the CSS Auditor role can open any record and report in every unit and its history, and can change nothing.
+
+1. Give the role to the auditor in User. They need no other CSS role.
+2. They can open every unit's runs, reports, histories and the dashboard, but cannot create, edit, submit, cancel or delete anything.
+
+Where: `/app/user`

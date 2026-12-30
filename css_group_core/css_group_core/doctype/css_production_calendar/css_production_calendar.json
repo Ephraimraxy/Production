@@ -143,6 +143,13 @@
       "report": 1,
       "role": "CSS Core User",
       "write": 0
+    },
+    {
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Auditor"
     }
   ],
   "quick_entry": 0,
