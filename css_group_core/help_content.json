@@ -1265,7 +1265,7 @@
       "steps": [
         "Overtime: time present beyond the standard day (8 hours, change it in Attendance Settings) from the attendance source you chose.",
         "Staffing and Output: average crew per machine against the operators needed per shift on its capacity profile: More people than needed, Fewer people than needed or About right.",
-        "Cost per Unit: energy cost divided by good output from the energy readings. Materials, labour and repairs are not costed because no rates are recorded; nothing is guessed."
+        "Cost per Unit: materials consumed + labour (person-hours x the rate set in Attendance Settings) + energy + repairs, divided by good output. A missing part is named and the row says Complete: No. Nothing is guessed."
       ]
     },
     {
@@ -1327,6 +1327,51 @@
       "steps": [
         "Give the role to the auditor in User. They need no other CSS role.",
         "They can open every unit's runs, reports, histories and the dashboard, but cannot create, edit, submit, cancel or delete anything."
+      ]
+    },
+    {
+      "id": "release-readiness",
+      "title": "Is the system ready for go-live? (Release Readiness Checklist)",
+      "audience": "admin",
+      "keywords": [
+        "go live",
+        "ready",
+        "release",
+        "checklist",
+        "launch",
+        "acceptance",
+        "sign off",
+        "what is left",
+        "outstanding"
+      ],
+      "route": "/app/css-release-readiness",
+      "summary": "One list of everything that must be true before the factory relies on the system, with an owner, evidence and a pass rule for each.",
+      "steps": [
+        "Open Release Readiness Checklist in CSS Administration and press Refresh automatic checks.",
+        "Lines marked Checked by the system pass or fail by themselves (for example: approval policy switched on, real bank account, labour rate set).",
+        "Every other line needs a person: type who owns it, what was seen, and only then set Passed. The form refuses Passed without an owner and evidence.",
+        "The summary at the top counts how many lines have passed. Go live only when every line you care about has passed."
+      ]
+    },
+    {
+      "id": "config-changes",
+      "title": "Who changed a setting, and when",
+      "audience": "admin",
+      "keywords": [
+        "who changed",
+        "change log",
+        "audit",
+        "history of changes",
+        "shift changed",
+        "item changed",
+        "configuration changes"
+      ],
+      "route": "/app/query-report/CSS%20Configuration%20Changes",
+      "summary": "A list of changes to shifts, calendars, downtime reasons, items, machines, recipes, warehouses, units and settings, with who and when.",
+      "steps": [
+        "Open Configuration Changes in CSS Administration. Pick the dates, and optionally the kind of record.",
+        "Each line shows who changed which record and the old and new value.",
+        "Machine rates, loss tolerances, quality specifications and the organisation chart have their own tamper-proof history (Rates and Limits As Of)."
       ]
     }
   ]

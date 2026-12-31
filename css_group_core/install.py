@@ -162,6 +162,9 @@ def after_migrate():
 	from css_group_core.policy import ensure_default_policy
 
 	ensure_default_policy()
+	from css_group_core.release_readiness import ensure_default as ensure_release_checklist
+
+	ensure_release_checklist()
 	for role_name in CSS_ROLES:
 		if not frappe.db.exists("Role", role_name):
 			frappe.get_doc(

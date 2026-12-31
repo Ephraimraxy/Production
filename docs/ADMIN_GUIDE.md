@@ -460,7 +460,7 @@ Three reports answer: who worked beyond the normal day, is each machine over or 
 
 1. Overtime: time present beyond the standard day (8 hours, change it in Attendance Settings) from the attendance source you chose.
 2. Staffing and Output: average crew per machine against the operators needed per shift on its capacity profile: More people than needed, Fewer people than needed or About right.
-3. Cost per Unit: energy cost divided by good output from the energy readings. Materials, labour and repairs are not costed because no rates are recorded; nothing is guessed.
+3. Cost per Unit: materials consumed + labour (person-hours x the rate set in Attendance Settings) + energy + repairs, divided by good output. A missing part is named and the row says Complete: No. Nothing is guessed.
 
 Where: `/app/query-report/CSS%20Overtime`
 
@@ -493,3 +493,24 @@ A person with the CSS Auditor role can open any record and report in every unit 
 2. They can open every unit's runs, reports, histories and the dashboard, but cannot create, edit, submit, cancel or delete anything.
 
 Where: `/app/user`
+
+### Is the system ready for go-live? (Release Readiness Checklist)
+
+One list of everything that must be true before the factory relies on the system, with an owner, evidence and a pass rule for each.
+
+1. Open Release Readiness Checklist in CSS Administration and press Refresh automatic checks.
+2. Lines marked Checked by the system pass or fail by themselves (for example: approval policy switched on, real bank account, labour rate set).
+3. Every other line needs a person: type who owns it, what was seen, and only then set Passed. The form refuses Passed without an owner and evidence.
+4. The summary at the top counts how many lines have passed. Go live only when every line you care about has passed.
+
+Where: `/app/css-release-readiness`
+
+### Who changed a setting, and when
+
+A list of changes to shifts, calendars, downtime reasons, items, machines, recipes, warehouses, units and settings, with who and when.
+
+1. Open Configuration Changes in CSS Administration. Pick the dates, and optionally the kind of record.
+2. Each line shows who changed which record and the old and new value.
+3. Machine rates, loss tolerances, quality specifications and the organisation chart have their own tamper-proof history (Rates and Limits As Of).
+
+Where: `/app/query-report/CSS%20Configuration%20Changes`

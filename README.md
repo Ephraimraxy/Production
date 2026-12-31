@@ -251,14 +251,17 @@ remove the unused ones with one button. See [docs/STARTER_DATA_AND_RESET.md](doc
   After the administrator signs in they choose "Myself" or any enrolled person to act as (Frappe's recorded impersonation: a reason is logged
   and the person is notified). The list of people is only built for a signed-in administrator, never on a public page.
 
-## Current status (2026-12-29)
+## Current status (2026-12-31)
 
 **Built and tested on the test site (all merged, `tests` check green):**
 organizational units and access scoping; production calendar, shift patterns, capacity profiles and plans; manufacturing runs and
 reconciliation; downtime and offline phone entry with supervisor review; quality, food safety, maintenance and safety records;
 loss tolerance and substitution approval; reports and home-page KPI cards; the RMS attendance feed (push) with an admin source switch;
 labelled starter data with a practice run through the real ERPNext chain; guided tour, written guides, Help assistant; role-based sign-in pages;
-configurable approval rules with delegation, escalation and frozen (fingerprinted) plan snapshots (no rules are preconfigured; CSS must supply its approval policy).
+configurable approval rules with delegation, escalation and frozen (fingerprinted) plan snapshots (no rules are preconfigured; CSS must supply its approval policy);
+the Management Dashboard (every figure opens its records); history of machine rates, loss tolerances, quality specifications and the organisation chart; a change log of other settings;
+reorder and stock-turnover, overtime, staffing and cost-per-unit reports; one report status; the pre-shift ready check (compulsory only when switched on); a read-only independent auditor role;
+company setup in naira with an accounts-and-stock readiness checklist; the RMS attendance pull (read only, token based); and a Release Readiness Checklist (CSS Administration) that lists every go-live condition with an owner, evidence and a pass rule.
 
 **Editable proposals:** the approval policy (CSS Policy Settings), the dashboard KPI definitions and targets (CSS KPI Definition) and the CSS-RMS link settings (Attendance Settings) arrive pre-filled with proposed defaults that administrators edit; they are never overwritten by updates.
 

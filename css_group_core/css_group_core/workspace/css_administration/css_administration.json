@@ -16,7 +16,7 @@
   {
    "type": "Card Break",
    "label": "Organization & Access",
-   "link_count": 9,
+   "link_count": 11,
    "hidden": 0
   },
   {
@@ -96,6 +96,26 @@
    "link_type": "DocType",
    "link_to": "Warehouse",
    "hidden": 0
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Release Readiness Checklist",
+   "link_count": 0,
+   "link_to": "CSS Release Readiness",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Configuration Changes",
+   "link_count": 0,
+   "link_to": "CSS Configuration Changes",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
   },
   {
    "type": "Card Break",

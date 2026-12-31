@@ -1,11 +1,13 @@
-# Remaining work (checked 2026-12-29 against `main`, after PRs #17 to #20)
+# Remaining work (checked 2026-12-31 against `main`, after PRs #17 to #31)
+
+The live version of this list is the **Release Readiness Checklist** inside the app (CSS Administration). Lines the system can test are tested every time; every other line needs an owner and written evidence before it can be marked Passed.
 
 Each line was checked in the code, in CI, or by running it. "Needs CSS" means software cannot decide it.
 
 ## Finished and proven
 | Area | Evidence |
 |---|---|
-| Structure, access scoping, calendar, shifts, capacity, plans, runs, reconciliation | Test suite (241 + 157 tests) and CI on every merge |
+| Structure, access scoping, calendar, shifts, capacity, plans, runs, reconciliation | Test suite (241 + 233 tests) and CI on every merge |
 | Approval rules, requests, reasons, maker-checker, delegation, escalation, ToDo | New end-to-end journey tests with real users (`test_approval_journey.py`) |
 | Frozen plan snapshots (SHA-256) | Verified on the practice plan; tamper test |
 | Fresh install and upgrade from an earlier release | Run by CI on every push (`.github/workflows/tests.yml`) |
@@ -45,3 +47,7 @@ Each line was checked in the code, in CI, or by running it. "Needs CSS" means so
 | 15 | Overtime uses 8 hours as the standard day (the agreed 9-hour day less a 1-hour break); confirm with Dr Eniloa (agreement section 13) | Needs CSS | Editable in Attendance Settings |
 
 | 16 | Checked end to end: unapproved materials are refused at the stock entry (approved substitutes are listed on the run); output recorded while the machine was stopped all shift is now flagged and capacity is checked against running time; stock cannot go below zero on the site setting, but ERPNext lets each item override it, so the Readiness Checklist now names any item that does | Built | Quantity differences from the recipe are caught by the reconciliation tolerance, not by a flag on the run |
+
+| 17 | Release Readiness Checklist (30 lines: software, deployment, CSS data, policy, accounts and stock, integration, operations, acceptance) | Built | Ten lines are tested by the system; the rest need a named owner and evidence |
+| 18 | Cost per unit now includes materials consumed, labour (person-hours x a rate CSS supplies in Attendance Settings), energy and repairs; any missing part is named and the row says Complete: No | Built | Needs the labour rate and stock entries on runs |
+| 19 | Change log for other settings (shifts, calendars, downtime reasons, items, machines, recipes, warehouses, units, policy and KPI settings): Configuration Changes report | Built | Uses Frappe's own change log, which an administrator with database access could alter; the tamper-proof history remains only for rates, tolerances, specifications and the organisation chart |

@@ -1,0 +1,62 @@
+{
+  "actions": [],
+  "creation": "2026-12-31 10:00:00.000000",
+  "doctype": "DocType",
+  "engine": "InnoDB",
+  "field_order": [
+    "intro",
+    "summary",
+    "items"
+  ],
+  "fields": [
+    {
+      "fieldname": "intro",
+      "fieldtype": "HTML",
+      "label": "Intro",
+      "options": "<p>Each line is something that must be true before the factory relies on this system. Lines marked <b>Checked by the system</b> are tested every time you save or press Refresh. Everything else needs a person: write who owns it and what evidence was seen. A line can only be marked Passed with evidence.</p>"
+    },
+    {
+      "fieldname": "summary",
+      "fieldtype": "Small Text",
+      "label": "Summary",
+      "read_only": 1
+    },
+    {
+      "fieldname": "items",
+      "fieldtype": "Table",
+      "label": "Release checklist",
+      "options": "CSS Release Readiness Item"
+    }
+  ],
+  "issingle": 1,
+  "links": [],
+  "modified": "2026-12-31 10:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "CSS Group Core",
+  "name": "CSS Release Readiness",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "read": 1,
+      "role": "System Manager",
+      "write": 1,
+      "create": 1
+    },
+    {
+      "read": 1,
+      "role": "CSS Core Manager",
+      "write": 1,
+      "create": 1
+    },
+    {
+      "read": 1,
+      "export": 1,
+      "print": 1,
+      "role": "CSS Auditor"
+    }
+  ],
+  "sort_field": "creation",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 1
+}

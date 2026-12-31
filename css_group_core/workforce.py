@@ -10,7 +10,7 @@ from css_group_core.attendance_source import resolve_attendance, get_selected_so
 from css_group_core.attendance_store import _rows
 from css_group_core.attendance_source import APP, RMS
 from css_group_core.management import get_permitted_runs, get_permitted_unit_names, validate_report_dates
-from css_group_core.operational_controls import calculate_workforce_performance
+from css_group_core.operational_controls import calculate_operating_cost, calculate_workforce_performance
 
 DEFAULT_STANDARD_HOURS = 8.0   # the agreed assumption: a 9 hour day with a 1 hour break
 MAX_DAYS = 400
@@ -100,19 +100,80 @@ def staffing_rows(company, from_date, to_date):
 	return rows
 
 
+def _material_cost(run_names):
+	"""Value of raw materials consumed by the runs' stock entries (consumption and manufacture entries, source rows)."""
+	if not run_names:
+		return {}
+	links = frappe.get_all("CSS Manufacturing Run Stock Entry", filters={"parent": ["in", run_names]}, fields=["parent", "stock_entry"], ignore_permissions=True)
+	if not links:
+		return {}
+	entry_run = {l.stock_entry: l.parent for l in links}
+	rows = frappe.db.sql(
+		"""select se.name, sum(sed.amount) from `tabStock Entry` se join `tabStock Entry Detail` sed on sed.parent = se.name
+		where se.name in %s and se.docstatus = 1 and se.purpose in ('Material Consumption for Manufacture', 'Manufacture')
+		and ifnull(sed.s_warehouse, '') != '' group by se.name""", (tuple(entry_run),))
+	out = defaultdict(float)
+	for name, amount in rows:
+		out[entry_run[name]] += flt(amount)
+	return out
+
+
+def _repair_cost(company, units, from_date, to_date):
+	if not units or not frappe.db.exists("DocType", "Asset Repair"):
+		return {}
+	out = defaultdict(float)
+	for r in frappe.get_all("Asset Repair", filters={"company": company, "css_organizational_unit": ["in", units], "docstatus": 1,
+			"failure_date": ["between", [from_date, to_date]]}, fields=["css_organizational_unit", "repair_cost"], ignore_permissions=True):
+		out[r.css_organizational_unit] += flt(r.repair_cost)
+	return out
+
+
 def cost_rows(company, from_date, to_date):
-	"""Energy cost per unit produced, from the energy readings. Materials, labour and repairs are not costed here:
-	the system holds no cost rates for them, and they are never guessed."""
+	"""Cost per good unit for each unit: materials consumed, labour (person-hours x the supplied rate), energy and repairs.
+	A cost with no source is shown as not costed and named in the last column. Nothing is guessed."""
 	filters = frappe._dict(company=company, from_date=from_date, to_date=to_date)
 	validate_report_dates(filters)
-	readings = frappe.get_list("CSS Energy Reading", filters={"company": company, "reading_date": ["between", [from_date, to_date]]},
-		fields=["css_organizational_unit", "total_energy_cost", "good_output_qty", "total_kwh"], limit_page_length=5000)
-	grouped = defaultdict(lambda: {"cost": 0.0, "output": 0.0, "kwh": 0.0, "days": 0})
-	for r in readings:
-		g = grouped[r.css_organizational_unit or "-"]
-		g["cost"] += flt(r.total_energy_cost)
+	units = get_permitted_unit_names(company)
+	runs = get_permitted_runs(company, units, from_date, to_date, ["name", "css_organizational_unit", "good_output_qty", "actual_operator_count", "actual_time_in_minutes", "actual_start", "actual_end"])
+	material = _material_cost([r.name for r in runs])
+	rate = flt(frappe.db.get_single_value("CSS Attendance Settings", "labour_rate_per_hour"))
+	energy = defaultdict(float)
+	has_energy = set()
+	for r in frappe.get_list("CSS Energy Reading", filters={"company": company, "reading_date": ["between", [from_date, to_date]]},
+			fields=["css_organizational_unit", "total_energy_cost"], limit_page_length=5000):
+		energy[r.css_organizational_unit] += flt(r.total_energy_cost)
+		has_energy.add(r.css_organizational_unit)
+	repairs = _repair_cost(company, units, from_date, to_date)
+	grouped = defaultdict(lambda: {"output": 0.0, "hours": 0.0, "runs": 0, "material": 0.0, "has_material": False})
+	for r in runs:
+		g = grouped[r.css_organizational_unit]
 		g["output"] += flt(r.good_output_qty)
-		g["kwh"] += flt(r.total_kwh)
-		g["days"] += 1
-	return [{"unit": u, "days": g["days"], "energy_cost": round(g["cost"], 2), "good_output": g["output"], "kwh": round(g["kwh"], 1),
-		"energy_cost_per_unit": round(g["cost"] / g["output"], 4) if g["output"] else None} for u, g in sorted(grouped.items())]
+		minutes = flt(r.actual_time_in_minutes)
+		if not minutes and r.actual_start and r.actual_end:
+			minutes = (frappe.utils.get_datetime(r.actual_end) - frappe.utils.get_datetime(r.actual_start)).total_seconds() / 60
+		g["hours"] += flt(r.actual_operator_count) * minutes / 60
+		g["runs"] += 1
+		if r.name in material:
+			g["material"] += material[r.name]
+			g["has_material"] = True
+	out = []
+	for unit in sorted(set(grouped) | has_energy):
+		g = grouped.get(unit) or {"output": 0.0, "hours": 0.0, "runs": 0, "material": 0.0, "has_material": False}
+		missing, parts = [], {}
+		parts["material"] = g["material"] if g["has_material"] else None
+		if parts["material"] is None:
+			missing.append(_("materials (no stock entries on the runs)"))
+		parts["labour"] = g["hours"] * rate if rate and g["hours"] else None
+		if parts["labour"] is None:
+			missing.append(_("labour (set the rate in Attendance Settings)") if not rate else _("labour (no operator hours)"))
+		parts["energy"] = energy[unit] if unit in has_energy else None
+		if parts["energy"] is None:
+			missing.append(_("energy (no readings)"))
+		parts["maintenance"] = repairs.get(unit, 0.0)
+		known = sum(v for v in parts.values() if v is not None)
+		cost = calculate_operating_cost(parts["material"] or 0, parts["labour"] or 0, parts["energy"] or 0, parts["maintenance"], g["output"])
+		out.append({"unit": unit, "runs": g["runs"], "good_output": g["output"], "material_cost": parts["material"], "labour_cost": parts["labour"],
+			"energy_cost": parts["energy"], "repair_cost": parts["maintenance"], "total_known_cost": round(known, 2),
+			"cost_per_unit": round(cost["cost_per_output_unit"], 4) if g["output"] else None,
+			"complete": _("Yes") if not missing else _("No"), "not_costed": "; ".join(missing)})
+	return out
