@@ -31,7 +31,7 @@ Each line was checked in the code, in CI, or by running it. "Needs CSS" means so
 | 3 | Staging/production server and rehearsal of install, upgrade, backup and restore there | Needs a server | `deploy/STAGING.md` has the steps. Provider: InterServer. The RMS server (1 slice: 1 CPU, 2 GB, 40 GB) is too small for ERPNext: plan 8 GB, 4 CPU, 80 GB or more, as a separate server |
 | 4 | Create a fresh RMS key for the real Production server, paste it into Attendance Settings, and pull a few past days to see real rows | Needs a server | The RMS endpoint is live (a test key returned status 200 and 0 rows for one day; that key was then switched off). Real rows have not been seen yet |
 | 5 | Management reviews the KPI definitions and targets | Needs CSS | Editable in KPI Definitions; proposed targets are pre-filled |
-| 6 | History for machine rates, loss tolerances and quality specifications | Built | Each approval and withdrawal is recorded; Rates and Limits As Of shows what applied on a past date. Other configuration (units of measure, shifts, products) still changes without a dated history; add if CSS asks |
+| 6 | History for machine rates, loss tolerances and quality specifications | Built | Each approval and withdrawal is recorded; Rates and Limits As Of shows what applied on a past date. Shifts, items, recipes and other masters are covered too (item 20) |
 | 7 | Real contact email | Needs CSS | Placeholder in `hooks.py` |
 | 8 | Branch protection on `main` (require the check and a review) | Repository owner | Currently none |
 | 9 | Acceptance with real users on real stock before any live factory use | Needs CSS | Not claimed anywhere |
@@ -51,3 +51,6 @@ Each line was checked in the code, in CI, or by running it. "Needs CSS" means so
 | 17 | Release Readiness Checklist (30 lines: software, deployment, CSS data, policy, accounts and stock, integration, operations, acceptance) | Built | Ten lines are tested by the system; the rest need a named owner and evidence |
 | 18 | Cost per unit now includes materials consumed, labour (person-hours x a rate CSS supplies in Attendance Settings), energy and repairs; any missing part is named and the row says Complete: No | Built | Needs the labour rate and stock entries on runs |
 | 19 | Change log for other settings (shifts, calendars, downtime reasons, items, machines, recipes, warehouses, units, policy and KPI settings): Configuration Changes report | Built | Uses Frappe's own change log, which an administrator with database access could alter; the tamper-proof history remains only for rates, tolerances, specifications and the organisation chart |
+
+| 20 | Dated, fingerprinted history now also covers production calendars, recipes (BOM), shifts, downtime reasons, KPI definitions, items, machines, warehouses and units of measure (Rates and Limits As Of, kind filter). Only real changes add a line; deletion adds a Withdrawn line | Built | Records that existed before this change show from the day history began |
+| 21 | Dashboard report-status counts seen in a browser with real runs (phone and desktop, no page errors) | Done | Test runs were removed afterwards |

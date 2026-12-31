@@ -365,7 +365,7 @@ Where: `/app/query-report/CSS%20Organization%20As%20Of`
 
 ### Seeing the rates and limits that applied on a past date
 
-Every time a machine rate, loss tolerance or quality specification is approved or withdrawn, the system records it. You can then show what was in force on any past day.
+Every time a machine rate, loss tolerance, quality specification, calendar or recipe is approved or withdrawn, or a shift, item, machine, warehouse, downtime reason, KPI or unit of measure really changes, the system records it. You can then show what was in force on any past day.
 
 1. Machine rates, loss tolerances and quality specifications are changed by cancelling the old record and amending it. Each approval and each withdrawal is now written down automatically, with who and when.
 2. Open Rates and Limits As Of in CSS Administration. Choose a date, and if you like a company or a kind.
@@ -373,6 +373,7 @@ Every time a machine rate, loss tolerance or quality specification is approved o
 4. Records that were already in force before history began show from the day history began; earlier changes to them are not known.
 5. Each line carries a fingerprint. Record intact says Yes while the line is unchanged; NO means someone altered it in the database.
 6. The lines cannot be added, edited or deleted by hand. Rates and Limits History lists them all.
+7. The Kind filter narrows the list to one kind of record, for example Item or Shift. Saving a record without changing a recorded figure adds nothing.
 
 Where: `/app/query-report/CSS%20Rules%20As%20Of`
 

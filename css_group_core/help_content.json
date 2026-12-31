@@ -1071,14 +1071,15 @@
         "cancel"
       ],
       "route": "/app/query-report/CSS%20Rules%20As%20Of",
-      "summary": "Every time a machine rate, loss tolerance or quality specification is approved or withdrawn, the system records it. You can then show what was in force on any past day.",
+      "summary": "Every time a machine rate, loss tolerance, quality specification, calendar or recipe is approved or withdrawn, or a shift, item, machine, warehouse, downtime reason, KPI or unit of measure really changes, the system records it. You can then show what was in force on any past day.",
       "steps": [
         "Machine rates, loss tolerances and quality specifications are changed by cancelling the old record and amending it. Each approval and each withdrawal is now written down automatically, with who and when.",
         "Open Rates and Limits As Of in CSS Administration. Choose a date, and if you like a company or a kind.",
         "The table shows what was recorded as in force on that date: the figures, the dates it is valid for, who recorded it and when.",
         "Records that were already in force before history began show from the day history began; earlier changes to them are not known.",
         "Each line carries a fingerprint. Record intact says Yes while the line is unchanged; NO means someone altered it in the database.",
-        "The lines cannot be added, edited or deleted by hand. Rates and Limits History lists them all."
+        "The lines cannot be added, edited or deleted by hand. Rates and Limits History lists them all.",
+        "The Kind filter narrows the list to one kind of record, for example Item or Shift. Saving a record without changing a recorded figure adds nothing."
       ]
     },
     {

@@ -1,144 +1,144 @@
 {
- "actions": [],
- "allow_import": 0,
- "allow_rename": 0,
- "autoname": "format:RLH-{#####}",
- "creation": "2026-12-29 14:30:00.000000",
- "doctype": "DocType",
- "document_type": "Setup",
- "engine": "InnoDB",
- "field_order": [
-  "rule_type",
-  "source_doctype",
-  "source_name",
-  "event",
-  "changed_on",
-  "changed_by",
-  "company",
-  "item_code",
-  "workstation",
-  "organizational_unit",
-  "valid_from",
-  "valid_to",
-  "figures",
-  "snapshot_hash"
- ],
- "fields": [
-  {
-   "fieldname": "rule_type",
-   "fieldtype": "Data",
-   "label": "Kind",
-   "read_only": 1
-  },
-  {
-   "fieldname": "source_doctype",
-   "fieldtype": "Data",
-   "label": "Record type",
-   "read_only": 1
-  },
-  {
-   "fieldname": "source_name",
-   "fieldtype": "Data",
-   "label": "Record",
-   "read_only": 1
-  },
-  {
-   "fieldname": "event",
-   "fieldtype": "Select",
-   "label": "Event",
-   "read_only": 1,
-   "options": "Baseline\nIn force\nWithdrawn"
-  },
-  {
-   "fieldname": "changed_on",
-   "fieldtype": "Datetime",
-   "label": "Recorded on",
-   "read_only": 1
-  },
-  {
-   "fieldname": "changed_by",
-   "fieldtype": "Data",
-   "label": "Recorded by",
-   "read_only": 1
-  },
-  {
-   "fieldname": "company",
-   "fieldtype": "Data",
-   "label": "Company",
-   "read_only": 1
-  },
-  {
-   "fieldname": "item_code",
-   "fieldtype": "Data",
-   "label": "Item",
-   "read_only": 1
-  },
-  {
-   "fieldname": "workstation",
-   "fieldtype": "Data",
-   "label": "Machine",
-   "read_only": 1
-  },
-  {
-   "fieldname": "organizational_unit",
-   "fieldtype": "Data",
-   "label": "Unit",
-   "read_only": 1
-  },
-  {
-   "fieldname": "valid_from",
-   "fieldtype": "Date",
-   "label": "Valid from",
-   "read_only": 1
-  },
-  {
-   "fieldname": "valid_to",
-   "fieldtype": "Date",
-   "label": "Valid to",
-   "read_only": 1
-  },
-  {
-   "fieldname": "figures",
-   "fieldtype": "Small Text",
-   "label": "Figures",
-   "read_only": 1
-  },
-  {
-   "fieldname": "snapshot_hash",
-   "fieldtype": "Data",
-   "label": "Fingerprint",
-   "read_only": 1
-  }
- ],
- "icon": "history",
- "in_create": 1,
- "links": [],
- "modified": "2026-12-30 12:00:00.000000",
- "modified_by": "Administrator",
- "module": "CSS Group Core",
- "name": "CSS Rule History",
- "naming_rule": "Expression",
- "owner": "Administrator",
- "permissions": [
-  {
-   "read": 1,
-   "report": 1,
-   "role": "System Manager"
-  },
-  {
-   "read": 1,
-   "report": 1,
-   "role": "CSS Core Manager"
-  },
-  {
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "CSS Auditor"
-  }
- ],
- "sort_field": "modified",
- "sort_order": "DESC",
- "states": []
+  "actions": [],
+  "allow_import": 0,
+  "allow_rename": 0,
+  "autoname": "format:RLH-{#####}",
+  "creation": "2026-12-29 14:30:00.000000",
+  "doctype": "DocType",
+  "document_type": "Setup",
+  "engine": "InnoDB",
+  "field_order": [
+    "rule_type",
+    "source_doctype",
+    "source_name",
+    "event",
+    "changed_on",
+    "changed_by",
+    "company",
+    "item_code",
+    "workstation",
+    "organizational_unit",
+    "valid_from",
+    "valid_to",
+    "figures",
+    "snapshot_hash"
+  ],
+  "fields": [
+    {
+      "fieldname": "rule_type",
+      "fieldtype": "Data",
+      "label": "Kind",
+      "read_only": 1
+    },
+    {
+      "fieldname": "source_doctype",
+      "fieldtype": "Data",
+      "label": "Record type",
+      "read_only": 1
+    },
+    {
+      "fieldname": "source_name",
+      "fieldtype": "Data",
+      "label": "Record",
+      "read_only": 1
+    },
+    {
+      "fieldname": "event",
+      "fieldtype": "Select",
+      "label": "Event",
+      "read_only": 1,
+      "options": "Baseline\nIn force\nWithdrawn\nCreated\nChanged"
+    },
+    {
+      "fieldname": "changed_on",
+      "fieldtype": "Datetime",
+      "label": "Recorded on",
+      "read_only": 1
+    },
+    {
+      "fieldname": "changed_by",
+      "fieldtype": "Data",
+      "label": "Recorded by",
+      "read_only": 1
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Data",
+      "label": "Company",
+      "read_only": 1
+    },
+    {
+      "fieldname": "item_code",
+      "fieldtype": "Data",
+      "label": "Item",
+      "read_only": 1
+    },
+    {
+      "fieldname": "workstation",
+      "fieldtype": "Data",
+      "label": "Machine",
+      "read_only": 1
+    },
+    {
+      "fieldname": "organizational_unit",
+      "fieldtype": "Data",
+      "label": "Unit",
+      "read_only": 1
+    },
+    {
+      "fieldname": "valid_from",
+      "fieldtype": "Date",
+      "label": "Valid from",
+      "read_only": 1
+    },
+    {
+      "fieldname": "valid_to",
+      "fieldtype": "Date",
+      "label": "Valid to",
+      "read_only": 1
+    },
+    {
+      "fieldname": "figures",
+      "fieldtype": "Small Text",
+      "label": "Figures",
+      "read_only": 1
+    },
+    {
+      "fieldname": "snapshot_hash",
+      "fieldtype": "Data",
+      "label": "Fingerprint",
+      "read_only": 1
+    }
+  ],
+  "icon": "history",
+  "in_create": 1,
+  "links": [],
+  "modified": "2026-12-30 12:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "CSS Group Core",
+  "name": "CSS Rule History",
+  "naming_rule": "Expression",
+  "owner": "Administrator",
+  "permissions": [
+    {
+      "read": 1,
+      "report": 1,
+      "role": "System Manager"
+    },
+    {
+      "read": 1,
+      "report": 1,
+      "role": "CSS Core Manager"
+    },
+    {
+      "export": 1,
+      "print": 1,
+      "read": 1,
+      "report": 1,
+      "role": "CSS Auditor"
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": []
 }
