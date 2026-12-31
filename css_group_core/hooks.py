@@ -428,8 +428,14 @@ doc_events["CSS Organizational Unit"] = {
 	"on_update": "css_group_core.org_history.record_unit_history",
 }
 
-for rule_doctype in ("CSS Machine Capacity Profile", "CSS Loss Tolerance", "CSS Quality Specification"):
+for rule_doctype in ("CSS Machine Capacity Profile", "CSS Loss Tolerance", "CSS Quality Specification", "CSS Production Calendar", "BOM"):
 	rule_events = doc_events.setdefault(rule_doctype, {})
 	for event, handler in (("on_submit", "css_group_core.rule_history.record_in_force"), ("on_cancel", "css_group_core.rule_history.record_withdrawn")):
 		existing = rule_events.get(event)
 		rule_events[event] = [existing, handler] if isinstance(existing, str) else (existing + [handler] if existing else handler)
+
+for master_doctype in ("CSS Production Shift Pattern", "CSS Downtime Reason", "CSS KPI Definition", "Item", "Workstation", "Warehouse", "UOM"):
+	master_events = doc_events.setdefault(master_doctype, {})
+	for event, handler in (("on_update", "css_group_core.rule_history.record_change"), ("on_trash", "css_group_core.rule_history.record_deleted")):
+		existing = master_events.get(event)
+		master_events[event] = [existing, handler] if isinstance(existing, str) else ([*existing, handler] if existing else handler)
