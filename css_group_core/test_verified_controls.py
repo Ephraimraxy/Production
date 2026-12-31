@@ -144,3 +144,67 @@ class TestRealRecords(FrappeTestCase):
 		row = rows["Stock cannot go below zero"]
 		self.assertEqual(row["status"], "Needs CSS")
 		self.assertIn("own Allow Negative Stock", row["seen"])
+
+	def test_cost_per_unit_costs_labour_from_the_rate_and_says_what_is_missing(self):
+		from css_group_core import workforce
+
+		doc = self.make_run("VERIFY-COST-1", 400, "2031-05-05")
+		frappe.db.set_value("CSS Manufacturing Run", doc.name, "docstatus", 1)
+		frappe.db.set_single_value("CSS Attendance Settings", "labour_rate_per_hour", 0)
+		row = next(r for r in workforce.cost_rows(self.company, "2031-05-01", "2031-05-10") if r["unit"] == self.unit)
+		self.assertIsNone(row["labour_cost"])
+		self.assertEqual(row["complete"], "No")
+		self.assertIn("set the rate", row["not_costed"])
+		frappe.db.set_single_value("CSS Attendance Settings", "labour_rate_per_hour", 100)
+		row = next(r for r in workforce.cost_rows(self.company, "2031-05-01", "2031-05-10") if r["unit"] == self.unit)
+		self.assertEqual(row["labour_cost"], 4 * 8 * 100)  # 4 operators x 8 hours x 100
+		self.assertEqual(row["cost_per_unit"], round(3200 / 400, 4))
+		self.assertIn("materials", row["not_costed"])
+		frappe.db.set_single_value("CSS Attendance Settings", "labour_rate_per_hour", 0)
+
+	def test_release_checklist_is_seeded_tested_and_demands_evidence(self):
+		from css_group_core import release_readiness as rr
+
+		rr.ensure_default()
+		doc = frappe.get_doc("CSS Release Readiness")
+		keys = {r.item_key for r in doc.items}
+		self.assertEqual(keys, {i[0] for i in rr.ITEMS})
+		# the placeholder contact email is not acceptable
+		doc.save()
+		doc.reload()
+		self.assertEqual({r.item_key: r for r in doc.items}["contact_email"].status, "Not started")
+		# a person cannot pass an automatic line by hand
+		for r in doc.items:
+			if r.item_key == "rms_attendance":
+				r.status = "Passed"
+		doc.save()
+		doc.reload()
+		if not frappe.db.count("CSS Attendance Record", {"source": "CSS-RMS Fingerprint"}):
+			self.assertNotEqual({r.item_key: r for r in doc.items}["rms_attendance"].status, "Passed")
+		# a manual line needs evidence and an owner
+		for r in doc.items:
+			if r.item_key == "kpi_targets":
+				r.status = "Passed"
+		with self.assertRaises(frappe.ValidationError):
+			doc.save()
+		doc = frappe.get_doc("CSS Release Readiness")
+		for r in doc.items:
+			if r.item_key == "kpi_targets":
+				r.status, r.evidence, r.owner_name = "Passed", "Dr Eniloa confirmed on 2031-01-02", "Head of Operations"
+		doc.save()
+		self.assertRegex(doc.summary, r"^\d+ of \d+ passed")
+
+	def test_configuration_changes_report_shows_who_changed_a_shift(self):
+		from css_group_core import config_changes
+		from css_group_core.downtime_reasons import ensure_downtime_reasons
+
+		ensure_downtime_reasons()
+		reason = frappe.db.get_value("CSS Downtime Reason", {}, "name")
+		doc = frappe.get_doc("CSS Downtime Reason", reason)
+		doc.description = (doc.description or "") + " changed by the verification test"
+		doc.save(ignore_permissions=True, ignore_version=False)  # tests skip the change log unless asked
+		rows = config_changes.rows(frappe.utils.nowdate(), frappe.utils.nowdate(), "CSS Downtime Reason")
+		self.assertTrue(any(r["record"] == reason and "description" in r["change"] for r in rows), rows[:2])
+		frappe.set_user("Guest")
+		with self.assertRaises(frappe.PermissionError):
+			config_changes.rows(frappe.utils.nowdate(), frappe.utils.nowdate())

@@ -18,7 +18,8 @@
     "rms_days_back",
     "rms_last_test",
     "rms_last_pull",
-    "standard_daily_hours"
+    "standard_daily_hours",
+    "labour_rate_per_hour"
   ],
   "fields": [
     {
@@ -93,6 +94,12 @@
       "label": "Standard working day (hours)",
       "default": "8",
       "description": "Time present beyond this in a day counts as overtime. The agreed assumption is a 9 hour day with a 1 hour break, so 8."
+    },
+    {
+      "fieldname": "labour_rate_per_hour",
+      "fieldtype": "Currency",
+      "label": "Labour cost per person-hour",
+      "description": "Used only for cost per unit. Leave empty until CSS supplies the rate: labour is then shown as not costed, never guessed."
     }
   ],
   "permissions": [

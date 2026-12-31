@@ -48,10 +48,14 @@ def tile_route(key, company, from_date, to_date):
 	"""Where a click on a headline figure goes: the records behind it, for the same company and period."""
 	from urllib.parse import quote
 
-	q = lambda **kw: "?" + "&".join(f"{k}={quote(str(v))}" for k, v in kw.items())
+	def q(**kw):
+		return "?" + "&".join(f"{k}={quote(str(v))}" for k, v in kw.items())
+
 	span = quote(json.dumps(["Between", [str(from_date), str(to_date)]]))
 	run_list = f"/app/css-manufacturing-run?company={quote(company)}&docstatus=1&shift_date={span}"
-	report = lambda name, **kw: f"/app/query-report/{quote(name)}" + q(company=company, **kw)
+	def report(name, **kw):
+		return f"/app/query-report/{quote(name)}" + q(company=company, **kw)
+
 	return {
 		"runs": run_list, "good_output": run_list,
 		"average_oee": report("CSS Run Performance", from_date=from_date, to_date=to_date),
