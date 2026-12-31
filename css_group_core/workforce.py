@@ -6,9 +6,8 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, flt, getdate, nowdate
 
-from css_group_core.attendance_source import resolve_attendance, get_selected_source
+from css_group_core.attendance_source import APP, RMS, get_selected_source, resolve_attendance
 from css_group_core.attendance_store import _rows
-from css_group_core.attendance_source import APP, RMS
 from css_group_core.management import get_permitted_runs, get_permitted_unit_names, validate_report_dates
 from css_group_core.operational_controls import calculate_operating_cost, calculate_workforce_performance
 
