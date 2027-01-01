@@ -54,3 +54,4 @@ Each line was checked in the code, in CI, or by running it. "Needs CSS" means so
 
 | 20 | Dated, fingerprinted history now also covers production calendars, recipes (BOM), shifts, downtime reasons, KPI definitions, items, machines, warehouses and units of measure (Rates and Limits As Of, kind filter). Only real changes add a line; deletion adds a Withdrawn line | Built | Records that existed before this change show from the day history began |
 | 21 | Dashboard report-status counts seen in a browser with real runs (phone and desktop, no page errors) | Done | Test runs were removed afterwards |
+| 22 | Year change: a daily job now creates a fiscal year for any company that has none covering today (found on 1 January 2027, when postings would have failed); the checklist also tests that a production calendar covers today. Starter calendars last one month, so real ones must be renewed | Built | Production calendars are not renewed automatically: CSS sets their dates |

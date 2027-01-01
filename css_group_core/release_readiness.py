@@ -32,6 +32,7 @@ ITEMS = (
 	("company_basics", "Accounts and stock", "Company exists in naira with a fiscal year covering today", "Readiness Checklist shows both Done", True),
 	("tax", "Accounts and stock", "The accountant checked every tax rate (VAT is 7.5%) and added withholding tax", "Accountant's written confirmation", False),
 	("bank", "Accounts and stock", "Real bank accounts added", "At least one bank account exists", True),
+	("calendar_today", "Operations", "A production calendar covers today (and is renewed before it ends)", "A submitted production calendar includes today's date", True),
 	("real_items", "Accounts and stock", "Real items with codes and units entered", "Real items outnumber the placeholders and no placeholder is left in use", True),
 	("opening_stock", "Accounts and stock", "Opening stock counted and entered", "Stock entries exist and match the physical count signed by the storekeeper", True),
 	("negative_stock", "Accounts and stock", "Stock cannot go below zero, for the site and for every item", "Readiness Checklist shows Done", True),
@@ -75,6 +76,8 @@ def auto_results():
 		out["lead_times"] = (bool(rr) and missing == 0, _("{0} items checked, {1} without lead time").format(len(rr), missing))
 	else:
 		out["lead_times"] = (False, _("No company yet"))
+	cal = frappe.db.count("CSS Production Calendar", {"docstatus": 1, "from_date": ["<=", today], "to_date": [">=", today]})
+	out["calendar_today"] = (cal > 0, _("{0} calendars cover today").format(cal))
 	rate = frappe.db.get_single_value("CSS Attendance Settings", "labour_rate_per_hour")
 	out["costing_rates"] = (bool(rate), _("Labour rate {0}").format(rate) if rate else _("Not set"))
 	rms = frappe.db.count("CSS Attendance Record", {"source": "CSS-RMS Fingerprint"})
