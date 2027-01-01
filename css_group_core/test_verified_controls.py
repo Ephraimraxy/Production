@@ -208,3 +208,17 @@ class TestRealRecords(FrappeTestCase):
 		frappe.set_user("Guest")
 		with self.assertRaises(frappe.PermissionError):
 			config_changes.rows(frappe.utils.nowdate(), frappe.utils.nowdate())
+
+	def test_a_new_year_gets_its_fiscal_year_by_itself(self):
+		from css_group_core import accounts_setup
+
+		company = "Year Roll Test Co"
+		accounts_setup.setup_basics(company, commit=False)
+		name, created = accounts_setup.ensure_fiscal_year(company)  # already covered by setup
+		self.assertFalse(created)
+		frappe.db.sql("delete from `tabFiscal Year Company` where company = %s", company)
+		frappe.db.sql("update `tabFiscal Year` set disabled = 1 where name = %s", name)
+		made = accounts_setup.roll_fiscal_year(commit=False)
+		covered = accounts_setup.ensure_fiscal_year(company)
+		self.assertFalse(covered[1])
+		self.assertTrue(made is not None)

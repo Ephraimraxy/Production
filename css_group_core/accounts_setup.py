@@ -44,18 +44,47 @@ def ensure_company(name=COMPANY):
 
 
 def ensure_fiscal_year(company):
-	"""A calendar-year fiscal year covering today, if none does. Returns (name, created)."""
+	"""A calendar-year fiscal year that covers today for this company, if none does. Returns (name, created).
+	ERPNext applies a fiscal year to a company only when it lists no companies or lists that one, so the check is per company."""
+	from erpnext.accounts.utils import get_fiscal_year
+
 	today = getdate(nowdate())
-	existing = frappe.db.sql(
-		"select name from `tabFiscal Year` where %s between year_start_date and year_end_date and disabled = 0 limit 1", today)
-	if existing:
-		return existing[0][0], False
+	try:
+		found = get_fiscal_year(today, company=company) if company and frappe.db.exists("Company", company) else None
+	except Exception:
+		found = None
+	if found:
+		return found[0], False
+	if not (company and frappe.db.exists("Company", company)):
+		existing = frappe.db.sql(
+			"select name from `tabFiscal Year` where %s between year_start_date and year_end_date and disabled = 0 limit 1", today)
+		if existing:
+			return existing[0][0], False
 	name = str(today.year)
 	if frappe.db.exists("Fiscal Year", name):
-		return name, False
-	frappe.get_doc({"doctype": "Fiscal Year", "year": name, "year_start_date": f"{today.year}-01-01",
-		"year_end_date": f"{today.year}-12-31"}).insert(ignore_permissions=True)
+		name = f"{today.year} {company}" if company else name
+		if frappe.db.exists("Fiscal Year", name):
+			return name, False
+	doc = {"doctype": "Fiscal Year", "year": name, "year_start_date": f"{today.year}-01-01", "year_end_date": f"{today.year}-12-31"}
+	if company and frappe.db.exists("Company", company):
+		doc["companies"] = [{"company": company}]
+	frappe.get_doc(doc).insert(ignore_permissions=True)
 	return name, True
+
+
+def roll_fiscal_year(commit=True):
+	"""Daily job: when a new year starts and a company has no fiscal year covering today, create it, so postings never fail on 1 January.
+	Does nothing on a site that has no fiscal years at all (accounts not set up yet)."""
+	if not frappe.db.count("Fiscal Year"):
+		return None
+	made = []
+	for company in frappe.get_all("Company", pluck="name"):
+		name, created = ensure_fiscal_year(company)
+		if created:
+			made.append(name)
+	if made and commit:
+		frappe.db.commit()
+	return made
 
 
 @frappe.whitelist()

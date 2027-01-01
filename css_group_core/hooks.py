@@ -422,6 +422,9 @@ scheduler_events = {
 		"css_group_core.approvals.escalate_due_approvals",
 		"css_group_core.attendance_link.pull_attendance_scheduled",
 	],
+	"daily": [
+		"css_group_core.accounts_setup.roll_fiscal_year",
+	],
 }
 
 doc_events["CSS Organizational Unit"] = {
